@@ -1,172 +1,394 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
+import { Link } from 'react-router-dom';
 
 export default function TestimonialSection() {
   const [activeIndex, setActiveIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const [isAnimating, setIsAnimating] = useState(false);
+  const [direction, setDirection] = useState('next');
+  const intervalRef = useRef(null);
 
   const testimonials = [
     {
       id: 1,
-      name: "Sarah Johnson",
+      name: "Neha jha",
       role: "CEO",
       company: "TechStart Inc.",
       content: "This product has completely transformed how we operate. The team's dedication to excellence is evident in every detail. We've experienced unprecedented growth.",
-      image: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=120&h=120&fit=crop",
+      image: "https://i.pinimg.com/1200x/25/17/76/2517764b35181d0b1cd662aafc287cce.jpg",
     },
     {
       id: 2,
-      name: "Michael Chen",
+      name: "Aarushi Singh",
       role: "Product Director",
       company: "InnovateCo",
       content: "Outstanding service and support. They went above and beyond to ensure our success. The attention to detail is remarkable and the results speak for themselves.",
-      image: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=120&h=120&fit=crop",
+      image: "https://i.pinimg.com/736x/f8/c2/50/f8c250cee69761cb73cfb21b52b9747b.jpg",
     },
     {
       id: 3,
-      name: "Emily Rodriguez",
+      name: "Amisha Patel",
       role: "Founder",
       company: "StartupLabs",
       content: "The results speak for themselves. We've seen incredible growth since partnering with this amazing team. Absolutely phenomenal experience from start to finish.",
-      image: "https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=120&h=120&fit=crop",
+      image: "https://i.pinimg.com/736x/64/f6/e0/64f6e077e81bc5532ac901c82aa1ee13.jpg",
     },
     {
       id: 4,
-      name: "David Park",
+      name: "Somya Singh",
       role: "CTO",
       company: "FutureTech",
       content: "Innovative solutions that actually work. Their expertise and professionalism have been invaluable to our success story. Highly recommended to anyone.",
-      image: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=120&h=120&fit=crop",
+      image: "https://i.pinimg.com/736x/45/9b/3f/459b3f203b55e26088e6ec747e15ea07.jpg",
     },
   ];
 
+  const goTo = (newIndex, dir = 'next') => {
+    if (isAnimating) return;
+    setDirection(dir);
+    setIsAnimating(true);
+    setTimeout(() => {
+      setActiveIndex(newIndex);
+      setIsAnimating(false);
+    }, 350);
+  };
+
   const nextSlide = () => {
-    setActiveIndex((prev) => (prev + 1) % testimonials.length);
+    goTo((activeIndex + 1) % testimonials.length, 'next');
   };
 
   const prevSlide = () => {
-    setActiveIndex((prev) => (prev - 1 + testimonials.length) % testimonials.length);
+    goTo((activeIndex - 1 + testimonials.length) % testimonials.length, 'prev');
   };
 
+  useEffect(() => {
+    if (!isPaused) {
+      intervalRef.current = setInterval(() => {
+        setDirection('next');
+        setIsAnimating(true);
+        setTimeout(() => {
+          setActiveIndex(prev => (prev + 1) % testimonials.length);
+          setIsAnimating(false);
+        }, 350);
+      }, 4000);
+    }
+    return () => clearInterval(intervalRef.current);
+  }, [isPaused, testimonials.length]);
+
+  const current = testimonials[activeIndex];
+
   return (
-    <div className="bg-black text-white min-h-screen flex items-center px-6 py-16 relative">
-      <div className="max-w-7xl mx-auto w-full">
-        
-        {/* Main Content Grid */}
-        <div className="grid md:grid-cols-12 gap-12 items-center">
-          
-          {/* Left Section - Title & Navigation */}
-          <div className="md:col-span-4">
-            <div className="mb-12">
-              <div 
-                className="text-sm font-semibold mb-4 tracking-widest"
-                style={{ 
-                  fontFamily: 'Inter, sans-serif',
-                  color: '#4795fe'
-                }}
-              >
-                WHAT THEY SAY
-              </div>
-              <h2 
-                className="text-5xl md:text-6xl font-bold leading-tight"
-                style={{ fontFamily: "'Orbitron', 'Rajdhani', 'Exo 2', sans-serif" }}
-              >
-                CLIENT
-                <br />
-                <span style={{ color: '#4795fe' }}>STORIES</span>
-              </h2>
+    <div
+      style={{
+        background: '#000',
+        color: '#fff',
+        minHeight: '100svh',
+        display: 'flex',
+        alignItems: 'center',
+        padding: 'clamp(40px, 8vh, 80px) clamp(16px, 5vw, 48px)',
+        position: 'relative',
+        boxSizing: 'border-box',
+        /* ✅ FIX: prevents sliding card from expanding page width */
+        overflow: 'hidden',
+      }}
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+    >
+      <div style={{ maxWidth: '1200px', margin: '0 auto', width: '100%' }}>
+
+        {/* Main Grid */}
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 300px), 1fr))',
+            gap: 'clamp(32px, 6vw, 64px)',
+            alignItems: 'center',
+          }}
+        >
+
+          {/* Left — Title & Controls */}
+          <div>
+            <div
+              style={{
+                fontFamily: 'Inter, sans-serif',
+                fontSize: 'clamp(0.65rem, 1.2vw, 0.8rem)',
+                fontWeight: '600',
+                letterSpacing: '0.2em',
+                color: '#4795fe',
+                marginBottom: 'clamp(10px, 2vh, 16px)',
+                textTransform: 'uppercase',
+              }}
+            >
+              WHAT THEY SAY
             </div>
 
-            {/* Navigation */}
-            <div className="flex items-center gap-4 mb-8">
+            <h2
+              style={{
+                fontFamily: "'Orbitron', 'Rajdhani', 'Exo 2', sans-serif",
+                fontSize: 'clamp(2.2rem, 6vw, 4rem)',
+                fontWeight: '700',
+                lineHeight: 1.1,
+                margin: '0 0 clamp(24px, 5vh, 48px) 0',
+              }}
+            >
+              CLIENT
+              <br />
+              <span style={{ color: '#4795fe' }}>STORIES</span>
+            </h2>
+
+            <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginBottom: 'clamp(16px, 3vh, 24px)' }}>
               <button
                 onClick={prevSlide}
-                className="w-12 h-12 rounded-full border border-zinc-700  flex items-center justify-center hover:border-[#4795fe] transition-colors duration-300"
+                style={{
+                  width: 'clamp(40px, 6vw, 48px)',
+                  height: 'clamp(40px, 6vw, 48px)',
+                  borderRadius: '50%',
+                  border: '1px solid #3f3f46',
+                  background: 'transparent',
+                  color: '#fff',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  cursor: 'pointer',
+                  transition: 'border-color 0.3s, background 0.3s',
+                  flexShrink: 0,
+                }}
+                onMouseEnter={e => { e.currentTarget.style.borderColor = '#4795fe'; e.currentTarget.style.background = 'rgba(71,149,254,0.08)'; }}
+                onMouseLeave={e => { e.currentTarget.style.borderColor = '#3f3f46'; e.currentTarget.style.background = 'transparent'; }}
+                aria-label="Previous testimonial"
               >
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
                 </svg>
               </button>
+
               <button
                 onClick={nextSlide}
-                className="w-12 h-12 rounded-full border border-zinc-700 flex items-center justify-center hover:border-[#4795fe] transition-colors duration-300"
+                style={{
+                  width: 'clamp(40px, 6vw, 48px)',
+                  height: 'clamp(40px, 6vw, 48px)',
+                  borderRadius: '50%',
+                  border: '1px solid #3f3f46',
+                  background: 'transparent',
+                  color: '#fff',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  cursor: 'pointer',
+                  transition: 'border-color 0.3s, background 0.3s',
+                  flexShrink: 0,
+                }}
+                onMouseEnter={e => { e.currentTarget.style.borderColor = '#4795fe'; e.currentTarget.style.background = 'rgba(71,149,254,0.08)'; }}
+                onMouseLeave={e => { e.currentTarget.style.borderColor = '#3f3f46'; e.currentTarget.style.background = 'transparent'; }}
+                aria-label="Next testimonial"
               >
-                <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
                 </svg>
               </button>
+
+              <div
+                style={{
+                  marginLeft: '8px',
+                  fontSize: '0.65rem',
+                  color: isPaused ? '#9ca3af' : '#4795fe',
+                  letterSpacing: '0.12em',
+                  textTransform: 'uppercase',
+                  fontFamily: 'Inter, sans-serif',
+                  transition: 'color 0.3s',
+                }}
+              >
+                {isPaused ? 'Paused' : 'Auto'}
+              </div>
             </div>
 
-            {/* Progress Indicator */}
-            <div className="flex gap-2">
+            <div style={{ display: 'flex', gap: '8px', alignItems: 'center' }}>
               {testimonials.map((_, index) => (
-                <div
+                <button
                   key={index}
-                  className={`h-1 rounded-full transition-all duration-500 ${
-                    index === activeIndex ? 'w-12 bg-[#4795fe]' : 'w-8 bg-zinc-800'
-                  }`}
+                  onClick={() => goTo(index, index > activeIndex ? 'next' : 'prev')}
+                  aria-label={`Go to testimonial ${index + 1}`}
+                  style={{
+                    height: '4px',
+                    width: index === activeIndex ? '40px' : '24px',
+                    borderRadius: '9999px',
+                    background: index === activeIndex ? '#4795fe' : '#27272a',
+                    border: 'none',
+                    cursor: 'pointer',
+                    padding: 0,
+                    transition: 'width 0.4s ease, background 0.4s ease',
+                  }}
                 />
               ))}
             </div>
           </div>
 
-          {/* Right Section - Testimonial Content */}
-          <div className="md:col-span-8">
-            <div className="relative">
-              {/* Quote Mark */}
-       
+          {/* Right — Testimonial Card */}
+          {/* ✅ FIX: overflow hidden here clips the sliding card within its column */}
+          <div style={{ position: 'relative', overflow: 'hidden', borderRadius: 'clamp(14px, 2.5vw, 20px)' }}>
+            <div
+              style={{
+                position: 'relative',
+                background: '#18181b',
+                borderRadius: 'clamp(14px, 2.5vw, 20px)',
+                padding: 'clamp(24px, 5vw, 48px)',
+                border: '1px solid #27272a',
+                boxShadow: '0 8px 48px rgba(0,0,0,0.6), 0 0 0 1px rgba(71,149,254,0.06)',
+                overflow: 'hidden',
+                opacity: isAnimating ? 0 : 1,
+                transform: isAnimating
+                  ? `translateX(${direction === 'next' ? '32px' : '-32px'})`
+                  : 'translateX(0)',
+                transition: 'opacity 0.35s ease, transform 0.35s ease',
+              }}
+            >
+              <div style={{
+                fontSize: 'clamp(3rem, 8vw, 5rem)',
+                lineHeight: 1,
+                color: 'rgba(71,149,254,0.2)',
+                fontFamily: 'Georgia, serif',
+                marginBottom: 'clamp(8px, 1.5vh, 16px)',
+                userSelect: 'none',
+              }}>
+                "
+              </div>
 
-              {/* Content */}
-              <div className="relative z-10 bg-zinc-800 rounded-2xl p-8 md:p-12 border border-zinc-800/50">
-                <p 
-                  className="text-2xl md:text-3xl leading-relaxed mb-10 text-gray-200"
-                  style={{ fontFamily: 'Inter, sans-serif' }}
-                >
-                  {testimonials[activeIndex].content}
-                </p>
+              <p
+                style={{
+                  fontFamily: 'Inter, sans-serif',
+                  fontSize: 'clamp(1rem, 2.2vw, 1.5rem)',
+                  lineHeight: 1.7,
+                  color: '#e4e4e7',
+                  margin: '0 0 clamp(20px, 4vh, 40px) 0',
+                }}
+              >
+                {current.content}
+              </p>
 
-                {/* Author Info */}
-                <div className="flex items-center gap-5 pt-8 border-t border-zinc-800">
+              <div style={{ borderTop: '1px solid #27272a', paddingTop: 'clamp(16px, 3vh, 28px)' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: 'clamp(12px, 2vw, 20px)' }}>
                   <img
-                    src={testimonials[activeIndex].image}
-                    alt={testimonials[activeIndex].name}
-                    className="w-16 h-16 rounded-full object-cover ring-2 ring-[#4795fe]/50"
+                    src={current.image}
+                    alt={current.name}
+                    style={{
+                      width: 'clamp(48px, 8vw, 64px)',
+                      height: 'clamp(48px, 8vw, 64px)',
+                      borderRadius: '50%',
+                      objectFit: 'cover',
+                      flexShrink: 0,
+                      boxShadow: '0 0 0 2px rgba(71,149,254,0.4)',
+                    }}
                   />
                   <div>
-                    <h4 
-                      className="text-xl font-semibold mb-1"
-                      style={{ fontFamily: 'Inter, sans-serif' }}
-                    >
-                      {testimonials[activeIndex].name}
-                    </h4>
-                    <p 
-                      className="text-sm"
-                      style={{ 
+                    <h4
+                      style={{
                         fontFamily: 'Inter, sans-serif',
-                        color: '#4795fe'
+                        fontSize: 'clamp(0.9rem, 1.8vw, 1.15rem)',
+                        fontWeight: '600',
+                        margin: '0 0 2px 0',
+                        color: '#fff',
                       }}
                     >
-                      {testimonials[activeIndex].role}
+                      {current.name}
+                    </h4>
+                    <p style={{
+                      fontFamily: 'Inter, sans-serif',
+                      fontSize: 'clamp(0.75rem, 1.2vw, 0.875rem)',
+                      color: '#4795fe',
+                      margin: '0 0 2px 0',
+                    }}>
+                      {current.role}
                     </p>
-                    <p 
-                      className="text-sm text-gray-500"
-                      style={{ fontFamily: 'Inter, sans-serif' }}
-                    >
-                      {testimonials[activeIndex].company}
+                    <p style={{
+                      fontFamily: 'Inter, sans-serif',
+                      fontSize: 'clamp(0.7rem, 1.1vw, 0.8rem)',
+                      color: '#71717a',
+                      margin: 0,
+                    }}>
+                      {current.company}
                     </p>
                   </div>
                 </div>
               </div>
 
-              {/* Decorative Element */}
-              <div 
-                className="absolute -bottom-4 -right-4 w-32 h-32 rounded-full blur-3xl opacity-20 -z-10"
-                style={{ backgroundColor: '#4795fe' }}
-              ></div>
+              <div style={{
+                position: 'absolute',
+                bottom: 0,
+                left: 0,
+                right: 0,
+                height: '3px',
+                background: '#27272a',
+                borderRadius: '0 0 20px 20px',
+                overflow: 'hidden',
+              }}>
+                <div
+                  key={activeIndex}
+                  style={{
+                    height: '100%',
+                    background: 'linear-gradient(90deg, #4795fe, rgba(71,149,254,0.5))',
+                    borderRadius: 'inherit',
+                    animation: isPaused ? 'none' : 'timerBar 4s linear forwards',
+                  }}
+                />
+              </div>
             </div>
+
+            <div style={{
+              position: 'absolute',
+              bottom: '-20px',
+              right: '-20px',
+              width: 'clamp(80px, 15vw, 140px)',
+              height: 'clamp(80px, 15vw, 140px)',
+              borderRadius: '50%',
+              background: '#4795fe',
+              filter: 'blur(60px)',
+              opacity: 0.15,
+              zIndex: -1,
+              pointerEvents: 'none',
+            }} />
           </div>
         </div>
 
- 
+        <div
+          style={{
+            display: 'flex',
+            justifyContent: 'center',
+            gap: '8px',
+            marginTop: 'clamp(24px, 4vh, 40px)',
+          }}
+          className="mobile-dots"
+        >
+          {testimonials.map((_, index) => (
+            <button
+              key={index}
+              onClick={() => goTo(index, index > activeIndex ? 'next' : 'prev')}
+              aria-label={`Testimonial ${index + 1}`}
+              style={{
+                width: index === activeIndex ? '24px' : '8px',
+                height: '8px',
+                borderRadius: '9999px',
+                background: index === activeIndex ? '#4795fe' : '#3f3f46',
+                border: 'none',
+                cursor: 'pointer',
+                padding: 0,
+                transition: 'width 0.4s ease, background 0.4s ease',
+              }}
+            />
+          ))}
+        </div>
       </div>
+
+      <style>{`
+        @keyframes timerBar {
+          from { width: 0%; }
+          to { width: 100%; }
+        }
+        @media (min-width: 640px) {
+          .mobile-dots { display: none !important; }
+        }
+        * { -webkit-text-size-adjust: 100%; }
+        button { touch-action: manipulation; }
+      `}</style>
     </div>
   );
 }

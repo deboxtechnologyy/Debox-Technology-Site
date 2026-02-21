@@ -18,7 +18,7 @@ export const projects = [
     tags: ["ReactJS", "Tailwind"],
     category: "React",
     type: ["Business & Corporate"],
-    image: "/thumb-img/jayem-manufacturing.png",
+    image: "/thumb-img/jayem-india.png",
     link: "https://jayem-india.com/",
   },
     {
@@ -28,7 +28,7 @@ export const projects = [
     tags: ["ReactJS", "Tailwind"],
     category: "React",
     type: ["Creative & Media", "Business & Corporate"],
-    image: "/thumb-img/jns-global.png",
+    image: "/thumb-img/jns.png",
     link: "https://jnsglobaltech.com/",
   },
    {
@@ -48,7 +48,7 @@ export const projects = [
     tags: ["ReactJS", "Tailwind"],
     category: "React",
     type: ["Home & Lifestyle", "E-Commerce & Brands"],
-    image: "/thumb-img/luxury-interiors.png",
+    image: "/thumb-img/luxury-interior.png",
     link: "https://luxuryinteriors.online/",
   },
   
@@ -59,7 +59,7 @@ export const projects = [
     tags: ["ReactJS", "Tailwind"],
     category: "React",
     type: ["Creative & Media"],
-    image: "/thumb-img/jk-digital-photostudio.png",
+    image: "/thumb-img/jk-photostudio.png",
     link: "https://jkdigitalphotostudio.in/",
   },
 
@@ -71,7 +71,7 @@ export const projects = [
     tags: ["ReactJS", "Tailwind"],
     category: "React",
     type: ["Home & Lifestyle", "E-Commerce & Brands"],
-    image: "/thumb-img/krishna-plant-house.png",
+    image: "/thumb-img/krishna-plants.png",
     link: "https://krishnaplanthouse.com/",
   },
   {
@@ -81,7 +81,7 @@ export const projects = [
     tags: ["ReactJS", "Tailwind"],
     category: "React",
     type: ["Business & Corporate"],
-    image: "/thumb-img/ss-engineers.png",
+    image: "/thumb-img/ss-engineer.png",
     link: "https://ssengineers.online/",
   },
   {
@@ -91,8 +91,8 @@ export const projects = [
     tags: ["ReactJS", "Tailwind"],
     category: "React",
     type: ["Creative & Media"],
-    image: "/thumb-img/kanchan-studio.png",
-    link: "https://test1.deboxtechnology.com/",
+    image: "/thumb-img/kp-photostudio.png",
+    link: "https://kpstudioandphotoframing.in/",
   },
  
   {
@@ -155,7 +155,7 @@ export const projects = [
     tags: ["WordPress", "PHP"],
     category: "WordPress",
     type: ["E-Commerce & Brands", "Home & Lifestyle"],
-    image: "/thumb-img/shri-gananath.png",
+    image: "/thumb-img/shri-ganath.png",
     link: "https://shrigananath.com/",
   },
   {
@@ -165,7 +165,7 @@ export const projects = [
     tags: ["WordPress", "PHP"],
     category: "WordPress",
     type: ["E-Commerce & Brands", "Pet Care"],
-    image: "/thumb-img/shupeerpet.png",
+    image: "/thumb-img/super-pet.png",
     link: "https://shuperpet.in/",
   },
   {
@@ -175,7 +175,7 @@ export const projects = [
     tags: ["WordPress"],
     category: "WordPress",
     type: ["Business & Corporate"],
-    image: "/thumb-img/mangalam-taxsavo.png",
+    image: "/thumb-img/mangalam-tax.png",
     link: "https://mangalamtaxsavo.com/",
   },
   {
@@ -225,8 +225,110 @@ export const projects = [
     tags: ["WordPress"],
     category: "WordPress",
     type: ["NGO"],
-    image: "/thumb-img/dadima-trust.png",
+    image: "/thumb-img/dadi-maa.png",
     link: "https://dadimaatrust.in/",
   },
+  {
+  title: "Trilok Taxi",
+  description:
+    "Reliable taxi booking service offering local and outstation rides with professional drivers and 24/7 availability.",
+  tags: ["ReactJS", "Tailwind"],
+  category: "React",
+  type: ["Transportation Services"],
+  image: "/thumb-img/trilok-taxi.png",
+  link: "https://triloktourandtravels.in/",
+},
+{
+  title: "Noida Taxi Service",
+  description:
+    "Affordable and quick cab services in Noida & NCR with airport transfers and outstation travel solutions.",
+  tags: ["ReactJS", "Tailwind"],
+  category: "React",
+  type: ["Transportation Services"],
+  image: "/thumb-img/noida-taxi.png",
+  link: "hhttps://noidataxiservice.com/",
+},
+{
+  title: "Fine Taxi Service",
+  description:
+    "Premium taxi service providing safe, comfortable and punctual rides for business and personal travel.",
+  tags: ["ReactJS", "Tailwind"],
+  category: "React",
+  type: ["Transportation Services"],
+  image: "/thumb-img/fine-taxi.png",
+  link: "https://finetaxiservice.com/",
+},
+{
+  title: "Vinay Funeral",
+  description:
+    "Compassionate funeral support services offering cremation assistance, ambulance support, and ritual arrangements.",
+  tags: ["ReactJS", "Tailwind"],
+  category: "React",
+  type: ["Emergency Services"],
+  image: "/thumb-img/vinay-funeral.png",
+  link: "https://vinay-ambulance.vercel.app/",
+},
+{
+  title: "Alok Gautam KP Vaastu",
+  description:
+    "Professional KP Astrology and Vaastu consultancy providing accurate guidance for life, career, and property alignment.",
+  tags: ["ReactJS", "Tailwind"],
+  category: "React",
+  type: ["Spiritual", "Consultancy"],
+  image: "/thumb-img/kpvaastu.png",
+  link: "https://finetaxiservice.com/",
+},
+{
+  title: "SN Laxmi",
+  description:
+    "Spiritual and devotional services platform dedicated to traditional rituals, pooja services, and divine consultations.",
+  tags: ["ReactJS", "Tailwind"],
+  category: "React",
+  type: ["Spiritual"],
+  image: "/thumb-img/snlaxmi.png",
+  link: "https://snlaxmi.com/",
+},
+{
+  title: "Prime Rescue",
+  description:
+    "24/7 emergency rescue and ambulance services with ICU-equipped vehicles for critical patient transport.",
+  tags: ["ReactJS", "Tailwind"],
+  category: "React",
+  type: ["Emergency Services"],
+  image: "/thumb-img/prime-rescue.png",
+  link: "https://prrimerescue.vercel.app/",
+},
+
+{
+  title: "Dreemwheel",
+  description:
+    "Modern car rental and mobility platform offering seamless booking, transparent pricing, and reliable service.",
+  tags: ["ReactJS", "Tailwind"],
+  category: "React",
+  type: ["Transportation Services"],
+  image: "/thumb-img/dreemwheel.png",
+  link: "https://dreamwheelsemobitity.in/",
+},
+{
+  title: "New Humsafar Ambulance Service",
+  description:
+    "24/7 emergency ambulance service providing ICU-equipped vehicles, oxygen support, and rapid patient transport across NCR.",
+  tags: ["WordPress", "PHP"],
+  category: "WordPress",
+  type: ["Emergency Services"],
+  image: "/thumb-img/new-humsafar.png",
+  link: "https://newhumsafarhealthcareambulanceservice.com/",
+},
+{
+  title: "Astropalace",
+  description:
+    "Astrology and horoscope consultation platform offering birth chart analysis, remedies, and spiritual guidance.",
+  tags: ["WordPress", "PHP"],
+  category: "WordPress",
+  type: ["Spiritual", "Consultancy"],
+  image: "/thumb-img/astro-palace.png",
+  link: "https://astropalace.in/",
+},
 
 ];
+

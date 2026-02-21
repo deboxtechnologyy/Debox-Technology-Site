@@ -1,256 +1,277 @@
 import React, { useState, useRef } from 'react';
+import { Link } from 'react-router-dom';
+const services = [
+  {
+    id: "website-development",
+    title: "Web Development",
+    description: "Custom websites and web applications built with modern technologies for optimal performance and user experience.",
+    icon: "💻",
+    features: ["React & Next.js", "Responsive Design", "SEO Optimized"]
+  },
+  {
+    id: "website-maintenance",
+    title: "Website Maintenance",
+    description: "Native and cross-platform mobile applications designed to engage users and drive business growth.",
+    icon: "📱",
+    features: ["iOS & Android", "React Native", "Push Notifications"]
+  },
+  {
+    id: "seo-optimization",
+    title: "SEO Optimization",
+    description: "Intuitive and beautiful interfaces that put users first, combining aesthetics with functionality.",
+    icon: "🎨",
+    features: ["Figma Design", "User Research", "Prototyping"]
+  }
+];
 
-export default function ServicesSection() {
-  const services = [
-    {
-      id: 1,
-      title: "Web Development",
-      description: "Custom websites and web applications built with modern technologies for optimal performance and user experience.",
-      icon: "💻",
-      features: ["React & Next.js", "Responsive Design", "SEO Optimized"]
-    },
-    {
-      id: 2,
-      title: "Mobile Apps",
-      description: "Native and cross-platform mobile applications designed to engage users and drive business growth.",
-      icon: "📱",
-      features: ["iOS & Android", "React Native", "Push Notifications"]
-    },
-    {
-      id: 3,
-      title: "UI/UX Design",
-      description: "Intuitive and beautiful interfaces that put users first, combining aesthetics with functionality.",
-      icon: "🎨",
-      features: ["Figma Design", "User Research", "Prototyping"]
-    },
-    {
-      id: 4,
-      title: "Cloud Solutions",
-      description: "Scalable cloud infrastructure and services to power your digital transformation journey.",
-      icon: "☁️",
-      features: ["AWS & Azure", "Auto Scaling", "24/7 Monitoring"]
-    },
-    {
-      id: 5,
-      title: "AI Integration",
-      description: "Leverage artificial intelligence to automate processes and gain valuable insights from your data.",
-      icon: "🤖",
-      features: ["Machine Learning", "NLP & ChatBots", "Data Analytics"]
-    },
-    {
-      id: 6,
-      title: "Consulting",
-      description: "Strategic technology consulting to help you make informed decisions and achieve your goals.",
-      icon: "💡",
-      features: ["Tech Strategy", "Digital Transform", "Code Review"]
-    }
-  ];
+function ServiceCard({ service, index }) {
+  const [isHovered, setIsHovered] = useState(false);
+  const [mousePos, setMousePos] = useState({ x: 0, y: 0 });
+  const cardRef = useRef(null);
 
-  const ServiceCard = ({ service, index }) => {
-    const [isHovered, setIsHovered] = useState(false);
-    const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
-    const cardRef = useRef(null);
-
-    const handleMouseMove = (e) => {
-      if (!cardRef.current) return;
-      const rect = cardRef.current.getBoundingClientRect();
-      setMousePosition({
-        x: e.clientX - rect.left,
-        y: e.clientY - rect.top,
-      });
-    };
-
-    return (
-      <div
-        ref={cardRef}
-        className="group relative"
-        style={{
-          animation: `slideInUp 0.8s ease-out ${index * 0.15}s backwards`,
-        }}
-        onMouseEnter={() => setIsHovered(true)}
-        onMouseLeave={() => setIsHovered(false)}
-        onMouseMove={handleMouseMove}
-      >
-        {/* Glow Effect on Hover */}
-        {/* <div 
-          className={`absolute -inset-0.5 bg-[#4795fe] rounded-3xl blur-lg transition-opacity duration-500 ${isHovered ? 'opacity-30' : 'opacity-0'}`}
-        ></div> */}
-
-        {/* Main Card */}
-        <div className={`relative h-full bg-zinc-900 border-2 rounded-3xl overflow-hidden transition-all duration-500 ${isHovered ? 'border-[#4795fe]' : 'border-zinc-800'}`}>
-          
-          {/* Spotlight Effect Following Mouse */}
-          {isHovered && (
-            <div
-              className="absolute inset-0 opacity-30 pointer-events-none"
-              style={{
-                background: `radial-gradient(circle 200px at ${mousePosition.x}px ${mousePosition.y}px, rgba(255, 255, 255, 0.5), transparent)`,
-              }}
-            ></div>
-          )}
-
-          {/* Content Container */}
-          <div className="relative p-8 h-full flex flex-col">
-            
-            {/* Icon Section */}
-            <div className="mb-6 relative">
-         
-              {/* Animated Ring */}
-              {/* <div className={`absolute inset-0 w-20 h-20 rounded-2xl border-2 border-[#4795fe] transition-all duration-700 ${isHovered ? 'scale-125 opacity-0' : 'scale-100 opacity-0'}`}></div> */}
-            </div>
-
-            {/* Text Content */}
-            <div className="flex-1">
-              <h3 
-                className={`text-2xl font-bold mb-3 transition-colors duration-300 ${isHovered ? 'text-[#4795fe]' : 'text-white'}`}
-                style={{ fontFamily: "'Orbitron', 'Rajdhani', 'Exo 2', sans-serif" }}
-              >
-                {service.title}
-              </h3>
-
-              <p 
-                className="text-gray-400 leading-relaxed mb-6 text-sm"
-                style={{ fontFamily: "'Inter', sans-serif" }}
-              >
-                {service.description}
-              </p>
-
-              {/* Features - Always Visible but Styled Differently */}
-              <div className="space-y-2.5">
-                {service.features.map((feature, idx) => (
-                  <div 
-                    key={idx}
-                    className={`flex items-center gap-3 transition-all duration-300 ${isHovered ? 'translate-x-2' : ''}`}
-                    style={{
-                      transitionDelay: isHovered ? `${idx * 50}ms` : '0ms'
-                    }}
-                  >
-                    <div className={`w-1.5 h-1.5 rounded-full transition-all duration-300 ${isHovered ? 'bg-[#4795fe] scale-150' : 'bg-zinc-600'}`}></div>
-                    <span 
-                      className={`text-sm transition-colors duration-300 ${isHovered ? 'text-gray-300' : 'text-gray-500'}`}
-                      style={{ fontFamily: "'Inter', sans-serif" }}
-                    >
-                      {feature}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Bottom Action */}
-            <div className="mt-6 pt-6 border-t border-zinc-800">
-              <div className={`flex items-center gap-2 text-sm font-semibold transition-all duration-300 ${isHovered ? 'text-[#4795fe] translate-x-2' : 'text-gray-500'}`}>
-                <span style={{ fontFamily: "'Inter', sans-serif" }}>Learn More</span>
-                <svg 
-                  className={`w-4 h-4 transition-transform duration-300 ${isHovered ? 'translate-x-1' : ''}`} 
-                  fill="none" 
-                  stroke="currentColor" 
-                  viewBox="0 0 24 24"
-                >
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
-                </svg>
-              </div>
-            </div>
-
-            {/* Diagonal Line Accent */}
-            <div className={`absolute top-0 right-0 w-32 h-32 transition-opacity duration-500 ${isHovered ? 'opacity-100' : 'opacity-0'}`}>
-              <div className="absolute top-0 right-0 w-full h-0.5 bg-gradient-to-l from-[#4795fe] to-transparent origin-right rotate-45"></div>
-            </div>
-          </div>
-
-          {/* Bottom Border Highlight */}
-          <div className={`absolute bottom-0 left-0 right-0 h-1 bg-[#4795fe] transition-all duration-500 ${isHovered ? 'opacity-100' : 'opacity-0'}`}>
-            <div className="h-full w-full bg-gradient-to-r from-transparent via-[#4795fe] to-transparent animate-shimmer"></div>
-          </div>
-        </div>
-      </div>
-    );
+  const handleMouseMove = (e) => {
+    if (!cardRef.current) return;
+    const rect = cardRef.current.getBoundingClientRect();
+    setMousePos({ x: e.clientX - rect.left, y: e.clientY - rect.top });
   };
 
   return (
-    <section className="relative bg-black py-24 px-6 overflow-hidden">
-      {/* Background Elements */}
-      <div className="absolute inset-0">
-        {/* Radial Gradient */}
-        <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-[#4795fe]/5 rounded-full blur-3xl"></div>
-        
-        {/* Animated Lines */}
-        <div className="absolute inset-0 opacity-20">
-          <div className="absolute top-0 left-1/4 w-px h-full bg-gradient-to-b from-transparent via-[#4795fe] to-transparent"></div>
-          <div className="absolute top-0 left-2/4 w-px h-full bg-gradient-to-b from-transparent via-[#4795fe] to-transparent"></div>
-          <div className="absolute top-0 left-3/4 w-px h-full bg-gradient-to-b from-transparent via-[#4795fe] to-transparent"></div>
+    <div
+      ref={cardRef}
+      onMouseEnter={() => setIsHovered(true)}
+      onMouseLeave={() => setIsHovered(false)}
+      onMouseMove={handleMouseMove}
+      className="service-card-wrapper"
+      style={{ animation: `slideInUp 0.8s ease-out ${index * 0.15}s backwards` }}
+    >
+      {/* Card */}
+      <div style={{
+        position: 'relative',
+        height: '100%',
+        backgroundColor: '#18181b',
+        border: `2px solid ${isHovered ? '#4795fe' : '#27272a'}`,
+        borderRadius: '1.5rem',
+        overflow: 'hidden',
+        transition: 'border-color 0.5s ease',
+      }}>
+
+        {/* Spotlight */}
+        {isHovered && (
+          <div style={{
+            position: 'absolute', inset: 0, pointerEvents: 'none', opacity: 0.3,
+            background: `radial-gradient(circle 200px at ${mousePos.x}px ${mousePos.y}px, rgba(255,255,255,0.5), transparent)`,
+          }} />
+        )}
+
+        {/* Content */}
+        <div style={{
+          padding: 'clamp(1.25rem, 3vw, 2rem)',
+          height: '100%',
+          display: 'flex',
+          flexDirection: 'column',
+          boxSizing: 'border-box',
+        }}>
+
+          <div style={{ flex: 1 }}>
+            <h3 style={{
+              fontFamily: "'Orbitron', 'Rajdhani', sans-serif",
+              fontSize: 'clamp(1.1rem, 2vw, 1.5rem)',
+              fontWeight: 700,
+              color: isHovered ? '#4795fe' : '#ffffff',
+              marginBottom: '0.75rem',
+              transition: 'color 0.3s ease',
+            }}>
+              {service.title}
+            </h3>
+
+            <p style={{
+              fontFamily: 'Inter, sans-serif',
+              fontSize: 'clamp(0.8rem, 1.2vw, 0.875rem)',
+              color: '#9ca3af',
+              lineHeight: 1.7,
+              marginBottom: '1.5rem',
+            }}>
+              {service.description}
+            </p>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '0.625rem' }}>
+              {service.features.map((feature, idx) => (
+                <div key={idx} style={{
+                  display: 'flex', alignItems: 'center', gap: '0.75rem',
+                  transform: isHovered ? 'translateX(8px)' : 'translateX(0)',
+                  transition: `transform 0.3s ease ${idx * 50}ms`,
+                }}>
+                  <div style={{
+                    width: 6, height: 6, borderRadius: '50%', flexShrink: 0,
+                    backgroundColor: isHovered ? '#4795fe' : '#52525b',
+                    transform: isHovered ? 'scale(1.5)' : 'scale(1)',
+                    transition: 'all 0.3s ease',
+                  }} />
+                  <span style={{
+                    fontFamily: 'Inter, sans-serif',
+                    fontSize: 'clamp(0.75rem, 1.1vw, 0.875rem)',
+                    color: isHovered ? '#d1d5db' : '#6b7280',
+                    transition: 'color 0.3s ease',
+                  }}>
+                    {feature}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Bottom Action */}
+          <Link to={`/services/${service.id}`} style={{ textDecoration: 'none' }}>
+          <div style={{ marginTop: '1.5rem', paddingTop: '1.5rem', borderTop: '1px solid #27272a' }}>
+            <div style={{
+              display: 'flex', alignItems: 'center', gap: '0.5rem',
+              fontSize: '0.875rem', fontWeight: 600,
+              color: isHovered ? '#4795fe' : '#6b7280',
+              transform: isHovered ? 'translateX(8px)' : 'translateX(0)',
+              transition: 'all 0.3s ease',
+            }}>
+              <span style={{ fontFamily: 'Inter, sans-serif' }}>Learn More</span>
+              <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24"
+                style={{ transform: isHovered ? 'translateX(4px)' : 'translateX(0)', transition: 'transform 0.3s ease' }}>
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17 8l4 4m0 0l-4 4m4-4H3" />
+              </svg>
+            </div>
+          </div>
+          </Link>
+
+          {/* Diagonal Accent */}
+          <div style={{
+            position: 'absolute', top: 0, right: 0, width: 128, height: 128,
+            opacity: isHovered ? 1 : 0, transition: 'opacity 0.5s ease', pointerEvents: 'none',
+          }}>
+            <div style={{
+              position: 'absolute', top: 0, right: 0, width: '100%', height: 2,
+              background: 'linear-gradient(to left, #4795fe, transparent)',
+              transformOrigin: 'right', transform: 'rotate(45deg)',
+            }} />
+          </div>
         </div>
+
+        {/* Bottom shimmer bar */}
+        <div style={{
+          position: 'absolute', bottom: 0, left: 0, right: 0, height: 4,
+          opacity: isHovered ? 1 : 0, transition: 'opacity 0.5s ease',
+          background: 'linear-gradient(to right, transparent, #4795fe, transparent)',
+        }} />
       </div>
+    </div>
+  );
+}
 
-      <div className="max-w-7xl mx-auto relative z-10">
+export default function ServicesSection() {
+  return (
+    <section style={{
+      position: 'relative',
+      backgroundColor: '#000',
+      padding: 'clamp(3rem, 6vw, 6rem) clamp(1rem, 5vw, 2rem)',
+      overflow: 'hidden',
+    }}>
+
+      {/* Background Glow */}
+      <div style={{
+        position: 'absolute', top: '50%', left: '50%',
+        transform: 'translate(-50%, -50%)',
+        width: 'clamp(280px, 60vw, 800px)', height: 'clamp(280px, 60vw, 800px)',
+        background: 'rgba(71,149,254,0.05)', borderRadius: '50%',
+        filter: 'blur(80px)', pointerEvents: 'none',
+      }} />
+
+      <div style={{ maxWidth: 1280, margin: '0 auto', position: 'relative', zIndex: 10 }}>
+
         {/* Header */}
-        <div className="text-center mb-20">
-          {/* Badge */}
-          <div className="inline-flex items-center gap-2 mb-6 px-5 py-2.5 bg-[#4795fe]/10 border border-[#4795fe]/30 rounded-full backdrop-blur-sm">
-
-            <span 
-              className="text-[#4795fe] text-xs font-bold tracking-widest uppercase"
-              style={{ fontFamily: "'Inter', sans-serif" }}
-            >
+        <div style={{ textAlign: 'center', marginBottom: 'clamp(2.5rem, 6vw, 5rem)' }}>
+          <div style={{
+            display: 'inline-flex', alignItems: 'center', gap: 8,
+            marginBottom: '1.5rem', padding: '0.5rem 1.25rem',
+            background: 'rgba(71,149,254,0.1)', border: '1px solid rgba(71,149,254,0.3)',
+            borderRadius: 9999,
+          }}>
+            <span style={{
+              color: '#4795fe', fontSize: '0.7rem', fontWeight: 700,
+              letterSpacing: '0.15em', textTransform: 'uppercase', fontFamily: 'Inter, sans-serif',
+            }}>
               Our Services
             </span>
           </div>
 
-          {/* Title */}
-          <h2 
-            className="text-5xl md:text-6xl lg:text-7xl font-bold mb-6"
-            style={{ fontFamily: "'Orbitron', 'Rajdhani', 'Exo 2', sans-serif" }}
-          >
-            <span className="text-white">Elevate Your</span>
+          <h2 style={{
+            fontFamily: "'Orbitron', 'Rajdhani', sans-serif",
+            fontSize: 'clamp(1.75rem, 6vw, 5rem)',
+            fontWeight: 700, lineHeight: 1.15,
+            marginBottom: '1.25rem',
+            color: '#fff',
+          }}>
+            <span style={{ color: '#fff' }}>Elevate Your</span>
             <br />
-            <span className="relative inline-block">
-              <span className="text-[#4795fe]">Digital Presence</span>
-              <div className="absolute -bottom-2 left-0 right-0 h-1 bg-gradient-to-r from-transparent via-[#4795fe] to-transparent"></div>
+            <span style={{ position: 'relative', display: 'inline-block', marginTop: 4 }}>
+              <span style={{ color: '#4795fe' }}>Digital Presence</span>
+              <div style={{
+                position: 'absolute', bottom: -6, left: 0, right: 0, height: 3,
+                background: 'linear-gradient(to right, transparent, #4795fe, transparent)',
+              }} />
             </span>
           </h2>
 
-          {/* Subtitle */}
-          <p 
-            className="text-gray-400 text-lg max-w-2xl mx-auto leading-relaxed"
-            style={{ fontFamily: "'Inter', sans-serif" }}
-          >
+          <p style={{
+            fontFamily: 'Inter, sans-serif',
+            color: '#9ca3af', fontSize: 'clamp(0.875rem, 2vw, 1.125rem)',
+            maxWidth: 600, margin: '0 auto', lineHeight: 1.7,
+          }}>
             Innovative solutions engineered to transform your vision into reality
           </p>
         </div>
 
-        {/* Services Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 mb-20">
+        {/* Cards Grid — responsive via CSS class */}
+        <div className="services-grid">
           {services.map((service, index) => (
             <ServiceCard key={service.id} service={service} index={index} />
           ))}
         </div>
-
       </div>
 
-      <style jsx>{`
+      <style>{`
         @keyframes slideInUp {
-          from {
-            opacity: 0;
-            transform: translateY(40px);
+          from { opacity: 0; transform: translateY(40px); }
+          to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Card wrapper: stretch to fill grid cell height */
+        .service-card-wrapper {
+          display: flex;
+          flex-direction: column;
+        }
+        .service-card-wrapper > div {
+          flex: 1;
+        }
+
+        /* Grid: mobile-first stacked, then side-by-side */
+        .services-grid {
+          display: grid;
+          gap: clamp(1rem, 2.5vw, 2rem);
+          grid-template-columns: 1fr;             /* mobile: 1 column */
+        }
+
+        /* Tablet: 2 columns (middle card spans full on 3-item list) */
+        @media (min-width: 540px) and (max-width: 899px) {
+          .services-grid {
+            grid-template-columns: repeat(2, 1fr);
           }
-          to {
-            opacity: 1;
-            transform: translateY(0);
+          /* Make last odd card full width */
+          .services-grid .service-card-wrapper:last-child:nth-child(odd) {
+            grid-column: 1 / -1;
           }
         }
 
-        @keyframes shimmer {
-          0% {
-            background-position: -100% 0;
+        /* Desktop: 3 columns */
+        @media (min-width: 900px) {
+          .services-grid {
+            grid-template-columns: repeat(3, 1fr);
           }
-          100% {
-            background-position: 200% 0;
-          }
-        }
-
-        .animate-shimmer {
-          background-size: 200% 100%;
-          animation: shimmer 3s linear infinite;
         }
       `}</style>
     </section>

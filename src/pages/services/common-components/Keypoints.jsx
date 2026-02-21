@@ -1,6 +1,6 @@
 import React from "react";
 import { Zap, Shield, Code, Gauge, Users, Check } from "lucide-react";
-
+import { Link } from "react-router-dom";
 const iconMap = {
   Zap,
   Shield,
@@ -20,7 +20,7 @@ const KeypointsCard = ({
   onSecondaryClick
 }) => {
   return (
-    <div className="max-w-7xl mx-auto w-full bg-black ">
+    <div className="max-w-7xl mx-auto w-full bg-black  px-4 sm:px-6 lg:px-8 rounded-3xl">
       
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-16">
         
@@ -41,6 +41,8 @@ const KeypointsCard = ({
 
           {/* Buttons on left side */}
           <div className="space-y-4 hidden lg:block">
+            <div>
+            <Link to="/contact">
             <button 
               onClick={onPrimaryClick}
               className="w-full px-6 py-4 bg-[#4795fe] hover:bg-[#5ba5ff] rounded-xl font-bold text-base text-white transition-all duration-300"
@@ -48,6 +50,9 @@ const KeypointsCard = ({
             >
               {primaryButtonText}
             </button>
+            </Link>
+            </div>
+            <Link to="/about">
             <button 
               onClick={onSecondaryClick}
               className="w-full px-6 py-4 bg-zinc-800 hover:bg-zinc-700 rounded-xl font-bold text-base text-white transition-all duration-300"
@@ -55,6 +60,7 @@ const KeypointsCard = ({
             >
               {secondaryButtonText}
             </button>
+            </Link>
           </div>
         </div>
 
@@ -106,6 +112,8 @@ const KeypointsCard = ({
 
           {/* Mobile Buttons */}
           <div className="flex flex-col sm:flex-row gap-4 mt-10 lg:hidden">
+            <div>
+            <Link to="/contact">
             <button 
               onClick={onPrimaryClick}
               className="px-6 py-4 bg-[#4795fe] hover:bg-[#5ba5ff] rounded-xl font-bold text-base text-white transition-all duration-300"
@@ -113,6 +121,10 @@ const KeypointsCard = ({
             >
               {primaryButtonText}
             </button>
+            </Link>
+            </div>
+            
+              <Link to="/about">
             <button 
               onClick={onSecondaryClick}
               className="px-6 py-4 bg-zinc-800 hover:bg-zinc-700 rounded-xl font-bold text-base text-white transition-all duration-300"
@@ -120,6 +132,7 @@ const KeypointsCard = ({
             >
               {secondaryButtonText}
             </button>
+            </Link>
           </div>
         </div>
       </div>

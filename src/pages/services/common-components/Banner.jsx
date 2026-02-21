@@ -1,7 +1,6 @@
 import { Renderer, Program, Mesh, Color, Triangle } from "ogl";
 import { useEffect, useRef } from "react";
 
-// import './Banner.css';
 const VERT = `#version 300 es
 in vec2 position;
 void main() {
@@ -108,19 +107,93 @@ void main() {
 }
 `;
 
+const styles = `
+  .aurora-container {
+    position: relative;
+    background-color: #000;
+    width: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+
+  .aurora-container canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100% !important;
+    height: 100% !important;
+  }
+
+  .aurora-content {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    color: white;
+    z-index: 10;
+    padding: clamp(1rem, 5vw, 3rem);
+    box-sizing: border-box;
+  }
+
+  .aurora-title {
+    font-family: 'Orbitron', 'Rajdhani', 'Exo 2', sans-serif;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin: 0 0 clamp(0.5rem, 2vw, 1.25rem);
+    /* Fluid typography: 1.75rem on mobile → 4rem on desktop */
+    font-size: clamp(1.75rem, 6vw, 4rem);
+    max-width: 90%;
+    word-break: break-word;
+  }
+
+  .aurora-description {
+    font-family: 'Inter', sans-serif;
+    color: #787a91;
+    margin: 0;
+    /* Fluid typography: 0.875rem on mobile → 1.125rem on desktop */
+    font-size: clamp(0.875rem, 2.5vw, 1.125rem);
+    font-weight: 500;
+    line-height: 1.6;
+    max-width: min(48rem, 90%);
+  }
+
+  /* Tall / portrait mobile: give a bit more vertical breathing room */
+  @media (max-aspect-ratio: 3/4) {
+    .aurora-content {
+      justify-content: flex-end;
+      padding-bottom: clamp(2rem, 8vw, 5rem);
+    }
+  }
+`;
+
 export default function Aurora({ height = "400px", width = "100%", ...props }) {
   const {
     colorStops = ["#5227FF", "#7cff67", "#5227FF"],
     amplitude = 1.0,
     blend = 0.5,
     title = "Default Title",
-    description = "Default description goes here."
+    description = "Default description goes here.",
   } = props;
 
   const propsRef = useRef(props);
   propsRef.current = props;
 
   const ctnDom = useRef(null);
+
+  // Inject responsive styles once
+  useEffect(() => {
+    const id = "aurora-styles";
+    if (!document.getElementById(id)) {
+      const tag = document.createElement("style");
+      tag.id = id;
+      tag.textContent = styles;
+      document.head.appendChild(tag);
+    }
+  }, []);
 
   useEffect(() => {
     const ctn = ctnDom.current;
@@ -129,33 +202,33 @@ export default function Aurora({ height = "400px", width = "100%", ...props }) {
     const renderer = new Renderer({
       alpha: true,
       premultipliedAlpha: true,
-      antialias: true
+      antialias: true,
     });
 
     const gl = renderer.gl;
     gl.clearColor(0, 0, 0, 0);
     gl.enable(gl.BLEND);
     gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
-    gl.canvas.style.backgroundColor = 'transparent';
+    gl.canvas.style.backgroundColor = "transparent";
 
     let program;
 
     function resize() {
       if (!ctn) return;
-      const width = ctn.offsetWidth;
-      const height = ctn.offsetHeight;
-      renderer.setSize(width, height);
+      const w = ctn.offsetWidth;
+      const h = ctn.offsetHeight;
+      renderer.setSize(w, h);
       if (program) {
-        program.uniforms.uResolution.value = [width, height];
+        program.uniforms.uResolution.value = [w, h];
       }
     }
 
+    const ro = new ResizeObserver(resize);
+    ro.observe(ctn);
     window.addEventListener("resize", resize);
 
     const geometry = new Triangle(gl);
-    if (geometry.attributes.uv) {
-      delete geometry.attributes.uv;
-    }
+    if (geometry.attributes.uv) delete geometry.attributes.uv;
 
     const colorStopsArray = colorStops.map((hex) => {
       const c = new Color(hex);
@@ -170,8 +243,8 @@ export default function Aurora({ height = "400px", width = "100%", ...props }) {
         uAmplitude: { value: amplitude },
         uColorStops: { value: colorStopsArray },
         uResolution: { value: [ctn.offsetWidth, ctn.offsetHeight] },
-        uBlend: { value: blend }
-      }
+        uBlend: { value: blend },
+      },
     });
 
     const mesh = new Mesh(gl, { geometry, program });
@@ -197,28 +270,32 @@ export default function Aurora({ height = "400px", width = "100%", ...props }) {
 
     return () => {
       cancelAnimationFrame(animateId);
+      ro.disconnect();
       window.removeEventListener("resize", resize);
-      if (ctn && gl.canvas.parentNode === ctn) {
-        ctn.removeChild(gl.canvas);
-      }
+      if (ctn && gl.canvas.parentNode === ctn) ctn.removeChild(gl.canvas);
       gl.getExtension("WEBGL_lose_context")?.loseContext();
     };
   }, [amplitude]);
 
   return (
-    <div ref={ctnDom} style={{ height, width }}
-      className="aurora-container bg-[#000000] relative">
-      <div className="absolute inset-0 flex flex-col items-center justify-center text-white text-center mt-35 z-10 px-4">
-        <h1 className="text-4xl md:text-6xl font-bold  -mt-7"
-        style={
-          {
-            fontFamily: "'Orbitron', 'Rajdhani', 'Exo 2', sans-serif" 
-          }
-        }>{title}</h1>
-        <p className="text-lg font-medium ml-12 mr-12 inline-block text-[#787a91] mt-4 max-w-3xl mx-auto mt-5"
-        style={{
-          fontFamily:"'inter',sans-serif"
-        }}>{description}</p>
+    <div
+      ref={ctnDom}
+      className="aurora-container"
+      style={{ height, width }}
+    >
+      <div className="absolute inset-0 flex flex-col items-center justify-center text-white text-center z-10 px-4 mt-10">
+        <h1
+          className="text-4xl md:text-6xl font-bold"
+          style={{ fontFamily: "'Orbitron', 'Rajdhani', 'Exo 2', sans-serif" }}
+        >
+          {title}
+        </h1>
+        <p
+          className="text-lg font-medium text-[#787a91] mt-4 max-w-3xl mx-auto"
+          style={{ fontFamily: "'Inter', sans-serif" }}
+        >
+          {description}
+        </p>
       </div>
     </div>
   );

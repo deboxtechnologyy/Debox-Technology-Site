@@ -1,310 +1,490 @@
-import React, { useEffect, useState } from 'react';
-import { Search, Calendar, User, Tag, ArrowRight, TrendingUp } from 'lucide-react';
+import React, { useState, useEffect } from "react";
+import { Search } from "lucide-react";
 
 const BlogFrontend = () => {
   const [blogs, setBlogs] = useState([]);
-  const [categories, setCategories] = useState([{ id: 0, name: 'All Categories' }]);
-  const [searchQuery, setSearchQuery] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState(0);
-  const [page, setPage] = useState(1);
-  const [limit] = useState(6);
-  const [total, setTotal] = useState(0);
-  const [loading, setLoading] = useState(true);
+  const [categories, setCategories] = useState([]);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState("all");
+  const [loading, setLoading] = useState(false);
 
-  // Scroll to top on component mount
+  const fetchCategories = async () => {
+    try {
+      const res = await fetch("https://deboxtechnology.com/api/categories.php");
+      const data = await res.json();
+      setCategories([{ id: "all", name: "All Categories" }, ...data.data]);
+    } catch (error) {
+      console.error("Error fetching categories:", error);
+    }
+  };
+
+  const fetchBlogs = async () => {
+    try {
+      setLoading(true);
+      let url = "https://deboxtechnology.com/api/posts.php";
+      const params = [];
+      if (selectedCategory !== "all") params.push(`category_id=${selectedCategory}`);
+      if (searchQuery.trim()) params.push(`q=${encodeURIComponent(searchQuery.trim())}`);
+      if (params.length > 0) url += `?${params.join("&")}`;
+      const res = await fetch(url);
+      const data = await res.json();
+      setBlogs(data.data || []);
+      setLoading(false);
+    } catch (error) {
+      console.error("Error fetching blogs:", error);
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchCategories();
+    fetchBlogs();
+  }, []);
+
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
 
-  // Fetch categories dynamically
-  useEffect(() => {
-    fetch('https://deboxtechnology.com/api/categories.php')
-      .then(res => res.json())
-      .then(data => setCategories([{ id: 0, name: 'All Categories' }, ...data]))
-      .catch(err => console.error('Error fetching categories:', err));
-  }, []);
-
-  // Fetch blogs from posts.php with search, filter, and pagination
-  useEffect(() => {
-    const fetchBlogs = () => {
-      setLoading(true);
-      let url = `https://deboxtechnology.com/api/posts.php?page=${page}&limit=${limit}`;
-      if (searchQuery) url += `&q=${encodeURIComponent(searchQuery)}`;
-      if (selectedCategory && selectedCategory !== 0) url += `&category_id=${selectedCategory}`;
-
-      fetch(url)
-        .then(res => res.json())
-        .then(data => {
-          setBlogs(data.data || []);
-          setTotal(data.total || 0);
-          setLoading(false);
-        })
-        .catch(err => {
-          console.error('Error fetching blogs:', err);
-          setBlogs([]);
-          setTotal(0);
-          setLoading(false);
-        });
-    };
-
-    fetchBlogs();
-  }, [searchQuery, selectedCategory, page, limit]);
-
-  const totalPages = Math.ceil(total / limit);
+  const handleSearch = () => fetchBlogs();
+  const handleKeyDown = (e) => { if (e.key === "Enter") handleSearch(); };
 
   return (
-    <div className="min-h-screen bg-[#000000]">
-      {/* Hero Header with Gradient Overlay */}
-      <div className="relative mb-0 overflow-hidden h-[400px] sm:h-[500px] md:h-[600px] lg:h-[700px]">
-        <div 
-          className="absolute inset-0 bg-cover bg-center"
-          style={{ 
-            backgroundImage: 'url(/blog-img/blog-banner1.png)',
-          }}
-        ></div>
-        {/* Gradient Overlay */}
-        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/50 to-black"></div>
-        
-   
+    <>
+      <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;600;700;900&family=Rajdhani:wght@400;500;600;700&family=Exo+2:wght@300;400;600;700&family=Inter:wght@300;400;500;600&display=swap');
 
-        <div className="relative h-full flex items-center justify-center px-4 sm:px-8 md:px-16 max-w-7xl mx-auto">
-          <div className="text-center">
-            {/* Glowing Badge */}
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-[#4795fe]/10 border border-[#4795fe]/30 mb-6 backdrop-blur-sm">
-              <TrendingUp className="w-4 h-4 text-[#4795fe]" />
-              <span className="text-[#ffffff] text-sm font-medium" style={{ fontFamily: "'Inter', sans-serif" }}>
-                Latest Insights & Stories
-              </span>
-            </div>
+        // * { box-sizing: border-box; margin: 0; padding: 0; }
 
-            <h1 
-              className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-bold mb-6 text-[#ffffff] tracking-tight"
-              style={{ fontFamily: "'Orbitron', 'Rajdhani', 'Exo 2', sans-serif" }}
-            >
-              OUR <span className="text-[#4795fe]">BLOGS</span>
-            </h1>
-            
-            <div className="flex items-center justify-center gap-3 mb-6">
-              <div className="h-[2px] w-16 bg-[#4795fe]"></div>
-              <div className="h-[2px] w-8 bg-[#4795fe]/50"></div>
-              <div className="h-[2px] w-4 bg-[#4795fe]/30"></div>
-            </div>
+        :root {
+          --accent: #4795fe;
+          --accent-glow: rgba(71,149,254,0.35);
+          --accent-dim: rgba(71,149,254,0.12);
+          --bg: #000000;
+          --bg-card: #27272a;
+          --bg-card2: #27272a;
+          --border: rgba(71,149,254,0.25);
+          --text: #ffffff;
+          --muted: rgba(255,255,255,0.5);
+          --font-title: 'Orbitron', 'Rajdhani', 'Exo 2', sans-serif;
+          --font-body: 'Inter', sans-serif;
+        }
 
-            <p 
-              className="text-[#ffffff]/90 text-base sm:text-lg md:text-xl leading-relaxed max-w-3xl mx-auto px-4"
-              style={{ fontFamily: "'Inter', sans-serif" }}
-            >
-             Since 2021, we’ve been building digital solutions that drive real impact.<br className="hidden sm:block" />
-Debox Technology delivers innovative, scalable, and reliable tech—<br className="hidden sm:block" />
-<span className="text-[#4795fe]">crafted with precision to power your digital growth.</span>
+        .blog-root {
+          min-height: 100vh;
+          background: var(--bg);
+          color: var(--text);
+          font-family: var(--font-body);
+          padding: 0;
+          overflow-x: hidden;
+        }
 
-            </p>
+        /* ── Hero Header ── */
+        .blog-hero {
+          position: relative;
+          text-align: center;
+          padding: 72px 24px 56px;
+          overflow: hidden;
+        }
+        .blog-hero::before {
+          content: '';
+          position: absolute;
+          inset: 0;
+          background:
+            radial-gradient(ellipse 70% 50% at 50% -10%, rgba(71,149,254,0.18) 0%, transparent 70%),
+            linear-gradient(180deg, #050a14 0%, #000 100%);
+          z-index: 0;
+        }
+        .blog-hero-grid {
+          position: absolute;
+          inset: 0;
+          background-image:
+            linear-gradient(rgba(71,149,254,0.06) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(71,149,254,0.06) 1px, transparent 1px);
+          background-size: 40px 40px;
+          mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+          z-index: 0;
+        }
+        .blog-hero-content {
+          position: relative;
+          z-index: 1;
+        }
+        .blog-eyebrow {
+          font-family: var(--font-title);
+          font-size: 11px;
+          font-weight: 600;
+          letter-spacing: 4px;
+          text-transform: uppercase;
+          color: var(--accent);
+          margin-bottom: 16px;
+          display: inline-block;
+        }
+        .blog-title {
+          font-family: var(--font-title);
+          font-size: clamp(28px, 5vw, 52px);
+          font-weight: 900;
+          letter-spacing: -0.5px;
+          line-height: 1.1;
+          color: #ffffff;
+          margin-bottom: 16px;
+        }
+        .blog-title span {
+          color: var(--accent);
+          text-shadow: 0 0 40px rgba(71,149,254,0.5);
+        }
+        .blog-subtitle {
+          font-family: var(--font-body);
+          font-size: 16px;
+          font-weight: 300;
+          color: var(--muted);
+          max-width: 480px;
+          margin: 0 auto;
+          line-height: 1.7;
+          letter-spacing: 0.2px;
+        }
+
+        /* ── Controls ── */
+        .blog-controls {
+          max-width: 900px;
+          margin: 0 auto 52px;
+          padding: 0 24px;
+          display: flex;
+          flex-direction: column;
+          gap: 14px;
+        }
+        @media (min-width: 640px) {
+          .blog-controls { flex-direction: row; align-items: center; }
+        }
+
+        .search-wrap {
+          flex: 1;
+          display: flex;
+          align-items: center;
+          background: var(--bg-card);
+          border: 1px solid var(--border);
+          border-radius: 8px;
+          overflow: hidden;
+          transition: border-color 0.2s, box-shadow 0.2s;
+        }
+        .search-wrap:focus-within {
+          border-color: var(--accent);
+          box-shadow: 0 0 0 3px var(--accent-dim), 0 0 20px var(--accent-glow);
+        }
+        .search-wrap input {
+          flex: 1;
+          background: transparent;
+          border: none;
+          outline: none;
+          color: #fff;
+          font-family: var(--font-body);
+          font-size: 14px;
+          padding: 13px 16px;
+          letter-spacing: 0.2px;
+        }
+        .search-wrap input::placeholder { color: var(--muted); }
+        .search-btn {
+          background: var(--accent);
+          border: none;
+          color: #fff;
+          padding: 13px 22px;
+          cursor: pointer;
+          font-family: var(--font-title);
+          font-size: 12px;
+          font-weight: 700;
+          letter-spacing: 1.5px;
+          text-transform: uppercase;
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          transition: background 0.2s, box-shadow 0.2s;
+        }
+        .search-btn:hover {
+          background: #5ea8ff;
+          box-shadow: 0 0 20px rgba(71,149,254,0.5);
+        }
+
+        .cat-select {
+          background: var(--bg-card);
+          border: 1px solid var(--border);
+          border-radius: 8px;
+          color: #fff;
+          font-family: var(--font-title);
+          font-size: 12px;
+          font-weight: 600;
+          letter-spacing: 1px;
+          padding: 13px 18px;
+          outline: none;
+          cursor: pointer;
+          transition: border-color 0.2s;
+          white-space: nowrap;
+        }
+        .cat-select:focus, .cat-select:hover {
+          border-color: var(--accent);
+          box-shadow: 0 0 0 3px var(--accent-dim);
+        }
+        .cat-select option { background: #111; }
+
+        /* ── Grid ── */
+        .blog-grid {
+          max-width: 1100px;
+          margin: 0 auto;
+          padding: 0 24px 80px;
+          display: grid;
+          grid-template-columns: 1fr;
+          gap: 28px;
+        }
+        @media (min-width: 640px) { .blog-grid { grid-template-columns: repeat(2, 1fr); } }
+        @media (min-width: 1024px) { .blog-grid { grid-template-columns: repeat(3, 1fr); } }
+
+        /* ── Card ── */
+        .blog-card {
+          background: var(--bg-card);
+          border: 1px solid rgba(255,255,255,0.06);
+          border-radius: 12px;
+          overflow: hidden;
+          transition: transform 0.25s ease, border-color 0.25s, box-shadow 0.25s;
+          position: relative;
+        }
+        .blog-card::before {
+          content: '';
+          position: absolute;
+          inset: 0;
+          border-radius: 12px;
+          background: linear-gradient(135deg, rgba(71,149,254,0.06) 0%, transparent 60%);
+          opacity: 0;
+          transition: opacity 0.3s;
+          pointer-events: none;
+          z-index: 0;
+        }
+        .blog-card:hover {
+          transform: translateY(-5px);
+          border-color: var(--border);
+          box-shadow: 0 12px 40px rgba(0,0,0,0.6), 0 0 30px rgba(71,149,254,0.12);
+        }
+        .blog-card:hover::before { opacity: 1; }
+
+        .card-img-wrap {
+          position: relative;
+          overflow: hidden;
+        }
+        .card-img-wrap img {
+          width: 100%;
+          height: 210px;
+          object-fit: cover;
+          display: block;
+          transition: transform 0.4s ease;
+        }
+        .blog-card:hover .card-img-wrap img { transform: scale(1.04); }
+        .card-img-overlay {
+          position: absolute;
+          inset: 0;
+          background: linear-gradient(180deg, transparent 40%, rgba(0,0,0,0.7) 100%);
+        }
+
+        .card-body {
+          padding: 20px 20px 22px;
+          position: relative;
+          z-index: 1;
+        }
+        .card-meta {
+          display: flex;
+          align-items: center;
+          gap: 8px;
+          margin-bottom: 10px;
+          font-family: var(--font-body);
+          font-size: 11px;
+          font-weight: 500;
+          letter-spacing: 0.5px;
+        }
+        .card-category {
+          background: var(--accent-dim);
+          color: var(--accent);
+          border: 1px solid rgba(71,149,254,0.3);
+          border-radius: 4px;
+          padding: 2px 8px;
+          font-family: var(--font-title);
+          font-size: 10px;
+          font-weight: 700;
+          letter-spacing: 1.2px;
+          text-transform: uppercase;
+        }
+        .card-dot { color: rgba(255,255,255,0.2); }
+        .card-date { color: var(--muted); }
+
+        .card-title {
+          font-family: var(--font-title);
+          font-size: 16px;
+          font-weight: 700;
+          color: #ffffff;
+          margin-bottom: 10px;
+          line-height: 1.4;
+          letter-spacing: 0.3px;
+        }
+        .card-excerpt {
+          font-family: var(--font-body);
+          font-size: 13px;
+          color: var(--muted);
+          line-height: 1.7;
+          display: -webkit-box;
+          -webkit-line-clamp: 3;
+          -webkit-box-orient: vertical;
+          overflow: hidden;
+          font-weight: 300;
+          letter-spacing: 0.2px;
+        }
+        .card-link {
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          margin-top: 16px;
+          color: var(--accent);
+          font-family: var(--font-title);
+          font-size: 11px;
+          font-weight: 700;
+          letter-spacing: 1.5px;
+          text-transform: uppercase;
+          text-decoration: none;
+          transition: gap 0.2s, opacity 0.2s;
+        }
+        .card-link:hover { gap: 10px; opacity: 0.85; }
+        .card-link-arrow {
+          font-size: 14px;
+          transition: transform 0.2s;
+        }
+        .card-link:hover .card-link-arrow { transform: translateX(3px); }
+
+        /* ── States ── */
+        .state-msg {
+          grid-column: 1 / -1;
+          text-align: center;
+          padding: 60px 20px;
+        }
+        .state-msg-icon {
+          font-size: 40px;
+          margin-bottom: 16px;
+          opacity: 0.4;
+        }
+        .state-msg-text {
+          font-family: var(--font-title);
+          font-size: 14px;
+          letter-spacing: 2px;
+          color: var(--muted);
+          text-transform: uppercase;
+        }
+
+        /* Loading shimmer */
+        .shimmer-card {
+          background: var(--bg-card);
+          border: 1px solid rgba(255,255,255,0.05);
+          border-radius: 12px;
+          overflow: hidden;
+        }
+        .shimmer-img {
+          width: 100%; height: 210px;
+          background: linear-gradient(90deg, #27272a 25%, #323236 50%, #27272a 75%);
+          background-size: 200% 100%;
+          animation: shimmer 1.5s infinite;
+        }
+        .shimmer-body { padding: 20px; }
+        .shimmer-line {
+          height: 12px; border-radius: 6px; margin-bottom: 10px;
+          background: linear-gradient(90deg, #27272a 25%, #323236 50%, #27272a 75%);
+          background-size: 200% 100%;
+          animation: shimmer 1.5s infinite;
+        }
+        .shimmer-line.short { width: 55%; }
+        .shimmer-line.medium { width: 80%; }
+        .shimmer-line.full { width: 100%; }
+        @keyframes shimmer {
+          0% { background-position: 200% 0; }
+          100% { background-position: -200% 0; }
+        }
+
+        /* Divider */
+        .accent-divider {
+          width: 60px; height: 2px;
+          background: linear-gradient(90deg, var(--accent), transparent);
+          margin: 18px auto 0;
+        }
+      `}</style>
+
+      <div className="blog-root">
+    
+
+        {/* Controls */}
+        <div className="blog-controls">
+          <div className="search-wrap">
+            <input
+              type="text"
+              placeholder="Search articles..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              onKeyDown={handleKeyDown}
+            />
+            <button className="search-btn" onClick={handleSearch}>
+              <Search size={15} />
+              Search
+            </button>
           </div>
+          <select
+            className="cat-select"
+            value={selectedCategory}
+            onChange={(e) => {
+              setSelectedCategory(e.target.value);
+              setTimeout(fetchBlogs, 100);
+            }}
+          >
+            {categories.map((cat) => (
+              <option key={cat.id} value={cat.id}>{cat.name}</option>
+            ))}
+          </select>
         </div>
 
-        {/* Bottom Fade */}
-        <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-black to-transparent"></div>
-      </div>
-
-      {/* Search & Filter Section */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-        <div className="bg-gradient-to-br from-[#4795fe]/5 to-transparent border border-[#4795fe]/20 rounded-2xl p-6 sm:p-8 mb-12 backdrop-blur-sm">
-          <div className="flex flex-col lg:flex-row gap-4">
-            {/* Search Bar */}
-            <div className="flex-1 relative group">
-              <Search className="absolute left-4 top-1/2 transform -translate-y-1/2 text-[#4795fe] w-5 h-5 transition-all group-focus-within:scale-110" />
-              <input
-                type="text"
-                placeholder="Search for blogs, topics, insights..."
-                value={searchQuery}
-                onChange={e => { setSearchQuery(e.target.value); setPage(1); }}
-                className="w-full pl-12 pr-4 py-4 bg-[#000000] border-2 border-[#4795fe]/30 rounded-xl focus:outline-none focus:border-[#4795fe] text-[#ffffff] placeholder-[#ffffff]/50 transition-all"
-                style={{ fontFamily: "'Inter', sans-serif" }}
-              />
+        {/* Grid */}
+        <div className="blog-grid">
+          {loading ? (
+            Array.from({ length: 6 }).map((_, i) => (
+              <div key={i} className="shimmer-card">
+                <div className="shimmer-img" />
+                <div className="shimmer-body">
+                  <div className="shimmer-line short" />
+                  <div className="shimmer-line medium" />
+                  <div className="shimmer-line full" />
+                  <div className="shimmer-line full" />
+                  <div className="shimmer-line short" style={{ marginTop: 16 }} />
+                </div>
+              </div>
+            ))
+          ) : blogs.length === 0 ? (
+            <div className="state-msg">
+              <div className="state-msg-icon">◈</div>
+              <p className="state-msg-text">No articles found</p>
             </div>
-
-            {/* Category Dropdown */}
-            <div className="lg:w-72">
-              <select
-                value={selectedCategory}
-                onChange={e => { setSelectedCategory(parseInt(e.target.value)); setPage(1); }}
-                className="w-full px-4 py-4 bg-[#000000] border-2 border-[#4795fe]/30 rounded-xl focus:outline-none focus:border-[#4795fe] text-[#ffffff] transition-all cursor-pointer"
-                style={{ fontFamily: "'Inter', sans-serif" }}
-              >
-                {categories.map(cat => (
-                  <option key={cat.id} value={cat.id} className="bg-[#000000]">{cat.name}</option>
-                ))}
-              </select>
-            </div>
-          </div>
-
-          {/* Results Counter */}
-          {!loading && (
-            <div className="mt-4 flex items-center gap-2 text-[#ffffff]/70 text-sm" style={{ fontFamily: "'Inter', sans-serif" }}>
-              <div className="w-2 h-2 bg-[#4795fe] rounded-full animate-pulse"></div>
-              <span>Found {total} blog{total !== 1 ? 's' : ''}</span>
-            </div>
+          ) : (
+            blogs.map((blog) => (
+              <div key={blog.id} className="blog-card">
+                <div className="card-img-wrap">
+                  <img src={blog.image_path} alt={blog.title} />
+                  <div className="card-img-overlay" />
+                </div>
+                <div className="card-body">
+                  <div className="card-meta">
+                    <span className="card-category">{blog.category_name}</span>
+                    <span className="card-dot">•</span>
+                    <span className="card-date">{blog.created_at}</span>
+                  </div>
+                  <h2 className="card-title">{blog.title}</h2>
+                  <p className="card-excerpt">{blog.content}</p>
+                  <a href={`/blog/${blog.id}`} className="card-link">
+                    Read Article
+                    <span className="card-link-arrow">→</span>
+                  </a>
+                </div>
+              </div>
+            ))
           )}
         </div>
-
-        {/* Loading State */}
-        {loading && (
-          <div className="flex flex-col items-center justify-center py-20">
-            <div className="relative">
-              <div className="w-16 h-16 border-4 border-[#4795fe]/20 border-t-[#4795fe] rounded-full animate-spin"></div>
-            </div>
-            <p 
-              className="text-[#ffffff]/70 text-lg mt-6"
-              style={{ fontFamily: "'Inter', sans-serif" }}
-            >
-              Loading blogs...
-            </p>
-          </div>
-        )}
-
-        {/* Blog Grid */}
-        {!loading && blogs.length > 0 ? (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {blogs.map((blog, index) => (
-              <article
-                key={blog.id}
-                className="group bg-zinc-800 rounded-2xl overflow-hidden border-2 border-zinc-800 hover:border-[#4795fe] transition-all duration-500 hover:shadow-2xl hover:shadow-[#4795fe]/30 hover:-translate-y-3 relative"
-                style={{ animationDelay: `${index * 100}ms` }}
-              >
-                {/* Glow Effect on Hover */}
-                <div className="absolute inset-0 bg-gradient-to-br from-[#4795fe]/0 via-[#4795fe]/0 to-[#4795fe]/0 group-hover:from-[#4795fe]/5 group-hover:via-[#4795fe]/0 group-hover:to-[#4795fe]/5 transition-all duration-500 rounded-2xl pointer-events-none"></div>
-                
-                {/* Image Container */}
-                <div className="relative h-56 overflow-hidden bg-zinc-800">
-                  <img
-                    src={blog.image_path}
-                    alt={blog.title}
-                    className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 group-hover:rotate-1"
-                    onError={(e) => {
-                      e.target.src = '/blog-img/placeholder.png';
-                    }}
-                  />
-                  {/* Gradient Overlay */}
-                  <div className="absolute inset-0 bg-gradient-to-t from-zinc-900 via-zinc-900/50 to-transparent opacity-80"></div>
-                  
-                  {/* Category Badge */}
-                  <div className="absolute top-4 left-4 z-10">
-                    <div className="flex items-center gap-2 px-4 py-2 rounded-full bg-[#4795fe] shadow-lg shadow-[#4795fe]/50 group-hover:shadow-[#4795fe]/80 transition-all duration-300">
-                      <Tag className="w-3.5 h-3.5 text-[#ffffff]" />
-                      <span 
-                        className="text-xs font-bold text-[#ffffff] uppercase tracking-wider"
-                        style={{ fontFamily: "'Inter', sans-serif" }}
-                      >
-                        {blog.category_name || 'General'}
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Decorative Corner */}
-                  <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-bl from-[#4795fe]/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-                </div>
-
-                {/* Content */}
-                <div className="p-6 relative">
-                  {/* Title */}
-                  <h2 
-                    className="text-2xl font-bold mb-4 text-[#ffffff] group-hover:text-[#4795fe] transition-colors duration-300 line-clamp-2 leading-tight"
-                    style={{ fontFamily: "'Orbitron', 'Rajdhani', 'Exo 2', sans-serif" }}
-                  >
-                    {blog.title}
-                  </h2>
-
-                  {/* Decorative Line */}
-                  <div className="w-12 h-1 bg-gradient-to-r from-[#4795fe] to-transparent mb-4 group-hover:w-24 transition-all duration-500"></div>
-
-                  {/* Meta Info */}
-                  <div className="flex items-center justify-between text-sm text-zinc-400 mb-6 bg-zinc-800/50 rounded-lg p-3 backdrop-blur-sm" style={{ fontFamily: "'Inter', sans-serif" }}>
-                    <div className="flex items-center gap-2 group-hover:text-[#ffffff] transition-colors duration-300">
-                      <div className="w-8 h-8 rounded-full bg-[#4795fe]/20 flex items-center justify-center">
-                        <User className="w-4 h-4 text-[#4795fe]" />
-                      </div>
-                      <span className="font-medium">Admin</span>
-                    </div>
-                    <div className="flex items-center gap-2 group-hover:text-[#ffffff] transition-colors duration-300">
-                      <Calendar className="w-4 h-4 text-[#4795fe]" />
-                      <span className="font-medium">{blog.published_at}</span>
-                    </div>
-                  </div>
-
-                  {/* Read More Button */}
-                  <button
-                    className="w-full py-3.5 rounded-xl font-bold text-[#ffffff] bg-gradient-to-r from-[#4795fe] to-[#5ba5ff] hover:from-[#5ba5ff] hover:to-[#4795fe] transition-all duration-300 flex items-center justify-center gap-2 group/btn shadow-lg shadow-[#4795fe]/20 hover:shadow-[#4795fe]/40 relative overflow-hidden"
-                    style={{ fontFamily: "'Inter', sans-serif" }}
-                    onClick={() => window.location.href = `/blog/${blog.id}`}
-                  >
-                    {/* Button Shine Effect */}
-                    <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent -translate-x-full group-hover/btn:translate-x-full transition-transform duration-700"></div>
-                    <span className="relative z-10">Read Full Article</span>
-                    <ArrowRight className="w-5 h-5 transition-transform group-hover/btn:translate-x-2 relative z-10" />
-                  </button>
-                </div>
-
-                {/* Bottom Accent Line */}
-                <div className="h-1 bg-gradient-to-r from-transparent via-[#4795fe] to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
-              </article>
-            ))}
-          </div>
-        ) : !loading && (
-          <div className="text-center py-20">
-            <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-[#4795fe]/10 border-2 border-[#4795fe]/30 mb-6">
-              <Search className="w-10 h-10 text-[#4795fe]" />
-            </div>
-            <h3 
-              className="text-2xl font-bold text-[#ffffff] mb-3"
-              style={{ fontFamily: "'Orbitron', 'Rajdhani', 'Exo 2', sans-serif" }}
-            >
-              No Blogs Found
-            </h3>
-            <p 
-              className="text-[#ffffff]/60 text-lg"
-              style={{ fontFamily: "'Inter', sans-serif" }}
-            >
-              Try adjusting your search or filter criteria
-            </p>
-          </div>
-        )}
-
-        {/* Pagination */}
-        {!loading && totalPages > 1 && (
-          <div className="flex justify-center items-center gap-4 mt-16">
-            <button
-              disabled={page <= 1}
-              onClick={() => setPage(page - 1)}
-              className="px-6 py-3 bg-[#4795fe] hover:bg-[#5ba5ff] text-[#ffffff] rounded-xl font-semibold disabled:opacity-30 disabled:cursor-not-allowed transition-all duration-300 hover:shadow-lg hover:shadow-[#4795fe]/30"
-              style={{ fontFamily: "'Inter', sans-serif" }}
-            >
-              Previous
-            </button>
-            
-            <div className="flex items-center gap-3">
-              <span 
-                className="px-5 py-3 bg-gradient-to-br from-[#4795fe]/20 to-[#4795fe]/10 border border-[#4795fe]/30 rounded-xl text-[#ffffff] font-bold min-w-[120px] text-center"
-                style={{ fontFamily: "'Orbitron', 'Rajdhani', 'Exo 2', sans-serif" }}
-              >
-                {page} <span className="text-[#4795fe]">/</span> {totalPages}
-              </span>
-            </div>
-
-            <button
-              disabled={page >= totalPages}
-              onClick={() => setPage(page + 1)}
-              className="px-6 py-3 bg-[#4795fe] hover:bg-[#5ba5ff] text-[#ffffff] rounded-xl font-semibold disabled:opacity-30 disabled:cursor-not-allowed transition-all duration-300 hover:shadow-lg hover:shadow-[#4795fe]/30"
-              style={{ fontFamily: "'Inter', sans-serif" }}
-            >
-              Next
-            </button>
-          </div>
-        )}
       </div>
-      <style jsx>{`
-                @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Exo+2:wght@100;200;300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap');
-`}</style>
-    </div>
+    </>
   );
 };
 

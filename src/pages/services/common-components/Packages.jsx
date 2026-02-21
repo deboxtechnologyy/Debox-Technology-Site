@@ -1,6 +1,6 @@
 import React from 'react';
 import { Check } from 'lucide-react';
-
+import { Link } from 'react-router-dom';
 function PricingCard({ plan, isHovered, onHover, onLeave }) {
   const Icon = plan.icon;
 
@@ -54,7 +54,7 @@ function PricingCard({ plan, isHovered, onHover, onLeave }) {
               fontFamily: "'inter, sans-serif"
              }
             }>
-              ${plan.price}
+              ₹{plan.price*100}
             </span>
             <span className="text-gray-400 ml-2 text-sm sm:text-base md:text-lg">
               {plan.period || 'Monthly'}
@@ -84,6 +84,7 @@ function PricingCard({ plan, isHovered, onHover, onLeave }) {
         </div>
 
         {/* CTA Button */}
+        <Link to="/contact">
         <button
           onClick={plan.onButtonClick}
           className={`w-full py-3 sm:py-3 md:py-4 lg:py-5 rounded-xl font-semibold text-white text-sm sm:text-sm md:text-base lg:text-base transition-all duration-300 ${
@@ -100,6 +101,7 @@ function PricingCard({ plan, isHovered, onHover, onLeave }) {
         >
           {plan.buttonText || 'GET STARTED'}
         </button>
+        </Link>
       </div>
 
       {/* Hover Border Effect */}

@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-
+import { Link } from 'react-router-dom';
 const WhyChooseUs = () => {
   const [hoveredCard, setHoveredCard] = useState(null);
 
@@ -125,13 +125,7 @@ const WhyChooseUs = () => {
                         {feature.description}
                       </p>
 
-                      {/* View More Link */}
-                      <button className="group/btn flex items-center gap-2 text-xs tracking-wider text-stone-400 hover:text-[#529fff] transition-colors duration-300">
-                        <span>VIEW MORE</span>
-                        <span className="transform transition-transform duration-300 group-hover/btn:translate-x-1">
-                          →
-                        </span>
-                      </button>
+                    
                     </div>
 
                     {/* Corner Accent */}
@@ -150,10 +144,12 @@ const WhyChooseUs = () => {
 
             {/* Bottom CTA */}
             <div className="mt-8 pt-8 ">
+              <Link to="/portfolio">
               <button className="w-full group/cta relative overflow-hidden bg-slate-800/50 hover:bg-slate-800 border border-slate-700 px-8 py-4 text-sm tracking-[0.2em] font-medium text-white transition-all duration-300 hover:border-slate-500">
-                <span className="relative z-10">VIEW ALL SERVICES</span>
+                <span className="relative z-10">VIEW PORTFOLIO</span>
                 {/* <div className="absolute inset-0 opacity-0 group-hover/cta:opacity-100 transition-opacity duration-300"></div> */}
               </button>
+              </Link>
             </div>
           </div>
         </div>

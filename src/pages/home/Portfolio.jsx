@@ -1,286 +1,381 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
+import { Link } from 'react-router-dom';
 
 export default function PortfolioSection() {
-  const canvasRef = useRef(null);
-  const scrollContainerRef = useRef(null);
+  const stripRef = useRef(null);
   const [canScroll, setCanScroll] = useState({ left: false, right: true });
-  const [isDragging, setIsDragging] = useState(false);
-  const [startX, setStartX] = useState(0);
-  const [scrollLeft, setScrollLeft] = useState(0);
 
-  const projects = [
-    {
-      id: 1,
-      title: 'Learning Saint',
-      subtitle: 'Leading EdTech Course Provider',
-      image: 'https://images.unsplash.com/photo-1501504905252-473c47e087f8?w=800&h=600&fit=crop',
-      gradient: 'from-purple-900/40 to-pink-900/40'
-    },
-    {
-      id: 2,
-      title: 'HRMS PORTAL',
-      subtitle: 'Complete HR Management Solution',
-      image: 'https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?w=800&h=600&fit=crop',
-      gradient: 'from-gray-800/40 to-gray-900/40'
-    },
-    {
-      id: 3,
-      title: 'Learning Platform',
-      subtitle: 'Interactive Online Education',
-      image: 'https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=800&h=600&fit=crop',
-      gradient: 'from-orange-900/40 to-yellow-900/40'
-    },
-    {
-      id: 4,
-      title: 'E-Commerce Hub',
-      subtitle: 'Modern Shopping Experience',
-      image: 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&h=600&fit=crop',
-      gradient: 'from-blue-900/40 to-cyan-900/40'
-    }
-  ];
+  // drag state — plain object refs, no re-render needed
+  const dragging = useRef(false);
+  const dragStartX = useRef(0);
+  const dragScrollLeft = useRef(0);
 
-  // Check scroll position to enable/disable navigation buttons
-  const checkScrollPosition = () => {
-    const container = scrollContainerRef.current;
-    if (!container) return;
+const projects = [
+  {
+    id: 1,
+    title: 'Krishna Plant',
+    subtitle: 'Industrial Manufacturing Solutions',
+    image: '/thumb-img/krishna-plants.png',
+  },
+  {
+    id: 2,
+    title: 'Shivika Enterprises',
+    subtitle: 'Business & Trading Company',
+    image: '/thumb-img/shivika-enterprises.png',
+  },
+  {
+    id: 3,
+    title: 'Noida Taxi',
+    subtitle: 'Reliable City Taxi Service',
+    image: '/thumb-img/noida-taxi.png',
+  },
+  {
+    id: 4,
+    title: 'Astro Palace',
+    subtitle: 'Spiritual & Astrology Services',
+    image: '/thumb-img/astro-palace.png',
+  },
+];
 
-    const { scrollLeft, scrollWidth, clientWidth } = container;
+  const checkScroll = () => {
+    const el = stripRef.current;
+    if (!el) return;
     setCanScroll({
-      left: scrollLeft > 0,
-      right: scrollLeft < scrollWidth - clientWidth - 10
+      left: el.scrollLeft > 5,
+      right: el.scrollLeft < el.scrollWidth - el.clientWidth - 5,
     });
   };
 
-  // Scroll handler
-  const scroll = (direction) => {
-    const container = scrollContainerRef.current;
-    if (!container) return;
-
-    const cardWidth = container.querySelector('.project-card')?.offsetWidth || 500;
-    const gap = 24; // 1.5rem = 24px
-    const scrollAmount = cardWidth + gap;
-
-    container.scrollBy({
-      left: direction === 'left' ? -scrollAmount : scrollAmount,
-      behavior: 'smooth'
-    });
+  const scrollCards = (dir) => {
+    const el = stripRef.current;
+    if (!el) return;
+    el.scrollBy({ left: dir === 'left' ? -420 : 420, behavior: 'smooth' });
   };
 
-  // Mouse drag scroll handlers
-  const handleMouseDown = (e) => {
-    const container = scrollContainerRef.current;
-    if (!container) return;
-    
-    setIsDragging(true);
-    setStartX(e.pageX - container.offsetLeft);
-    setScrollLeft(container.scrollLeft);
-    container.style.cursor = 'grabbing';
-    container.style.userSelect = 'none';
-  };
-
-  const handleMouseLeave = () => {
-    setIsDragging(false);
-    if (scrollContainerRef.current) {
-      scrollContainerRef.current.style.cursor = 'grab';
-    }
-  };
-
-  const handleMouseUp = () => {
-    setIsDragging(false);
-    if (scrollContainerRef.current) {
-      scrollContainerRef.current.style.cursor = 'grab';
-    }
-  };
-
-  const handleMouseMove = (e) => {
-    if (!isDragging) return;
-    e.preventDefault();
-    
-    const container = scrollContainerRef.current;
-    if (!container) return;
-    
-    const x = e.pageX - container.offsetLeft;
-    const walk = (x - startX) * 2; // Multiply by 2 for faster scrolling
-    container.scrollLeft = scrollLeft - walk;
-  };
-
-  // Canvas animation effect
   useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
+    const el = stripRef.current;
+    if (!el) return;
 
-    const ctx = canvas.getContext('2d');
-    let animationFrameId;
-    
-    const resizeCanvas = () => {
-      canvas.width = canvas.offsetWidth;
-      canvas.height = canvas.offsetHeight;
+    checkScroll();
+    el.addEventListener('scroll', checkScroll);
+    window.addEventListener('resize', checkScroll);
+
+    /* ── Mouse drag-to-scroll ─────────────────────────────────────── */
+    const onDown = (e) => {
+      if (e.button !== 0) return;
+      dragging.current = true;
+      dragStartX.current = e.clientX;
+      dragScrollLeft.current = el.scrollLeft;
+      el.style.scrollSnapType = 'none';
+      el.style.cursor = 'grabbing';
+      document.body.style.userSelect = 'none';
     };
-    resizeCanvas();
-    window.addEventListener('resize', resizeCanvas);
 
-    const nodes = [];
-    const nodeCount = 50;
-    
-    for (let i = 0; i < nodeCount; i++) {
-      nodes.push({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height,
-        vx: (Math.random() - 0.5) * 0.5,
-        vy: (Math.random() - 0.5) * 0.5
-      });
-    }
-
-    const animate = () => {
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      
-      nodes.forEach((node, i) => {
-        node.x += node.vx;
-        node.y += node.vy;
-        
-        if (node.x < 0 || node.x > canvas.width) node.vx *= -1;
-        if (node.y < 0 || node.y > canvas.height) node.vy *= -1;
-        
-        nodes.forEach((otherNode, j) => {
-          if (i === j) return;
-          
-          const dx = node.x - otherNode.x;
-          const dy = node.y - otherNode.y;
-          const distance = Math.sqrt(dx * dx + dy * dy);
-          
-          if (distance < 150) {
-            ctx.beginPath();
-            ctx.strokeStyle = `rgba(255, 255, 255, ${0.6 * (1 - distance / 150)})`;
-            ctx.lineWidth = 1.5;
-            ctx.moveTo(node.x, node.y);
-            ctx.lineTo(otherNode.x, otherNode.y);
-            ctx.stroke();
-          }
-        });
-        
-        ctx.beginPath();
-        ctx.arc(node.x, node.y, 3, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
-        ctx.fill();
-      });
-      
-      animationFrameId = requestAnimationFrame(animate);
+    const onMove = (e) => {
+      if (!dragging.current) return;
+      const delta = e.clientX - dragStartX.current;
+      el.scrollLeft = dragScrollLeft.current - delta;
     };
-    
-    animate();
+
+    const onUp = () => {
+      if (!dragging.current) return;
+      dragging.current = false;
+      el.style.scrollSnapType = 'x mandatory';
+      el.style.cursor = 'grab';
+      document.body.style.userSelect = '';
+    };
+
+    el.addEventListener('mousedown', onDown);
+    window.addEventListener('mousemove', onMove);
+    window.addEventListener('mouseup', onUp);
 
     return () => {
-      window.removeEventListener('resize', resizeCanvas);
-      cancelAnimationFrame(animationFrameId);
-    };
-  }, []);
-
-  // Add scroll event listener
-  useEffect(() => {
-    const container = scrollContainerRef.current;
-    if (!container) return;
-
-    checkScrollPosition();
-    container.addEventListener('scroll', checkScrollPosition);
-    window.addEventListener('resize', checkScrollPosition);
-
-    return () => {
-      container.removeEventListener('scroll', checkScrollPosition);
-      window.removeEventListener('resize', checkScrollPosition);
+      el.removeEventListener('scroll', checkScroll);
+      window.removeEventListener('resize', checkScroll);
+      el.removeEventListener('mousedown', onDown);
+      window.removeEventListener('mousemove', onMove);
+      window.removeEventListener('mouseup', onUp);
     };
   }, []);
 
   return (
-    <div 
-      className="bg-black min-h-screen py-20 px-6 relative overflow-hidden"
-      style={{ fontFamily: "'Orbitron', 'Rajdhani', 'Exo 2', sans-serif" }}
-    >
-      {/* Animated Canvas Background */}
+    <>
+      <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Inter:wght@400;500;600&display=swap');
 
+        .pf-section {
+          background: #050508;
+          /* ✅ FIX: min-height: 100vh hata diya — mobile pe extra blank space create karta tha */
+          font-family: 'Orbitron', sans-serif;
+          padding: 40px clamp(16px, 5vw, 56px) 32px;
+        }
 
-      <div className="max-w-7xl mx-auto relative z-10">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-          
-          {/* Text Section - Left Side */}
-          <div className="lg:col-span-3 space-y-10">
-            <div>
-              <p className="text-white text-sm mb-4 tracking-widest">Portfolio</p>
-              <h2 className="text-5xl lg:text-6xl font-bold text-white leading-tight mb-6">
-                Our <span className="text-[#4795fe]">Work</span>
-              </h2>
-              <p className="text-white text-md leading-relaxed mb-8 text-justify"
-                style={{ fontFamily: 'Inter, sans-serif' }}>
-                Explore how Debox Technology empowers businesses with innovative, data-driven digital solutions. From brand visibility to measurable growth, we help companies stay ahead in an ever-evolving digital world.
+        .pf-inner {
+          max-width: 1280px;
+          margin: 0 auto;
+        }
+
+        /* ── Layout: stack on mobile, side-by-side on desktop ── */
+        .pf-grid {
+          display: grid;
+          grid-template-columns: 1fr;
+          gap: 40px;
+          align-items: center;
+        }
+        @media (min-width: 900px) {
+          .pf-grid { grid-template-columns: 240px 1fr; gap: 56px; }
+        }
+        @media (min-width: 1100px) {
+          .pf-grid { grid-template-columns: 280px 1fr; }
+        }
+
+        /* ── Left text panel ── */
+        .pf-text {
+          display: flex;
+          flex-direction: column;
+          gap: 18px;
+        }
+
+        .pf-label {
+          color: #4795fe;
+          font-size: 10px;
+          letter-spacing: 0.28em;
+          text-transform: uppercase;
+        }
+
+        .pf-heading {
+          font-size: clamp(32px, 5.5vw, 60px);
+          font-weight: 900;
+          color: #fff;
+          line-height: 1.08;
+        }
+        .pf-heading span { color: #4795fe; }
+
+        .pf-body {
+          font-family: 'Inter', sans-serif;
+          color: #9ca3af;
+          font-size: clamp(13px, 1.4vw, 15px);
+          line-height: 1.85;
+        }
+
+        .pf-btn {
+          display: inline-flex;
+          align-items: center;
+          gap: 10px;
+          padding: 13px 26px;
+          background: #4795fe;
+          color: #fff;
+          font-family: 'Orbitron', sans-serif;
+          font-size: 12px;
+          font-weight: 700;
+          border: none;
+          border-radius: 999px;
+          cursor: pointer;
+          width: fit-content;
+          transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .pf-btn:hover {
+          transform: translateY(-2px);
+          box-shadow: 0 8px 28px rgba(71,149,254,0.45);
+        }
+
+        /* ── Right cards panel ── */
+        .pf-cards-side {
+          display: flex;
+          flex-direction: column;
+          gap: 14px;
+          overflow: hidden;
+        }
+
+        .pf-nav {
+          display: flex;
+          justify-content: flex-end;
+          gap: 8px;
+          padding-right: 2px;
+        }
+
+        .pf-nav-btn {
+          width: 38px; height: 38px;
+          border-radius: 50%;
+          border: 1.5px solid rgba(71,149,254,0.35);
+          background: transparent;
+          color: #4795fe;
+          display: flex; align-items: center; justify-content: center;
+          cursor: pointer;
+          transition: all 0.2s;
+          flex-shrink: 0;
+        }
+        .pf-nav-btn:hover:not(:disabled) {
+          background: #4795fe;
+          color: #fff;
+          border-color: #4795fe;
+        }
+        .pf-nav-btn:disabled { opacity: 0.22; cursor: default; }
+
+        /* ── The scrollable strip ── */
+        .pf-strip {
+          display: flex;
+          gap: 18px;
+          overflow-x: auto;
+          overflow-y: visible;
+          padding: 4px 2px 14px;
+          scroll-snap-type: x mandatory;
+          -webkit-overflow-scrolling: touch;
+          cursor: grab;
+          scrollbar-width: thin;
+          scrollbar-color: rgba(71,149,254,0.6) rgba(255,255,255,0.05);
+        }
+        .pf-strip::-webkit-scrollbar { height: 4px; }
+        .pf-strip::-webkit-scrollbar-track { background: rgba(255,255,255,0.04); border-radius: 4px; }
+        .pf-strip::-webkit-scrollbar-thumb { background: rgba(71,149,254,0.55); border-radius: 4px; }
+
+        /* ── Cards ── */
+        .pf-card {
+          flex-shrink: 0;
+          scroll-snap-align: start;
+          border-radius: 18px;
+          overflow: hidden;
+          position: relative;
+          box-shadow: 0 18px 50px rgba(0,0,0,0.65);
+          user-select: none;
+          width: clamp(220px, 70vw, 360px);
+          height: clamp(300px, 45vw, 440px);
+        }
+        @media (min-width: 480px) {
+          .pf-card { width: clamp(260px, 50vw, 360px); }
+        }
+        @media (min-width: 900px) {
+          .pf-card {
+            width: clamp(260px, 28vw, 360px);
+            height: clamp(320px, 36vw, 440px);
+          }
+        }
+
+        .pf-card img {
+          position: absolute; inset: 0;
+          width: 100%; height: 100%;
+          object-fit: cover;
+          transition: transform 0.55s ease;
+          pointer-events: none;
+          -webkit-user-drag: none;
+        }
+        .pf-card:hover img { transform: scale(1.06); }
+
+        .pf-card-overlay {
+          position: absolute; inset: 0;
+          background: linear-gradient(
+            to top,
+            rgba(0,0,0,0.88) 0%,
+            rgba(0,0,0,0.08) 55%,
+            transparent 100%
+          );
+        }
+
+        .pf-card-content {
+          position: absolute; bottom: 0; left: 0; right: 0;
+          padding: clamp(18px, 3vw, 26px);
+          z-index: 2;
+        }
+
+        .pf-card-title {
+          font-family: 'Orbitron', sans-serif;
+          font-size: clamp(15px, 2vw, 22px);
+          font-weight: 700;
+          color: #fff;
+          margin-bottom: 5px;
+          line-height: 1.2;
+        }
+
+        .pf-card-sub {
+          font-family: 'Inter', sans-serif;
+          font-size: clamp(11px, 1.1vw, 13px);
+          color: rgba(255,255,255,0.7);
+        }
+
+        .pf-card-border {
+          position: absolute; inset: 0;
+          border-radius: 18px;
+          border: 1.5px solid transparent;
+          transition: border-color 0.3s;
+          pointer-events: none;
+          z-index: 3;
+        }
+        .pf-card:hover .pf-card-border {
+          border-color: rgba(71,149,254,0.45);
+        }
+
+        .pf-hint {
+          font-family: 'Inter', sans-serif;
+          font-size: 10px;
+          letter-spacing: 0.1em;
+          color: rgba(71,149,254,0.38);
+          text-align: right;
+          padding-right: 2px;
+          user-select: none;
+        }
+      `}</style>
+
+      <section className="pf-section">
+        <div className="pf-inner">
+          <div className="pf-grid">
+
+            {/* Left: text */}
+            <div className="pf-text">
+              <p className="pf-label">Portfolio</p>
+              <h2 className="pf-heading">Our <span>Work</span></h2>
+              <p className="pf-body">
+                Explore how Debox Technology empowers businesses with innovative,
+                data-driven digital solutions. From brand visibility to measurable
+                growth, we help companies stay ahead in an ever-evolving digital world.
               </p>
-              
-              <button 
-                className="group flex items-center gap-3 px-8 py-4 rounded-full font-semibold transition-all duration-300 hover:gap-5"
-                style={{ backgroundColor: '#4795fe', color: 'white' }}
-              >
-                View All
-                <ArrowRight className="w-5 h-5 transition-transform group-hover:translate-x-1" />
+              <Link to="/portfolio">
+              <button className="pf-btn">
+                View All <ArrowRight size={15} />
               </button>
+              </Link>
             </div>
-          </div>
 
-          {/* Cards Section - Right Side */}
-          <div className="lg:col-span-9 relative">
-            {/* Navigation Buttons */}
-        
-
-            {/* Scrollable Cards Container */}
-            <div 
-              ref={scrollContainerRef}
-              className="flex gap-6 overflow-x-auto pb-4 scroll-smooth scrollbar-thin scrollbar-thumb-[#4795fe] scrollbar-track-transparent"
-              style={{
-                scrollSnapType: 'x mandatory',
-                WebkitOverflowScrolling: 'touch',
-                cursor: 'grab'
-              }}
-              onMouseDown={handleMouseDown}
-              onMouseLeave={handleMouseLeave}
-              onMouseUp={handleMouseUp}
-              onMouseMove={handleMouseMove}
-            >
-              {projects.map((project) => (
-                <div
-                  key={project.id}
-                  className="project-card min-w-[300px] md:min-w-[400px] lg:min-w-[500px] h-[500px] lg:h-[500px] flex-shrink-0"
-                  style={{ scrollSnapAlign: 'start' }}
-                  onDragStart={(e) => e.preventDefault()}
+            {/* Right: cards */}
+            <div className="pf-cards-side">
+              <div className="pf-nav">
+                <button
+                  className="pf-nav-btn"
+                  onClick={() => scrollCards('left')}
+                  disabled={!canScroll.left}
+                  aria-label="Scroll left"
                 >
-                  <div className="relative h-full w-full rounded-3xl overflow-hidden group cursor-pointer shadow-2xl select-none">
-                    {/* Background Image */}
-                    <img
-                      src={project.image}
-                      alt={project.title}
-                      className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
-                    />
-                    
-                    {/* Gradient Overlay */}
-                    <div className={`absolute inset-0 bg-gradient-to-br ${project.gradient}`}></div>
-                    
-                    {/* Content */}
-                    <div className="absolute bottom-0 left-0 right-0 p-8 lg:p-10 z-10">
-                      <h3 className="text-3xl lg:text-4xl font-bold text-white mb-2">
-                        {project.title}
-                      </h3>
-                      <p className="text-white text-base lg:text-lg opacity-90"
-                        style={{ fontFamily: 'Inter, sans-serif' }}>
-                        {project.subtitle}
-                      </p>
-                    </div>
+                  <ChevronLeft size={17} />
+                </button>
+                <button
+                  className="pf-nav-btn"
+                  onClick={() => scrollCards('right')}
+                  disabled={!canScroll.right}
+                  aria-label="Scroll right"
+                >
+                  <ChevronRight size={17} />
+                </button>
+              </div>
 
-                    {/* Hover Effect Border */}
-                    <div className="absolute inset-0 border-2 border-transparent group-hover:border-white/30 rounded-3xl transition-all duration-300 pointer-events-none"></div>
+              <div ref={stripRef} className="pf-strip">
+                {projects.map((p) => (
+                  <div key={p.id} className="pf-card">
+                    <img src={p.image} alt={p.title} draggable="false" />
+                    <div className="pf-card-overlay" />
+                    <div className="pf-card-content">
+                      <h3 className="pf-card-title">{p.title}</h3>
+                      <p className="pf-card-sub">{p.subtitle}</p>
+                    </div>
+                    <div className="pf-card-border" />
                   </div>
-                </div>
-              ))}
+                ))}
+              </div>
+
             </div>
+
           </div>
         </div>
-      </div>
-    </div>
+      </section>
+    </>
   );
 }

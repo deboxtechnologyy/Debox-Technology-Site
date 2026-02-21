@@ -7,7 +7,7 @@ export const aboutData = [
       "Our mission is to help businesses grow their visibility on Google Search and Google Maps through strategic Google Business Profile optimization. We focus on improving rankings, increasing local leads, and building strong online credibility.",
     icon: Target,
     image:
-      "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=800&h=1000&fit=crop",
+      "https://i.pinimg.com/736x/4e/b7/95/4eb795416cb462101c73f55c69d052aa.jpg",
     imageAlt: "Google Business Profile strategy planning",
   },
   {
@@ -16,7 +16,7 @@ export const aboutData = [
       "Our team of local SEO specialists and Google Listing experts works together to optimize profiles, manage reviews, and implement ranking strategies that attract real local customers.",
     icon: Users,
     image:
-      "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=800&h=1000&fit=crop",
+      "https://i.pinimg.com/736x/b4/83/7c/b4837c741054b9696f3c9ef6d12c6541.jpg",
     imageAlt: "Local SEO and Google listing team collaboration",
   },
   {
@@ -25,7 +25,7 @@ export const aboutData = [
       "We follow a research-driven approach by analyzing competitors, local keywords, and customer behavior. This allows us to optimize your Google Business Profile for higher visibility, more calls, and better conversions.",
     icon: Lightbulb,
     image:
-      "https://images.unsplash.com/photo-1553877522-43269d4ea984?w=800&h=1000&fit=crop",
+      "https://i.pinimg.com/1200x/42/79/23/4279234cdc9f0c4a65be0143b8c5701f.jpg",
     imageAlt: "Local SEO research and planning",
   },
   {
@@ -34,7 +34,7 @@ export const aboutData = [
       "We help businesses scale their local presence by improving profile performance, increasing positive reviews, and continuously optimizing listings for long-term success.",
     icon: Rocket,
     image:
-      "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&h=1000&fit=crop",
+      "https://i.pinimg.com/736x/4a/4e/f0/4a4ef0034dd4b0f9ffd5c05e3b0d5ceb.jpg",
     imageAlt: "Business growth through Google listing optimization",
   },
 ];

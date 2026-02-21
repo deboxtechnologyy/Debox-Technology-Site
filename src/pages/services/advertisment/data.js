@@ -7,7 +7,7 @@ export const aboutData = [
       "At Debox Technology, our mission is to empower businesses with cutting-edge digital solutions. We focus on building scalable, high-performance products that help brands grow, innovate, and lead in the digital world.",
     icon: Target,
     image:
-      "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=800&h=1000&fit=crop",
+      "https://i.pinimg.com/1200x/82/b4/0f/82b40f7fb6efe39d51f43b1015442c89.jpg",
     imageAlt: "Debox Technology team planning digital solutions",
   },
   {
@@ -16,7 +16,7 @@ export const aboutData = [
       "Our team of skilled developers, designers, and digital strategists collaborates to deliver impactful solutions. From full-stack development to UI/UX and marketing experts, we blend creativity with technology to drive real results.",
     icon: Users,
     image:
-      "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=800&h=1000&fit=crop",
+      "https://i.pinimg.com/1200x/64/04/0e/64040e6cdaf7b884dd8ca6ce9ad96e4d.jpg",
     imageAlt: "Debox Technology team collaboration",
   },
   {
@@ -25,7 +25,7 @@ export const aboutData = [
       "We follow a client-first, data-driven approach backed by modern technologies. By understanding your goals, we craft tailored web, mobile, and digital solutions that deliver performance, usability, and long-term value.",
     icon: Lightbulb,
     image:
-      "https://images.unsplash.com/photo-1553877522-43269d4ea984?w=800&h=1000&fit=crop",
+      "https://i.pinimg.com/736x/d9/29/4e/d9294e204ee40ad7e8f4248e0fee9458.jpg",
     imageAlt: "Strategic planning and innovation at Debox Technology",
   },
   {
@@ -34,7 +34,7 @@ export const aboutData = [
       "From a growing startup to a trusted technology partner, Debox Technology has evolved by helping businesses succeed. Our growth is driven by innovation, transparency, and a commitment to delivering quality-driven digital experiences.",
     icon: Rocket,
     image:
-      "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&h=1000&fit=crop",
+      "https://i.pinimg.com/1200x/f7/94/52/f79452036378cbd536c8ece39a284e6d.jpg",
     imageAlt: "Growth journey of Debox Technology",
   },
 ];

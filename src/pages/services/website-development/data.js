@@ -7,7 +7,7 @@ export const aboutData = [
       "At Debox Technology, our mission is to build high-performance, scalable, and user-friendly websites that help businesses establish a strong digital presence and drive measurable growth.",
     icon: Target,
     image:
-      "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=800&h=1000&fit=crop",
+      "https://i.pinimg.com/736x/48/d0/df/48d0df828bf7a6f7d1bba505d3406814.jpg",
     imageAlt: "Website development strategy planning",
   },
   {
@@ -16,7 +16,7 @@ export const aboutData = [
       "Our team of skilled developers, UI/UX designers, and project managers work together to create responsive, secure, and visually engaging websites tailored to your business needs.",
     icon: Users,
     image:
-      "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=800&h=1000&fit=crop",
+      "https://i.pinimg.com/736x/7a/c5/73/7ac573a89286bf43685664fb6d55662b.jpg",
     imageAlt: "Website development team collaboration",
   },
   {
@@ -25,7 +25,7 @@ export const aboutData = [
       "We follow a structured development process — from requirement analysis and wireframing to development, testing, and deployment — ensuring quality, performance, and seamless user experience.",
     icon: Lightbulb,
     image:
-      "https://images.unsplash.com/photo-1553877522-43269d4ea984?w=800&h=1000&fit=crop",
+      "https://i.pinimg.com/736x/03/16/dc/0316dc671ac3edaa3d21500f9b93c0f5.jpg",
     imageAlt: "Website planning and wireframing process",
   },
   {
@@ -34,7 +34,7 @@ export const aboutData = [
       "We help businesses scale with modern, SEO-friendly, and conversion-optimized websites that support long-term digital growth and brand credibility.",
     icon: Rocket,
     image:
-      "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&h=1000&fit=crop",
+      "https://i.pinimg.com/736x/91/85/9e/91859e7fee3a8f78269c4a25aab03692.jpg",
     imageAlt: "Business growth through website development",
   },
 ];

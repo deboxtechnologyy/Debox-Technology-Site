@@ -7,7 +7,7 @@ export const aboutData = [
       "At Debox Technology, our mission is to help businesses rank higher on search engines through strategic and data-driven SEO solutions. We focus on increasing organic traffic, improving visibility, and generating qualified leads.",
     icon: Target,
     image:
-      "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=800&h=1000&fit=crop",
+      "https://i.pinimg.com/736x/39/e6/21/39e6214125f033e68e8cd281c18e74d9.jpg",
     imageAlt: "SEO strategy planning session",
   },
   {
@@ -16,7 +16,7 @@ export const aboutData = [
       "Our team of SEO specialists, content strategists, and technical experts work together to optimize websites, improve rankings, and deliver measurable organic growth.",
     icon: Users,
     image:
-      "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=800&h=1000&fit=crop",
+      "https://i.pinimg.com/736x/16/3f/eb/163feb66edaffa2d0ba69d903302b84d.jpg",
     imageAlt: "SEO experts collaborating on strategy",
   },
   {
@@ -25,7 +25,7 @@ export const aboutData = [
       "We follow a research-driven SEO process including keyword analysis, competitor research, on-page optimization, and technical improvements to ensure long-term search engine success.",
     icon: Lightbulb,
     image:
-      "https://images.unsplash.com/photo-1553877522-43269d4ea984?w=800&h=1000&fit=crop",
+      "https://i.pinimg.com/736x/03/7d/1f/037d1ff5cfcb03d20dc76d68b613614e.jpg",
     imageAlt: "SEO research and analytics review",
   },
   {
@@ -34,7 +34,7 @@ export const aboutData = [
       "From startups to established brands, we help businesses grow sustainably through consistent optimization, quality backlinks, and performance-focused SEO strategies.",
     icon: Rocket,
     image:
-      "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&h=1000&fit=crop",
+      "https://i.pinimg.com/736x/ec/e4/77/ece477298eeba6a7c9c4b081eae9b6ac.jpg",
     imageAlt: "Organic growth through SEO optimization",
   },
 ];

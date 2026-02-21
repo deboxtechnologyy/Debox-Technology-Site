@@ -14,7 +14,7 @@ const BlogDetail = () => {
     if (!id) return;
 
     setLoading(true);
-    fetch(`https://blukingsdistillers.com/api/post_detail.php?id=${id}`)
+    fetch(`https://deboxtechnology.com/api/post_detail.php?id=${id}`)
       .then((res) => {
         if (!res.ok) throw new Error("Failed to fetch blog details");
         return res.json();

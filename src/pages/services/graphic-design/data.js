@@ -7,7 +7,7 @@ export const aboutData = [
       "At Debox Technology, our mission is to create visually compelling designs that communicate brand stories effectively. We craft creative graphics that build strong brand identity and leave a lasting impression.",
     icon: Target,
     image:
-      "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=800&h=1000&fit=crop",
+      "https://i.pinimg.com/736x/cb/6f/c9/cb6fc9278dcb1d456a88e1f21325b05c.jpg",
     imageAlt: "Graphic design brainstorming session",
   },
   {
@@ -16,7 +16,7 @@ export const aboutData = [
       "Our creative team of graphic designers, brand strategists, and visual artists collaborate to deliver stunning and meaningful designs tailored to your business goals.",
     icon: Users,
     image:
-      "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=800&h=1000&fit=crop",
+      "https://i.pinimg.com/736x/54/95/3c/54953ccbea5b0d2072d5562b97ac9b86.jpg",
     imageAlt: "Creative design team collaboration",
   },
   {
@@ -25,7 +25,7 @@ export const aboutData = [
       "We follow a research-driven creative process — understanding your brand, audience, and industry before transforming ideas into impactful visual designs.",
     icon: Lightbulb,
     image:
-      "https://images.unsplash.com/photo-1553877522-43269d4ea984?w=800&h=1000&fit=crop",
+      "https://i.pinimg.com/736x/b1/bb/ac/b1bbac1e29f08c1c7b5fa1cdb8d5aebb.jpg",
     imageAlt: "Design planning and creative process",
   },
   {
@@ -34,7 +34,7 @@ export const aboutData = [
       "From startups to established brands, we help businesses grow through consistent branding, high-quality visuals, and creative campaigns that capture attention.",
     icon: Rocket,
     image:
-      "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&h=1000&fit=crop",
+      "https://i.pinimg.com/736x/51/3c/76/513c760805ecf71cc2995a7a5bc8d55b.jpg",
     imageAlt: "Brand growth through creative design",
   },
 ];

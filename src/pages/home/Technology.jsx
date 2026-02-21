@@ -1,660 +1,483 @@
-import React, { useState, useRef, useMemo } from 'react';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 
-// Inline Styles
-const styles = `
-  @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@300;400;500;600;700&family=Exo+2:wght@100;200;300;400;500;600;700;800;900&family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap');
-
-  .debox-container {
-    min-height: 100vh;
-    background-color: #000000;
-    padding: 80px 20px;
-    position: relative;
-    color: #ffffff;
-  }
-
-  .debox-container::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: radial-gradient(circle at 50% 50%, rgba(71, 149, 254, 0.1) 0%, transparent 50%);
-    pointer-events: none;
-  }
-
-  .debox-container::after {
-    content: '';
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-size: 50px 50px;
-    pointer-events: none;
-    z-index: 0;
-  }
-
-  .header-section {
-    text-align: center;
-    margin-bottom: 80px;
-    position: relative;
-    z-index: 1;
-  }
-
-  .main-heading {
-    font-family: 'Orbitron', 'Rajdhani', 'Exo 2', sans-serif;
-    font-size: clamp(1rem, 6vw, 4rem);
-    font-weight: 900;
-
-    background-clip: text;
-    margin-bottom: 20px;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    animation: glow 3s ease-in-out infinite alternate;
-  }
-
- 
-  .sub-heading {
-    font-family: 'Inter', sans-serif;
-    font-size: clamp(1.5rem, 4vw, 2.5rem);
-    font-weight: 600;
-    color: #4795fe;
-    margin-bottom: 20px;
-    letter-spacing: 0.03em;
-  }
-
-  .intro-text {
-    font-family: 'Inter', sans-serif;
-    font-size: clamp(1rem, 2vw, 1.25rem);
-    color: rgba(255, 255, 255, 0.7);
-    max-width: 800px;
-    margin: 0 auto;
-    line-height: 1.8;
-    font-weight: 300;
-  }
-
-  .cards-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-    gap: 30px;
-    max-width: 1230px;
-    margin: 0 auto;
-    position: relative;
-    z-index: 1;
-  }
-
-  .card-spotlight {
-    position: relative;
-    padding: 40px;
-    border-radius: 20px;
-    overflow: hidden;
-    transition: all 0.3s ease;
-    background: #27272a;
-    backdrop-filter: blur(20px);
-    -webkit-backdrop-filter: blur(10px);
-
-    box-shadow: 
-      0 8px 32px 0 rgba(0, 0, 0, 0.37),
-      inset 0 1px 0 0 rgba(255, 255, 255, 0.05);
-    animation: fadeInUp 0.6s ease-out forwards;
-    opacity: 0;
-  }
-
-  .card-spotlight::before {
-    content: '';
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(71, 149, 254, 0.5), transparent);
-  }
-
-  .card-spotlight:hover {
-    transform: translateY(-8px);
-  
-   
-  }
-
-
-
-  @keyframes fadeInUp {
-    from {
-      opacity: 0;
-      transform: translateY(30px);
-    }
-    to {
-      opacity: 1;
-      transform: translateY(0);
-    }
-  }
-
-  .spotlight-effect {
-    position: absolute;
-    inset: -1px;
-    border-radius: 20px;
-    opacity: 0;
-    transition: opacity 0.3s ease;
-    pointer-events: none;
-    z-index: 0;
-  }
-
-  .card-content {
-    position: relative;
-    z-index: 1;
-  }
-
-
-  .card-spotlight:hover .icon-container {
-    transform: scale(1.1);
-    background: linear-gradient(135deg, #4795fe 0%, #4795fe 100%);
-    box-shadow: 0 0 30px rgba(71, 149, 254, 0.4);
-  }
-
-  .card-title {
-    font-family: 'Orbitron', 'Rajdhani', 'Exo 2', sans-serif;
-    font-size: clamp(1.5rem, 3vw, 2rem);
-    font-weight: 700;
-    color: #ffffff;
-    margin-bottom: 16px;
-    letter-spacing: 0.02em;
-    line-height: 1.3;
-  }
-
-  .card-description {
-    font-family: 'Inter', sans-serif;
-    font-size: 1rem;
-    color: rgba(255, 255, 255, 0.8);
-    line-height: 1.7;
-    margin-bottom: 24px;
-    font-weight: 400;
-  }
-
-  .features-list {
-    list-style: none;
-    display: grid;
-    gap: 12px;
-    padding: 0;
-    margin: 0;
-  }
-
-  .features-list li {
-    font-family: 'Inter', sans-serif;
-    font-size: 0.95rem;
-    color: rgba(255, 255, 255, 0.7);
-    padding-left: 28px;
-    position: relative;
-    font-weight: 400;
-    transition: all 0.2s ease;
-  }
-
-  .features-list li::before {
-    content: '▹';
-    position: absolute;
-    left: 0;
-    color: #4795fe;
-    font-size: 1.5rem;
-    line-height: 1;
-  }
-
-  .features-list li:hover {
-    color: rgba(255, 255, 255, 0.95);
-    padding-left: 32px;
-  }
-
-  .icon-svg {
-    width: 3rem;
-    height: 3rem;
-  }
-
-  @media (max-width: 1024px) {
-    .debox-container {
-      padding: 60px 20px;
-    }
-    .header-section {
-      margin-bottom: 60px;
-    }
-  }
-
-  @media (max-width: 768px) {
-    .cards-grid {
-      grid-template-columns: 1fr;
-    }
-  }
-
-  @media (max-width: 640px) {
-    .debox-container {
-      padding: 40px 15px;
-    }
-    .header-section {
-      margin-bottom: 40px;
-    }
-    .card-spotlight {
-      padding: 30px 20px;
-    }
-    .icon-container {
-      width: 64px;
-      height: 64px;
-    }
-  }
-`;
-
-// Canvas Reveal Effect Components
-const ShaderMaterial = ({ source, uniforms, maxFps = 60 }) => {
-  const { size } = useThree();
-  const ref = useRef();
-  let lastFrameTime = 0;
-
-  useFrame(({ clock }) => {
-    if (!ref.current) return;
-    const timestamp = clock.getElapsedTime();
-    if (timestamp - lastFrameTime < 1 / maxFps) {
-      return;
-    }
-    lastFrameTime = timestamp;
-
-    const material = ref.current.material;
-    const timeLocation = material.uniforms.u_time;
-    timeLocation.value = timestamp;
-  });
-
-  const getUniforms = () => {
-    const preparedUniforms = {};
-
-    for (const uniformName in uniforms) {
-      const uniform = uniforms[uniformName];
-
-      switch (uniform.type) {
-        case 'uniform1f':
-          preparedUniforms[uniformName] = { value: uniform.value };
-          break;
-        case 'uniform3f':
-          preparedUniforms[uniformName] = {
-            value: new THREE.Vector3().fromArray(uniform.value),
-          };
-          break;
-        case 'uniform1fv':
-          preparedUniforms[uniformName] = { value: uniform.value };
-          break;
-        case 'uniform3fv':
-          preparedUniforms[uniformName] = {
-            value: uniform.value.map((v) => new THREE.Vector3().fromArray(v)),
-          };
-          break;
-        case 'uniform2f':
-          preparedUniforms[uniformName] = {
-            value: new THREE.Vector2().fromArray(uniform.value),
-          };
-          break;
-        default:
-          console.error(`Invalid uniform type for '${uniformName}'.`);
-          break;
-      }
-    }
-
-    preparedUniforms['u_time'] = { value: 0 };
-    preparedUniforms['u_resolution'] = {
-      value: new THREE.Vector2(size.width * 2, size.height * 2),
-    };
-    return preparedUniforms;
-  };
-
-  const material = useMemo(() => {
-    const materialObject = new THREE.ShaderMaterial({
-      vertexShader: `
-        precision mediump float;
-        in vec2 coordinates;
-        uniform vec2 u_resolution;
-        out vec2 fragCoord;
-        void main(){
-          float x = position.x;
-          float y = position.y;
-          gl_Position = vec4(x, y, 0.0, 1.0);
-          fragCoord = (position.xy + vec2(1.0)) * 0.5 * u_resolution;
-          fragCoord.y = u_resolution.y - fragCoord.y;
-        }
-      `,
-      fragmentShader: source,
-      uniforms: getUniforms(),
-      glslVersion: THREE.GLSL3,
-      blending: THREE.CustomBlending,
-      blendSrc: THREE.SrcAlphaFactor,
-      blendDst: THREE.OneFactor,
-    });
-
-    return materialObject;
-  }, [size.width, size.height, source]);
-
-  return (
-    <mesh ref={ref}>
-      <planeGeometry args={[2, 2]} />
-      <primitive object={material} attach="material" />
-    </mesh>
-  );
+/* ── FONT LOADER ── */
+const FontLoader = () => {
+  useEffect(() => {
+    const id = 'debox-fonts-v2';
+    if (document.getElementById(id)) return;
+    const link = document.createElement('link');
+    link.id = id; link.rel = 'stylesheet';
+    link.href =
+      'https://fonts.googleapis.com/css2?family=Orbitron:wght@700;800;900&family=Exo+2:wght@300;400;600&family=Inter:wght@300;400;500&family=DM+Mono:wght@300;400;500&display=swap';
+    document.head.appendChild(link);
+  }, []);
+  return null;
 };
 
-const Shader = ({ source, uniforms, maxFps = 60 }) => {
+/* ── KEYFRAMES ── */
+const KeyframeInjector = () => {
+  useEffect(() => {
+    const id = 'debox-kf-v2';
+    if (document.getElementById(id)) return;
+    const s = document.createElement('style');
+    s.id = id;
+    s.textContent = `
+      @keyframes db-fadeUp {
+        from { opacity:0; transform:translateY(18px); }
+        to   { opacity:1; transform:translateY(0); }
+      }
+      @keyframes db-cardIn {
+        from { opacity:0; transform:translateY(22px) scale(0.97); }
+        to   { opacity:1; transform:translateY(0)   scale(1); }
+      }
+      @keyframes db-pulse-ring {
+        0%   { opacity:0.6; transform: scale(1); }
+        100% { opacity:0;   transform: scale(1.5); }
+      }
+      @keyframes db-scanline {
+        0%   { transform: translateY(-100%); }
+        100% { transform: translateY(200%); }
+      }
+      @keyframes db-eyebrow-glow {
+        0%, 100% { text-shadow: 0 0 8px rgba(71,149,254,0.4); }
+        50%       { text-shadow: 0 0 20px rgba(71,149,254,0.9), 0 0 40px rgba(71,149,254,0.4); }
+      }
+      @keyframes db-border-travel {
+        0%   { background-position: 0% 50%; }
+        50%  { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+      }
+
+      /* Responsive grid */
+      .db-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: clamp(12px, 2vw, 20px);
+        max-width: 1280px;
+        margin: 0 auto;
+        position: relative;
+        z-index: 2;
+      }
+      @media (max-width: 1024px) {
+        .db-grid { grid-template-columns: repeat(3, 1fr); }
+      }
+      @media (max-width: 560px) {
+        .db-grid { grid-template-columns: 1fr; }
+      }
+
+      /* Responsive header subline width fix */
+      .db-subline {
+        width: 100% !important;
+        max-width: 460px !important;
+      }
+    `;
+    document.head.appendChild(s);
+    return () => { const el = document.getElementById(id); if (el) el.remove(); };
+  }, []);
+  return null;
+};
+
+/* ══════════════════════════════════════════
+   DOT MATRIX SHADER
+══════════════════════════════════════════ */
+const ShaderMesh = ({ source, uniforms, maxFps = 60 }) => {
+  const { size } = useThree();
+  const ref = useRef();
+  let lastT = 0;
+  useFrame(({ clock }) => {
+    if (!ref.current) return;
+    const t = clock.getElapsedTime();
+    if (t - lastT < 1 / maxFps) return;
+    lastT = t;
+    ref.current.material.uniforms.u_time.value = t;
+  });
+  const getUniforms = () => {
+    const p = {};
+    for (const k in uniforms) {
+      const u = uniforms[k];
+      if      (u.type === 'uniform1f')  p[k] = { value: u.value };
+      else if (u.type === 'uniform3fv') p[k] = { value: u.value.map(v => new THREE.Vector3().fromArray(v)) };
+      else if (u.type === 'uniform1fv') p[k] = { value: u.value };
+      else if (u.type === 'uniform2f')  p[k] = { value: new THREE.Vector2().fromArray(u.value) };
+    }
+    p.u_time       = { value: 0 };
+    p.u_resolution = { value: new THREE.Vector2(size.width * 2, size.height * 2) };
+    return p;
+  };
+  const material = useMemo(() => new THREE.ShaderMaterial({
+    vertexShader: `precision mediump float;uniform vec2 u_resolution;out vec2 fragCoord;void main(){gl_Position=vec4(position.xy,0.,1.);fragCoord=(position.xy+1.)*.5*u_resolution;fragCoord.y=u_resolution.y-fragCoord.y;}`,
+    fragmentShader: source,
+    uniforms: getUniforms(),
+    glslVersion: THREE.GLSL3,
+    blending: THREE.CustomBlending,
+    blendSrc: THREE.SrcAlphaFactor,
+    blendDst: THREE.OneFactor,
+  }), [size.width, size.height, source]);
+  return <mesh ref={ref}><planeGeometry args={[2, 2]} /><primitive object={material} attach="material" /></mesh>;
+};
+
+const DotMatrix = ({ colors = [[0,0,0]], dotSize = 2.5, totalSize = 5 }) => {
+  const opacities = [0.1, 0.1, 0.15, 0.15, 0.2, 0.2, 0.25, 0.3, 0.35, 0.4];
+  const uniforms = useMemo(() => {
+    let ca = [colors[0],colors[0],colors[0],colors[0],colors[0],colors[0]];
+    if (colors.length >= 2) ca = [colors[0],colors[0],colors[0],colors[1],colors[1],colors[1]];
+    return {
+      u_colors:     { value: ca.map(c => [c[0]/255, c[1]/255, c[2]/255]), type: 'uniform3fv' },
+      u_opacities:  { value: opacities, type: 'uniform1fv' },
+      u_total_size: { value: totalSize, type: 'uniform1f' },
+      u_dot_size:   { value: dotSize,   type: 'uniform1f' },
+    };
+  }, [colors, dotSize, totalSize]);
   return (
-    <Canvas style={{ position: 'absolute', inset: 0, height: '100%', width: '100%' }}>
-      <ShaderMaterial source={source} uniforms={uniforms} maxFps={maxFps} />
+    <Canvas style={{ position: 'absolute', inset: 0, width: '100%', height: '100%' }}>
+      <ShaderMesh
+        source={`precision mediump float;in vec2 fragCoord;uniform float u_time;uniform float u_opacities[10];uniform vec3 u_colors[6];uniform float u_total_size;uniform float u_dot_size;uniform vec2 u_resolution;out vec4 fragColor;float PHI=1.61803398874989484820459;float random(vec2 xy){return fract(tan(distance(xy*PHI,xy)*.5)*xy.x);}void main(){vec2 st=fragCoord.xy;st.x-=abs(floor((mod(u_resolution.x,u_total_size)-u_dot_size)*.5));st.y-=abs(floor((mod(u_resolution.y,u_total_size)-u_dot_size)*.5));float opacity=step(2.,st.x)*step(0.,st.y);vec2 st2=vec2(int(st.x/u_total_size),int(st.y/u_total_size));float show_offset=random(st2);float rand=random(st2*floor((u_time/5.)+show_offset+5.)+1.);opacity*=u_opacities[int(rand*10.)];opacity*=2.-step(u_dot_size/u_total_size,fract(st.x/u_total_size));opacity*=1.-step(u_dot_size/u_total_size,fract(st.y/u_total_size));float anim=5.;float offset=distance(u_resolution/2./u_total_size,st2)*.01+(random(st2)*.15);opacity*=step(offset,u_time*anim);opacity*=clamp((1.-step(offset+.1,u_time*anim))*1.25,1.,1.25);vec3 color=u_colors[int(show_offset*6.)];fragColor=vec4(color,opacity);fragColor.rgb*=fragColor.a;}`}
+        uniforms={uniforms}
+        maxFps={80}
+      />
     </Canvas>
   );
 };
 
-const DotMatrix = ({
-  colors = [[0, 0, 0]],
-  opacities = [0.04, 0.04, 0.04, 0.04, 0.04, 0.08, 0.08, 0.08, 0.08, 0.14],
-  totalSize = 4,
-  dotSize = 2,
-  shader = '',
-  center = ['x', 'y'],
-}) => {
-  const uniforms = useMemo(() => {
-    let colorsArray = [
-      colors[0],
-      colors[0],
-      colors[0],
-      colors[0],
-      colors[0],
-      colors[0],
-    ];
-    if (colors.length === 2) {
-      colorsArray = [
-        colors[0],
-        colors[0],
-        colors[0],
-        colors[1],
-        colors[1],
-        colors[1],
-      ];
-    } else if (colors.length === 3) {
-      colorsArray = [
-        colors[0],
-        colors[0],
-        colors[1],
-        colors[1],
-        colors[2],
-        colors[2],
-      ];
-    }
+/* ══════════════════════════════════════════
+   ACCENT PALETTE
+══════════════════════════════════════════ */
+const ACCENTS = [
+  { hex: '#ffffff', rgb: [71, 149, 254] },
+  { hex: '#ffffff', rgb: [71, 149, 254] },
+  { hex: '#ffffff', rgb: [71, 149, 254] },
+  { hex: '#ffffff', rgb: [71, 149, 254] },
+  { hex: '#ffffff', rgb: [71, 149, 254] },
+  { hex: '#ffffff', rgb: [71, 149, 254] },
+];
 
-    return {
-      u_colors: {
-        value: colorsArray.map((color) => [
-          color[0] / 255,
-          color[1] / 255,
-          color[2] / 255,
-        ]),
-        type: 'uniform3fv',
-      },
-      u_opacities: {
-        value: opacities,
-        type: 'uniform1fv',
-      },
-      u_total_size: {
-        value: totalSize,
-        type: 'uniform1f',
-      },
-      u_dot_size: {
-        value: dotSize,
-        type: 'uniform1f',
-      },
-    };
-  }, [colors, opacities, totalSize, dotSize]);
+/* ══════════════════════════════════════════
+   UPDATED TECHNOLOGY DATA
+══════════════════════════════════════════ */
+const TECHNOLOGIES = [
+  {
+    title: 'React',
+    description: 'Build blazing-fast, component-driven UIs with React — the industry standard for modern, scalable frontend applications.',
+    features: ['Hooks & Context', 'React Query', 'Next.js', 'Component Library'],
+  },
+  {
+    title: 'WordPress',
+    description: 'Launch powerful content-driven websites rapidly with WordPress — fully customized themes, plugins, and performance tuning.',
+    features: ['Custom Themes', 'WooCommerce', 'Gutenberg Blocks', 'REST API'],
+  },
+  {
+    title: 'PHP',
+    description: 'Craft robust server-side logic with PHP — from custom CMS integrations to high-performance backend APIs at scale.',
+    features: ['Laravel', 'MVC Architecture', 'REST APIs', 'Database ORM'],
+  },
+  {
+    title: 'Node.js',
+    description: 'Deliver real-time, event-driven backends with Node.js — efficient, scalable, and perfect for modern microservices.',
+    features: ['Async I/O', 'WebSockets', 'Microservices', 'npm Ecosystem'],
+  },
+  {
+    title: 'Express.js',
+    description: 'Rapidly prototype and ship production APIs with Express.js — lightweight, unopinionated, and infinitely extensible.',
+    features: ['REST APIs', 'Middleware', 'JWT Auth', 'Route Guards'],
+  },
+  {
+    title: 'Shopify',
+    description: 'Build high-converting e-commerce experiences on Shopify — custom storefronts, app integrations, and revenue optimization.',
+    features: ['Liquid Themes', 'Shopify Apps', 'Storefront API', 'Checkout Ext.'],
+  },
+];
 
-  return (
-    <Shader
-      source={`
-        precision mediump float;
-        in vec2 fragCoord;
-
-        uniform float u_time;
-        uniform float u_opacities[10];
-        uniform vec3 u_colors[6];
-        uniform float u_total_size;
-        uniform float u_dot_size;
-        uniform vec2 u_resolution;
-        out vec4 fragColor;
-        float PHI = 1.61803398874989484820459;
-        float random(vec2 xy) {
-            return fract(tan(distance(xy * PHI, xy) * 0.5) * xy.x);
-        }
-        float map(float value, float min1, float max1, float min2, float max2) {
-            return min2 + (value - min1) * (max2 - min2) / (max1 - min1);
-        }
-        void main() {
-            vec2 st = fragCoord.xy;
-            ${
-              center.includes('x')
-                ? 'st.x -= abs(floor((mod(u_resolution.x, u_total_size) - u_dot_size) * 0.5));'
-                : ''
-            }
-            ${
-              center.includes('y')
-                ? 'st.y -= abs(floor((mod(u_resolution.y, u_total_size) - u_dot_size) * 0.5));'
-                : ''
-            }
-      float opacity = step(0.0, st.x);
-      opacity *= step(0.0, st.y);
-
-      vec2 st2 = vec2(int(st.x / u_total_size), int(st.y / u_total_size));
-
-      float frequency = 5.0;
-      float show_offset = random(st2);
-      float rand = random(st2 * floor((u_time / frequency) + show_offset + frequency) + 1.0);
-      opacity *= u_opacities[int(rand * 10.0)];
-      opacity *= 1.0 - step(u_dot_size / u_total_size, fract(st.x / u_total_size));
-      opacity *= 1.0 - step(u_dot_size / u_total_size, fract(st.y / u_total_size));
-
-      vec3 color = u_colors[int(show_offset * 6.0)];
-
-      ${shader}
-
-      fragColor = vec4(color, opacity);
-      fragColor.rgb *= fragColor.a;
-        }`}
-      uniforms={uniforms}
-      maxFps={60}
-    />
-  );
-};
-
-const CanvasRevealEffect = ({
-  animationSpeed = 0.4,
-  opacities = [0.3, 0.3, 0.3, 0.5, 0.5, 0.5, 0.8, 0.8, 0.8, 1],
-  colors = [[0, 255, 255]],
-  containerClassName = '',
-  dotSize = 3,
-  showGradient = true,
-}) => {
-  return (
-    <div style={{ height: '100%', position: 'relative', backgroundColor: 'transparent', width: '100%' }} className={containerClassName}>
-      <div style={{ height: '100%', width: '100%' }}>
-        <DotMatrix
-          colors={colors}
-          dotSize={dotSize}
-          opacities={opacities}
-          shader={`
-              float animation_speed_factor = ${animationSpeed.toFixed(1)};
-              float intro_offset = distance(u_resolution / 2.0 / u_total_size, st2) * 0.01 + (random(st2) * 0.15);
-              opacity *= step(intro_offset, u_time * animation_speed_factor);
-              opacity *= clamp((1.0 - step(intro_offset + 0.1, u_time * animation_speed_factor)) * 1.25, 1.0, 1.25);
-            `}
-          center={['x', 'y']}
-        />
-      </div>
-      {showGradient && (
-        <div style={{ 
-          position: 'absolute', 
-          inset: 0, 
-          background: 'linear-gradient(to top, rgba(0, 0, 0, 0.5), transparent)' 
-        }} />
-      )}
-    </div>
-  );
-};
-
-// Card Spotlight Component
-const CardSpotlight = ({ children, radius = 350 }) => {
-  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
-  const [isHovering, setIsHovering] = useState(false);
-
-  const handleMouseMove = (e) => {
-    const rect = e.currentTarget.getBoundingClientRect();
-    setMousePosition({
-      x: e.clientX - rect.left,
-      y: e.clientY - rect.top,
-    });
-  };
-
-  const handleMouseEnter = () => setIsHovering(true);
-  const handleMouseLeave = () => setIsHovering(false);
+/* ══════════════════════════════════════════
+   CARD
+══════════════════════════════════════════ */
+const Card = ({ data, index, visible }) => {
+  const [hover, setHover] = useState(false);
+  const accent  = ACCENTS[index % ACCENTS.length];
+  const [r, g, b] = accent.rgb;
 
   return (
     <div
-      className="card-spotlight"
-      onMouseMove={handleMouseMove}
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
+      onMouseEnter={() => setHover(true)}
+      onMouseLeave={() => setHover(false)}
+      style={{
+        position: 'relative',
+        background: '#27272a',
+        padding: 'clamp(28px, 4vw, 48px) clamp(20px, 3vw, 34px) clamp(56px, 8vw, 72px)',
+        minHeight: 'clamp(280px, 30vw, 360px)',
+        overflow: 'hidden',
+        cursor: 'default',
+        borderRadius: '18px',
+        transition: 'transform 0.3s cubic-bezier(0.34,1.56,0.64,1), box-shadow 0.35s ease',
+        transform: hover ? 'translateY(-6px)' : 'translateY(0)',
+        opacity: visible ? 1 : 0,
+        animation: visible ? `db-cardIn 0.55s cubic-bezier(0.22,1,0.36,1) forwards` : 'none',
+        animationDelay: `${index * 0.09}s`,
+        display: 'flex',
+        flexDirection: 'column',
+        height: '100%',
+        boxSizing: 'border-box',
+      }}
     >
-      <div
-        className="spotlight-effect"
-        style={{
-          opacity: isHovering ? 1 : 0,
-          background: `radial-gradient(${radius}px circle at ${mousePosition.x}px ${mousePosition.y}px, rgba(71, 149, 254, 0.15), transparent 80%)`,
-        }}
-      >
-        {isHovering && (
-          <CanvasRevealEffect
-            animationSpeed={5}
-            containerClassName="bg-transparent"
-            colors={[
-              [71, 149, 254],
-              [100, 180, 255],
-            ]}
-            dotSize={3}
+      {/* DOT MATRIX on hover */}
+      {hover && (
+        <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none', zIndex: 0 }}>
+          <DotMatrix
+            colors={[accent.rgb, [Math.min(r+50,255), Math.min(g+50,255), Math.min(b+50,255)]]}
+            dotSize={2.5} totalSize={5}
           />
-        )}
+          <div style={{
+            position: 'absolute', inset: 0, zIndex: 1,
+            background: `linear-gradient(160deg, rgba(17,17,32,0.88) 0%, rgba(17,17,32,0.55) 50%, rgba(17,17,32,0.92) 100%)`,
+          }} />
+        </div>
+      )}
+
+      {/* Scanline sweep */}
+      {hover && (
+        <div style={{ position: 'absolute', inset: 0, pointerEvents: 'none', zIndex: 4, overflow: 'hidden', borderRadius: '18px' }}>
+          <div style={{
+            position: 'absolute', left: 0, right: 0, height: '40%',
+            background: `linear-gradient(180deg, transparent 0%, rgba(${r},${g},${b},0.04) 50%, transparent 100%)`,
+            animation: 'db-scanline 2.4s linear infinite',
+          }} />
+        </div>
+      )}
+
+      {/* Inner glow */}
+      {hover && (
+        <div style={{
+          position: 'absolute', top: 0, left: 0, right: 0, height: '120px',
+          background: `radial-gradient(ellipse at 50% 0%, rgba(${r},${g},${b},0.12) 0%, transparent 70%)`,
+          zIndex: 1, pointerEvents: 'none',
+        }} />
+      )}
+
+      {/* CONTENT */}
+      <div style={{ position: 'relative', zIndex: 2, display: 'flex', flexDirection: 'column', height: '100%' }}>
+        {/* Index + dot */}
+        <div style={{ display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between', marginBottom: 'clamp(16px, 3vw, 24px)' }}>
+          <span style={{
+            fontFamily: "'DM Mono', monospace",
+            fontSize: 'clamp(1.1rem, 2vw, 1.5rem)',
+            letterSpacing: '0.18em',
+            color: hover ? `rgba(${r},${g},${b},1)` : `rgba(${r},${g},${b},0.55)`,
+            paddingTop: '4px',
+            transition: 'color 0.3s ease',
+          }}>
+            {String(index + 1).padStart(2, '0')}
+          </span>
+          <div style={{ position: 'relative', width: '10px', height: '10px', marginTop: '6px' }}>
+            <div style={{
+              position: 'absolute', inset: 0, borderRadius: '50%',
+              background: `rgba(${r},${g},${b},${hover ? 1 : 0.35})`,
+              transition: 'background 0.3s ease',
+              boxShadow: hover ? `0 0 8px rgba(${r},${g},${b},0.8)` : 'none',
+            }} />
+            {hover && (
+              <div style={{
+                position: 'absolute', inset: '-4px', borderRadius: '50%',
+                border: `1px solid rgba(${r},${g},${b},0.6)`,
+                animation: 'db-pulse-ring 1.2s ease-out infinite',
+              }} />
+            )}
+          </div>
+        </div>
+
+        {/* Title */}
+        <h3 style={{
+          fontFamily: "'Orbitron', 'Exo 2', sans-serif",
+          fontWeight: 800,
+          fontSize: 'clamp(0.8rem, 1.5vw, 1rem)',
+          lineHeight: 1.35,
+          letterSpacing: '0.04em',
+          textTransform: 'uppercase',
+          color: hover ? '#ffffff' : '#d8d8f0',
+          margin: '0 0 10px 0',
+          transition: 'color 0.25s ease',
+          textShadow: hover ? '0 0 30px rgba(255,255,255,0.15)' : 'none',
+        }}>
+          {data.title}
+        </h3>
+
+        {/* Accent bar */}
+        <div style={{ marginBottom: '18px', height: '2px' }}>
+          <div style={{
+            height: '2px',
+            width: hover ? '52px' : '22px',
+            background: `linear-gradient(90deg, rgba(${r},${g},${b},1), transparent)`,
+            borderRadius: '2px',
+            transition: 'width 0.4s cubic-bezier(0.34,1.56,0.64,1)',
+            filter: hover ? `drop-shadow(0 0 4px rgba(${r},${g},${b},0.8))` : 'none',
+          }} />
+        </div>
+
+        {/* Description */}
+        <p style={{
+          fontFamily: "'Inter', sans-serif",
+          fontWeight: 400,
+          fontSize: 'clamp(0.8rem, 1.2vw, 0.875rem)',
+          color: hover ? 'rgba(255,255,255,0.72)' : 'rgba(200,200,230,0.38)',
+          lineHeight: 1.8,
+          margin: '0 0 26px 0',
+          flex: 1,
+          transition: 'color 0.3s ease',
+        }}>
+          {data.description}
+        </p>
+
+     
       </div>
-      {children}
+
+      {/* Arrow CTA */}
+      <div style={{
+        position: 'absolute', bottom: '24px', right: '24px',
+        width: '34px', height: '34px', borderRadius: '50%',
+        background: hover ? `rgba(${r},${g},${b},0.18)` : `rgba(${r},${g},${b},0.06)`,
+        display: 'flex', alignItems: 'center', justifyContent: 'center',
+        color: `rgba(${r},${g},${b},1)`,
+        opacity: hover ? 1 : 0,
+        transform: hover ? 'translate(0,0) scale(1)' : 'translate(5px,5px) scale(0.8)',
+        transition: 'all 0.3s cubic-bezier(0.34,1.56,0.64,1)',
+        zIndex: 3,
+      }}>
+        <svg width="12" height="12" fill="none" stroke="currentColor" strokeWidth="2.2" viewBox="0 0 24 24">
+          <path d="M5 12h14M12 5l7 7-7 7" strokeLinecap="round" strokeLinejoin="round" />
+        </svg>
+      </div>
+
+      {/* Ghost big number */}
+      <div style={{
+        position: 'absolute', bottom: '2px', left: '16px',
+        fontFamily: "'Orbitron', sans-serif", fontWeight: 900,
+        fontSize: 'clamp(4rem, 8vw, 6.5rem)', lineHeight: 1,
+        color: `rgba(255,255,255,0.09)`,
+        userSelect: 'none', pointerEvents: 'none',
+        filter: hover ? `blur(0.5px) drop-shadow(0 0 20px rgba(${r},${g},${b},0.15))` : 'none',
+        zIndex: 1, letterSpacing: '-0.04em',
+        transition: 'filter 0.4s ease',
+      }}>
+        {String(index + 1).padStart(2, '0')}
+      </div>
     </div>
   );
 };
 
-// Technology Card Component
-const TechnologyCard = ({ title, description, features }) => {
-  return (
-    <CardSpotlight>
-      <div className="card-content">
-        <h3 className="card-title">{title}</h3>
-        <p className="card-description">{description}</p>
-        {features && (
-          <ul className="features-list">
-            {features.map((feature, index) => (
-              <li key={index}>{feature}</li>
-            ))}
-          </ul>
-        )}
-      </div>
-    </CardSpotlight>
-  );
-};
-
-// Main Component
-const DeboxTechnologyCards = () => {
-  const technologies = [
-    {
-      icon: (
-        <svg className="icon-svg" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
-        </svg>
-      ),
-      title: 'SEO Optimization',
-      description: 'Drive organic traffic with cutting-edge SEO strategies and data-driven insights.',
-      features: ['Technical SEO', 'Content Strategy', 'Link Building', 'Analytics & Reporting'],
-    },
-    {
-      icon: (
-        <svg className="icon-svg" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
-        </svg>
-      ),
-      title: 'Social Media Marketing',
-      description: 'Engage your audience across all platforms with creative campaigns and targeted ads.',
-      features: ['Content Creation', 'Community Management', 'Paid Advertising', 'Influencer Marketing'],
-    },
-    {
-      icon: (
-        <svg className="icon-svg" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-        </svg>
-      ),
-      title: 'Performance Analytics',
-      description: 'Track, measure, and optimize your digital presence with advanced analytics tools.',
-      features: ['Real-time Tracking', 'Custom Dashboards', 'ROI Analysis', 'Competitor Insights'],
-    },
-    {
-      icon: (
-        <svg className="icon-svg" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z" />
-        </svg>
-      ),
-      title: 'Content Marketing',
-      description: 'Create compelling content that resonates with your audience and drives conversions.',
-      features: ['Blog Writing', 'Video Production', 'Email Campaigns', 'Brand Storytelling'],
-    },
-        {
-      icon: (
-        <svg className="icon-svg" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z" />
-        </svg>
-      ),
-      title: 'Content Marketing',
-      description: 'Create compelling content that resonates with your audience and drives conversions.',
-      features: ['Blog Writing', 'Video Production', 'Email Campaigns', 'Brand Storytelling'],
-    },    {
-      icon: (
-        <svg className="icon-svg" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z" />
-        </svg>
-      ),
-      title: 'Content Marketing',
-      description: 'Create compelling content that resonates with your audience and drives conversions.',
-      features: ['Blog Writing', 'Video Production', 'Email Campaigns', 'Brand Storytelling'],
-    },
-  ];
+/* ══════════════════════════════════════════
+   MAIN EXPORT
+══════════════════════════════════════════ */
+export default function DeboxTechnologyCards() {
+  const [visible, setVisible] = useState(false);
+  useEffect(() => { const t = setTimeout(() => setVisible(true), 80); return () => clearTimeout(t); }, []);
 
   return (
     <>
-      <style>{styles}</style>
-      <div className="debox-container">
-        <div className="header-section">
-          <h1 className="main-heading text-white">
-            Technology <span className='text-[#4795fe]'>We Used</span>
-          </h1>
-    
-          <p className="intro-text">
-            Leverage the latest technologies and frameworks to build exceptional digital experiences that drive results and exceed expectations.
+      <FontLoader />
+      <KeyframeInjector />
+
+      <div style={{
+        minHeight: '100vh',
+        backgroundColor: '#000000',
+        padding: 'clamp(40px, 8vw, 80px) clamp(16px, 5vw, 48px) clamp(48px, 10vw, 88px)',
+        position: 'relative',
+        overflow: 'hidden',
+        boxSizing: 'border-box',
+      }}>
+
+     
+        <div style={{
+          position: 'absolute', bottom: '8%', right: '5%',
+          width: 'clamp(240px, 50vw, 640px)', height: 'clamp(240px, 50vw, 640px)', borderRadius: '50%',
+          background: 'radial-gradient(circle, rgba(167,139,250,0.04) 0%, rgba(167,139,250,0.015) 40%, transparent 65%)',
+          pointerEvents: 'none',
+        }} />
+
+        {/* Noise overlay */}
+        <div style={{
+          position: 'absolute', inset: 0, pointerEvents: 'none', zIndex: 0, opacity: 0.018,
+          backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E")`,
+          backgroundRepeat: 'repeat', backgroundSize: '128px 128px',
+        }} />
+
+        {/* ── HEADER ── */}
+        <div style={{
+          textAlign: 'center',
+          maxWidth: '700px',
+          margin: '0 auto clamp(36px, 6vw, 56px) auto',
+          position: 'relative', zIndex: 2,
+          padding: '0 16px',
+          boxSizing: 'border-box',
+        }}>
+          {/* Eyebrow */}
+          <div style={{
+            display: 'inline-flex', alignItems: 'center', gap: '12px',
+            fontFamily: "'DM Mono', monospace", fontSize: 'clamp(0.6rem, 1.2vw, 0.68rem)',
+            letterSpacing: '0.24em', textTransform: 'uppercase',
+            color: '#4795fe', marginBottom: '20px',
+            opacity: 0, animation: 'db-fadeUp 0.6s 0.1s ease forwards',
+          }}>
+            <span style={{ width: '28px', height: '1px', background: 'linear-gradient(90deg, transparent, #4795fe)', opacity: 0.6 }} />
+            <span style={{ animation: 'db-eyebrow-glow 3s ease-in-out infinite' }}>Our Stack</span>
+            <span style={{ width: '28px', height: '1px', background: 'linear-gradient(90deg, #4795fe, transparent)', opacity: 0.6 }} />
+          </div>
+
+          {/* Headline */}
+          <h2 style={{
+            fontFamily: "'Orbitron', 'Exo 2', sans-serif",
+            fontWeight: 900,
+            fontSize: 'clamp(1.8rem, 5.5vw, 2.8rem)',
+            lineHeight: 1.1,
+            letterSpacing: '0.04em',
+            textTransform: 'uppercase',
+            color: '#f0f0ff',
+            margin: '0 0 20px 0',
+            opacity: 0, animation: 'db-fadeUp 0.7s 0.2s ease forwards',
+          }}>
+            Technology We{' '}
+            <span style={{
+              background: 'linear-gradient(135deg, #4795fe 0%, #4795fe 100%)',
+              WebkitBackgroundClip: 'text', WebkitTextFillColor: 'transparent', backgroundClip: 'text',
+              backgroundSize: '200% 200%',
+              animation: 'db-border-travel 5s ease infinite',
+              filter: 'drop-shadow(0 0 20px rgba(71,149,254,0.3))',
+            }}>
+           Use
+            </span>
+          </h2>
+
+          {/* Subline */}
+          <p className="db-subline" style={{
+            fontFamily: "'Inter', sans-serif",
+            fontWeight: 400,
+            fontSize: 'clamp(0.85rem, 1.5vw, 0.97rem)',
+            color: 'rgba(200,210,255,0.8)',
+            margin: '0 auto',
+            lineHeight: 1.75,
+            opacity: 0, animation: 'db-fadeUp 0.7s 0.35s ease forwards',
+          }}>
+            Cutting-edge stack, battle-tested strategies — everything you need to build, grow, and scale your digital presence.
           </p>
+
+          {/* Decorative rule */}
+          <div style={{
+            marginTop: '36px',
+            display: 'flex', alignItems: 'center', gap: '16px', justifyContent: 'center',
+            opacity: 0, animation: 'db-fadeUp 0.6s 0.45s ease forwards',
+          }}>
+            <div style={{ height: '1px', width: '80px', background: 'linear-gradient(90deg, transparent, rgba(71,149,254,0.3))' }} />
+            <div style={{ width: '4px', height: '4px', borderRadius: '50%', background: 'rgba(71,149,254,0.5)', boxShadow: '0 0 8px rgba(71,149,254,0.6)' }} />
+            <div style={{ height: '1px', width: '80px', background: 'linear-gradient(90deg, rgba(71,149,254,0.3), transparent)' }} />
+          </div>
         </div>
 
-        <div className="cards-grid">
-          {technologies.map((tech, index) => (
-            <TechnologyCard
-              key={index}
-              icon={tech.icon}
-              title={tech.title}
-              description={tech.description}
-              features={tech.features}
-            />
+        {/* ── GRID ── */}
+        <div className="db-grid">
+          {TECHNOLOGIES.map((tech, i) => (
+            <Card key={i} data={tech} index={i} visible={visible} />
           ))}
         </div>
       </div>
     </>
   );
-};
-
-export default DeboxTechnologyCards;
+}

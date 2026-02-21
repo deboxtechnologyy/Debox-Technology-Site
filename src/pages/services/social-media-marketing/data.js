@@ -7,7 +7,7 @@ export const aboutData = [
       "At Debox Technology, our mission is to help brands grow and thrive on social media through creative content, strategic campaigns, and data-driven marketing that builds strong digital presence.",
     icon: Target,
     image:
-      "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=800&h=1000&fit=crop",
+      "https://i.pinimg.com/736x/99/4f/4a/994f4af2fa7dd601b53b467685a2a63e.jpg",
     imageAlt: "Social media marketing strategy planning",
   },
   {
@@ -16,7 +16,7 @@ export const aboutData = [
       "Our team of social media strategists, content creators, designers, and ad specialists collaborate to create impactful campaigns that engage audiences and drive real business growth.",
     icon: Users,
     image:
-      "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=800&h=1000&fit=crop",
+      "https://i.pinimg.com/736x/5c/01/54/5c0154cb8d0d7b608d26e3ded94c3c2e.jpg",
     imageAlt: "Social media marketing team collaboration",
   },
   {
@@ -25,7 +25,7 @@ export const aboutData = [
       "We combine creativity with analytics. From content planning and audience targeting to paid advertising and performance tracking, every strategy is designed for engagement and conversions.",
     icon: Lightbulb,
     image:
-      "https://images.unsplash.com/photo-1553877522-43269d4ea984?w=800&h=1000&fit=crop",
+      "https://i.pinimg.com/736x/9a/90/96/9a9096985e50804ddbcc3274514b36ee.jpg",
     imageAlt: "Content strategy and campaign planning",
   },
   {
@@ -34,7 +34,7 @@ export const aboutData = [
       "We help businesses scale their brand visibility, grow followers, increase engagement, and turn social media interactions into measurable sales and leads.",
     icon: Rocket,
     image:
-      "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&h=1000&fit=crop",
+      "https://i.pinimg.com/736x/0f/26/49/0f2649aa5b642c175699f3d81380d87b.jpg",
     imageAlt: "Brand growth through social media marketing",
   },
 ];

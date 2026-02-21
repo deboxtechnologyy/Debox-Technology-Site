@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Zap, Users, Shield, Target } from 'lucide-react';
+import { Zap, Users, Shield } from 'lucide-react';
 
 const WhyChooseUs = () => {
   const [flippedCards, setFlippedCards] = useState({});
@@ -30,132 +30,294 @@ const WhyChooseUs = () => {
       frontDescription: "Always here when you need us most",
       backContent: "Round-the-clock assistance means you're never alone. Our support team is ready to help you anytime, anywhere."
     },
-    {
-      title: "Proven Results",
-      icon: Target,
-      frontDescription: "Track record of delivering excellence",
-      backContent: "With 500+ successful projects and 98% client satisfaction, our results speak for themselves."
-    }
   ];
 
   return (
-    <div className="min-h-screen bg-black py-20 px-4 relative overflow-hidden">
-      <div className="max-w-7xl mx-auto relative z-10">
-        <div className="text-center mb-16">
-          <h2 
-            className="text-6xl font-bold mb-4 bg-white text-transparent bg-clip-text"
-            style={{ fontFamily: "'Orbitron', 'Rajdhani', 'Exo 2', sans-serif" }}
+    <div
+      style={{
+        minHeight: '100svh',
+        background: '#000',
+        padding: 'clamp(40px, 8vh, 80px) clamp(16px, 4vw, 32px)',
+        position: 'relative',
+        overflow: 'hidden',
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+        boxSizing: 'border-box',
+      }}
+    >
+      <div style={{ maxWidth: '1200px', width: '100%', margin: '0 auto', position: 'relative', zIndex: 10 }}>
+
+        {/* Header */}
+        <div style={{ textAlign: 'center', marginBottom: 'clamp(32px, 6vh, 64px)' }}>
+          <h2
+            style={{
+              fontFamily: "'Orbitron', 'Rajdhani', 'Exo 2', sans-serif",
+              fontSize: 'clamp(1.8rem, 6vw, 3.75rem)',
+              fontWeight: '700',
+              color: 'white',
+              marginBottom: 'clamp(8px, 1.5vh, 16px)',
+              lineHeight: 1.15,
+              letterSpacing: '-0.01em',
+            }}
           >
             Why We{' '}
-            <span className='text-[#4795fe]'>Stand Out</span>
+            <span style={{ color: '#4795fe' }}>Stand Out</span>
           </h2>
-          <p className="text-xl text-gray-400 font-['Inter']">
+          <p style={{
+            fontSize: 'clamp(0.95rem, 2vw, 1.25rem)',
+            color: '#9ca3af',
+            margin: 0,
+          }}>
             Experience excellence in every interaction
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+        {/* Cards Grid */}
+        <div
+          style={{
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(min(100%, 280px), 1fr))',
+            gap: 'clamp(16px, 3vw, 32px)',
+            justifyItems: 'center',
+          }}
+        >
           {cards.map((card, index) => (
             <div
               key={index}
-              className="perspective-1000 h-96"
+              style={{
+                width: '100%',
+                maxWidth: '500px',
+                height: 'clamp(320px, 50vh, 384px)',
+                perspective: '1500px',
+                cursor: 'pointer',
+              }}
               onClick={() => handleCardFlip(index)}
             >
               <div
-                className={`relative w-full h-full transition-all duration-700 preserve-3d cursor-pointer ${
-                  flippedCards[index] ? 'rotate-y-180' : ''
-                }`}
-                style={{ transformStyle: 'preserve-3d' }}
+                style={{
+                  position: 'relative',
+                  width: '100%',
+                  height: '100%',
+                  transformStyle: 'preserve-3d',
+                  transform: flippedCards[index] ? 'rotateY(180deg)' : 'rotateY(0deg)',
+                  transition: 'transform 0.7s cubic-bezier(0.23, 1, 0.32, 1)',
+                }}
               >
                 {/* Front of Card */}
                 <div
-                  className="absolute w-full h-full backface-hidden rounded-2xl overflow-hidden bg-zinc-800 backdrop-blur-md shadow-lg shadow-black"
                   style={{
-                    border: '2px solid transparent',
-                    backgroundClip: 'padding-box',
+                    position: 'absolute',
+                    inset: 0,
+                    borderRadius: 'clamp(12px, 2vw, 16px)',
+                    background: '#27272a',
                     backfaceVisibility: 'hidden',
-                    transform: 'translateZ(0)'
+                    WebkitBackfaceVisibility: 'hidden',
+                    boxShadow: '0 0 0 1px rgba(71,149,254,0.08), 0 8px 32px rgba(0,0,0,0.6), 0 2px 8px rgba(71,149,254,0.07)',
+                    overflow: 'hidden',
                   }}
                 >
-                  <div className="relative h-full p-8 flex flex-col items-center justify-center text-center">
-                    <card.icon className="w-16 h-16 text-[#4795fe] mb-6" strokeWidth={1.5} />
-                    
-                    <h3
-                      className="text-3xl font-bold mb-4 bg-[#4795fe] text-transparent bg-clip-text"
-                      style={{
-                        fontFamily: "'Orbitron', 'Rajdhani', 'Exo 2', sans-serif"
-                      }}
-                    >
-                      {card.title}
-                    </h3>
-                    
-                    <p className="text-gray-300 font-['Inter'] text-base leading-relaxed mb-6">
-                      {card.frontDescription}
-                    </p>
-                    
-                    <div className="mt-auto flex items-center gap-2 text-blue-400 text-sm font-['Inter'] animate-pulse">
-                      <span>Click to explore</span>
-                      <span className="text-lg">→</span>
+                  {/* Top accent line */}
+                  <div style={{
+                    position: 'absolute',
+                    top: 0,
+                    left: 'clamp(16px, 4%, 32px)',
+                    right: 'clamp(16px, 4%, 32px)',
+                    height: '2px',
+                    background: '#619be7',
+                    opacity: 0.4,
+                    borderRadius: '9999px',
+                  }} />
+
+                  <div style={{
+                    height: '100%',
+                    padding: 'clamp(24px, 5%, 40px) clamp(20px, 5%, 32px)',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    textAlign: 'center',
+                    boxSizing: 'border-box',
+                  }}>
+                    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 'clamp(12px, 2.5vh, 20px)', flex: 1, justifyContent: 'center' }}>
+                      <div style={{
+                        width: 'clamp(64px, 10vw, 80px)',
+                        height: 'clamp(64px, 10vw, 80px)',
+                        borderRadius: '50%',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        background: 'rgba(71,149,254,0.04)',
+                        boxShadow: '0 0 0 1px rgba(71,149,254,0.18)',
+                        flexShrink: 0,
+                      }}>
+                        <card.icon
+                          style={{
+                            width: 'clamp(28px, 4vw, 36px)',
+                            height: 'clamp(28px, 4vw, 36px)',
+                            color: '#ffffff',
+                          }}
+                          strokeWidth={1.5}
+                        />
+                      </div>
+
+                      <h3 style={{
+                        fontFamily: "'Orbitron', 'Rajdhani', 'Exo 2', sans-serif",
+                        fontSize: 'clamp(1rem, 2.5vw, 1.5rem)',
+                        fontWeight: '700',
+                        color: '#4b96f9',
+                        margin: 0,
+                      }}>
+                        {card.title}
+                      </h3>
+
+                      <p style={{
+                        color: '#f3f4f6',
+                        fontSize: 'clamp(0.8rem, 1.5vw, 0.875rem)',
+                        lineHeight: 1.6,
+                        margin: 0,
+                      }}>
+                        {card.frontDescription}
+                      </p>
+                    </div>
+
+                    <div style={{
+                      paddingTop: 'clamp(12px, 2vh, 16px)',
+                      borderTop: '1px solid #3f3f46',
+                      width: '100%',
+                      textAlign: 'center',
+                    }}>
+                      <span style={{
+                        color: '#4795fe',
+                        fontSize: 'clamp(0.6rem, 1.2vw, 0.75rem)',
+                        letterSpacing: '0.15em',
+                        textTransform: 'uppercase',
+                        animation: 'pulse 2s ease-in-out infinite',
+                      }}>
+                        ↓ &nbsp; Click to explore &nbsp; ↓
+                      </span>
                     </div>
                   </div>
                 </div>
 
                 {/* Back of Card */}
                 <div
-                  className="absolute w-full h-full backface-hidden rounded-2xl overflow-hidden bg-zinc-800 backdrop-blur-md"
                   style={{
-                    border: '2px solid transparent',
-                    backgroundClip: 'padding-box',
+                    position: 'absolute',
+                    inset: 0,
+                    borderRadius: 'clamp(12px, 2vw, 16px)',
+                    background: '#27272a',
+                    border: '1px solid #3f3f46',
                     backfaceVisibility: 'hidden',
-                    transform: 'rotateY(180deg)'
+                    WebkitBackfaceVisibility: 'hidden',
+                    transform: 'rotateY(180deg)',
+                    boxShadow: '0 0 0 1px rgba(71,149,254,0.08), 0 8px 32px rgba(0,0,0,0.6), 0 2px 8px rgba(71,149,254,0.07)',
+                    overflow: 'hidden',
                   }}
                 >
-                  <div className="relative h-full p-8 flex flex-col items-center justify-center text-center">
-                    <card.icon className="w-12 h-12 text-[#4795fe] mb-4" strokeWidth={1.5} />
-                    
-                    <h3
-                      className="text-2xl font-bold mb-6 bg-[#4795fe] text-transparent bg-clip-text"
-                      style={{
-                        fontFamily: "'Orbitron', 'Rajdhani', 'Exo 2', sans-serif"
-                      }}
-                    >
-                      {card.title}
-                    </h3>
-                    
-                    <p className="text-gray-300 font-['Inter'] text-base leading-relaxed">
-                      {card.backContent}
-                    </p>
-                    
-                    <div className="mt-auto flex items-center gap-2 text-[#4795fe] text-sm font-['Inter'] animate-pulse">
-                      <span className="text-lg">←</span>
-                      <span>Click to return</span>
+                  {/* Top accent line */}
+                  <div style={{
+                    position: 'absolute',
+                    top: 0,
+                    left: 'clamp(16px, 4%, 32px)',
+                    right: 'clamp(16px, 4%, 32px)',
+                    height: '2px',
+                    background: '#4795fe',
+                    opacity: 0.9,
+                    borderRadius: '9999px',
+                  }} />
+
+                  <div style={{
+                    height: '100%',
+                    padding: 'clamp(24px, 5%, 40px) clamp(20px, 5%, 32px)',
+                    display: 'flex',
+                    flexDirection: 'column',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    textAlign: 'center',
+                    boxSizing: 'border-box',
+                  }}>
+                    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 'clamp(12px, 2.5vh, 20px)', flex: 1, justifyContent: 'center' }}>
+                      <div style={{
+                        width: 'clamp(52px, 8vw, 64px)',
+                        height: 'clamp(52px, 8vw, 64px)',
+                        borderRadius: '50%',
+                        display: 'flex',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        background: 'rgba(71,149,254,0.08)',
+                        boxShadow: '0 0 0 1px rgba(71,149,254,0.18)',
+                        flexShrink: 0,
+                      }}>
+                        <card.icon
+                          style={{
+                            width: 'clamp(22px, 3.5vw, 28px)',
+                            height: 'clamp(22px, 3.5vw, 28px)',
+                            color: '#4795fe',
+                          }}
+                          strokeWidth={1.5}
+                        />
+                      </div>
+
+                      <h3 style={{
+                        fontFamily: "'Orbitron', 'Rajdhani', 'Exo 2', sans-serif",
+                        fontSize: 'clamp(0.95rem, 2.2vw, 1.25rem)',
+                        fontWeight: '700',
+                        color: '#4795fe',
+                        margin: 0,
+                      }}>
+                        {card.title}
+                      </h3>
+
+                      <p style={{
+                        color: '#f3f4f6',
+                        fontSize: 'clamp(0.8rem, 1.5vw, 0.875rem)',
+                        lineHeight: 1.6,
+                        margin: 0,
+                      }}>
+                        {card.backContent}
+                      </p>
+                    </div>
+
+                    <div style={{
+                      paddingTop: 'clamp(12px, 2vh, 16px)',
+                      borderTop: '1px solid #3f3f46',
+                      width: '100%',
+                      textAlign: 'center',
+                    }}>
+                      <span style={{
+                        color: '#4795fe',
+                        fontSize: 'clamp(0.6rem, 1.2vw, 0.75rem)',
+                        letterSpacing: '0.15em',
+                        textTransform: 'uppercase',
+                        animation: 'pulse 2s ease-in-out infinite',
+                      }}>
+                        ↑ &nbsp; Click to return &nbsp; ↑
+                      </span>
                     </div>
                   </div>
                 </div>
+
               </div>
             </div>
           ))}
         </div>
       </div>
 
-      <style jsx>{`
-        .perspective-1000 {
-          perspective: 1500px;
+      <style>{`
+        @keyframes pulse {
+          0%, 100% { opacity: 1; }
+          50% { opacity: 0.5; }
         }
-        .preserve-3d {
-          transform-style: preserve-3d;
+
+        /* On very small screens, disable 3D flip and use a simpler toggle */
+        @media (max-width: 360px) {
+          * { -webkit-tap-highlight-color: transparent; }
         }
-        .backface-hidden {
-          backface-visibility: hidden;
-        }
-        .rotate-y-180 {
-          transform: rotateY(180deg);
-        }
-        @keyframes gradient {
-          0% { background-position: 0% 50%; }
-          50% { background-position: 100% 50%; }
-          100% { background-position: 0% 50%; }
-        }
+
+        /* Prevent text size inflation on iOS */
+        * { -webkit-text-size-adjust: 100%; }
       `}</style>
     </div>
   );

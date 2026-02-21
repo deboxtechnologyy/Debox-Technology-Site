@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Menu, X, Home, Info, Briefcase, Mail, BookKey, TableProperties, ChevronDown, Cpu } from 'lucide-react';
 
@@ -6,23 +6,24 @@ export default function GlassmorphismNavbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [activeDropdown, setActiveDropdown] = useState(null);
   const [mobileDropdown, setMobileDropdown] = useState(null);
+  const navLineRef = useRef(null);
+  const navLinksRef = useRef(null);
 
   const navItems = [
     { name: 'Home', icon: Home, to: '/' },
-    { 
-      name: 'About', 
-      icon: Info, 
+    {
+      name: 'About',
+      icon: Info,
       to: '/about',
       dropdown: [
         { name: 'Our Team', to: '/our-team' },
-           { name: 'Career', to: '/career-page' },
+        { name: 'Career', to: '/career-page' },
       ]
     },
-    { 
-      name: 'Services', 
+    {
+      name: 'Services',
       icon: Briefcase,
-      to:'/', 
-    
+      to: '/',
       dropdown: [
         { name: 'Website Development', to: '/services/website-development' },
         { name: 'Website Maintenance', to: '/services/website-maintenance' },
@@ -31,7 +32,6 @@ export default function GlassmorphismNavbar() {
         { name: 'Graphic Design', to: '/services/graphic-design' },
         { name: 'Listing Services', to: '/services/google-listing' },
         { name: 'Advertisment', to: '/services/advertisement' },
-        // { name: 'IT Recuritment', to: '/services/it-recuritment' },
       ]
     },
     { name: 'Technology', icon: Cpu, to: '/technology' },
@@ -40,17 +40,62 @@ export default function GlassmorphismNavbar() {
     { name: 'Contact Us', icon: Mail, to: '/contact' },
   ];
 
+  // Close mobile menu on resize to desktop
+  useEffect(() => {
+    const handleResize = () => {
+      if (window.innerWidth >= 1024) {
+        setIsOpen(false);
+        setMobileDropdown(null);
+      }
+    };
+    window.addEventListener('resize', handleResize);
+    return () => window.removeEventListener('resize', handleResize);
+  }, []);
+
+  // Close mobile menu on outside click
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleClick = (e) => {
+      if (!e.target.closest('.navbar-container')) {
+        setIsOpen(false);
+        setMobileDropdown(null);
+      }
+    };
+    document.addEventListener('mousedown', handleClick);
+    return () => document.removeEventListener('mousedown', handleClick);
+  }, [isOpen]);
+
+  const handleMouseEnter = (e) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const parent = navLinksRef.current?.getBoundingClientRect();
+    const navLine = navLineRef.current;
+    if (navLine && parent) {
+      navLine.style.left = `${rect.left - parent.left}px`;
+      navLine.style.width = `${rect.width}px`;
+      navLine.style.opacity = '1';
+    }
+  };
+
+  const handleMouseLeave = () => {
+    setActiveDropdown(null);
+    if (navLineRef.current) {
+      navLineRef.current.style.opacity = '0';
+    }
+  };
+
   return (
     <>
       <style>{`
         .nav-links {
-          display: grid;
-          grid-template-columns: repeat(${navItems.length}, auto);
+          display: flex;
+          flex-wrap: nowrap;
+          align-items: center;
           justify-content: center;
-          gap: 0.5rem;
+          gap: 0;
           position: relative;
+          overflow: visible;
         }
-        
+
         .nav-line {
           opacity: 0;
           transition: left 0.3s ease-in-out, opacity 0.2s ease, width 0.3s ease-in-out;
@@ -59,20 +104,19 @@ export default function GlassmorphismNavbar() {
           left: 0;
           width: 0;
           height: 1px;
-       background: linear-gradient(
-  90deg,
-  transparent,
-  rgba(0, 0, 0, 0.9) 20%,
-  rgba(0, 0, 0, 1) 50%,
-  rgba(0, 0, 0, 0.9) 80%,
-  transparent
-);
+          background: linear-gradient(
+            90deg,
+            transparent,
+            rgba(0, 0, 0, 0.9) 20%,
+            rgba(0, 0, 0, 1) 50%,
+            rgba(0, 0, 0, 0.9) 80%,
+            transparent
+          );
           border-radius: 2px;
           pointer-events: none;
           will-change: left, opacity, width;
-
         }
-        
+
         .dropdown-menu {
           opacity: 0;
           visibility: hidden;
@@ -81,7 +125,7 @@ export default function GlassmorphismNavbar() {
           backdrop-filter: blur(40px) saturate(180%);
           -webkit-backdrop-filter: blur(40px) saturate(180%);
         }
-        
+
         .dropdown-menu.active {
           opacity: 1;
           visibility: visible;
@@ -95,106 +139,132 @@ export default function GlassmorphismNavbar() {
         .dropdown-chevron.rotated {
           transform: rotate(180deg);
         }
-        
-        ${navItems.map((_, idx) => `
-          .nav-links > div:nth-of-type(${idx + 1}):hover ~ .nav-line {
-            opacity: 1;
-          }
-        `).join('\n')}
 
-        /* Responsive Adjustments */
-        @media (min-width: 1281px) and (max-width: 1440px) {
-          .nav-links {
-            gap: 0.75rem;
+        .mobile-menu {
+          max-height: 0;
+          overflow: hidden;
+          transition: max-height 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+
+        .mobile-menu.open {
+          max-height: calc(100vh - 100px);
+          overflow-y: auto;
+        }
+
+        .mobile-dropdown-items {
+          max-height: 0;
+          overflow: hidden;
+          transition: max-height 0.3s ease;
+        }
+
+        .mobile-dropdown-items.open {
+          max-height: 500px;
+        }
+
+        /* Scrollbar for mobile menu */
+        .mobile-menu::-webkit-scrollbar {
+          width: 3px;
+        }
+        .mobile-menu::-webkit-scrollbar-track {
+          background: rgba(255,255,255,0.05);
+        }
+        .mobile-menu::-webkit-scrollbar-thumb {
+          background: rgba(0,0,0,0.2);
+          border-radius: 10px;
+        }
+
+        /* Nav item sizing at various breakpoints */
+        @media (min-width: 1024px) and (max-width: 1179px) {
+          .nav-item-link {
+            padding: 0.8rem 0.8rem !important;
+            gap: 0.5rem !important;
           }
+          .nav-link-text { font-size: 0.72rem !important; }
+          .nav-link-icon { width: 14px !important; height: 14px !important; }
+          .dropdown-menu { width: 11rem !important; }
         }
-        @media (min-width: 1025px) and (max-width: 1280px) {
-          .nav-links {
-            gap: 0.5rem;
+
+        @media (min-width: 1180px) and (max-width: 1350px) {
+          .nav-item-link {
+            padding: 0.5rem 0.65rem !important;
+            gap: 0.375rem !important;
           }
+          .nav-link-text { font-size: 0.8rem !important; }
+          .nav-link-icon { width: 15px !important; height: 15px !important; }
+          .dropdown-menu { width: 12rem !important; }
         }
-        @media (max-width: 1024px) {
-          .nav-link-text { font-size: 0.8125rem; }
-          .nav-link-icon { width: 16px; height: 16px; }
-          .nav-links { gap: 0.25rem; }
-          .get-started-btn { padding: 0.5rem 1rem !important; font-size: 0.8125rem !important; }
-          .dropdown-menu { width: 11rem; }
+
+        @media (min-width: 1351px) {
+          .nav-item-link {
+            padding: 0.655rem 0.895rem !important;
+            gap: 0.6rem !important;
+          }
+          .nav-link-text { font-size: 0.9rem !important; }
         }
-        @media (min-width: 768px) and (max-width: 900px) {
-          .nav-link-text { font-size: 0.75rem; }
-          .nav-link-icon { width: 14px; height: 14px; }
-          .get-started-btn { padding: 0.5rem 0.75rem !important; font-size: 0.75rem !important; }
-          .nav-links { gap: 0.125rem; margin: 0 0.5rem; }
-          .dropdown-menu { width: 10rem; }
-          .dropdown-menu a { padding: 0.625rem 0.75rem !important; font-size: 0.6875rem !important; }
+
+        @media (min-width: 1536px) {
+          .nav-item-link {
+            padding: 0.625rem 1rem !important;
+          }
+          .nav-link-text { font-size: 0.9375rem !important; }
         }
-        @media (max-width: 768px) {
-          .mobile-menu { max-height: calc(100vh - 120px); overflow-y: auto; }
-        }
-        @media (max-width: 640px) { .nav-container { padding: 1rem; } }
       `}</style>
 
-      <nav className="fixed top-0 left-0 w-full px-3 py-3 sm:px-4 sm:py-4 md:px-6 md:py-6 z-[9999]">
+      <nav className="fixed top-0 left-0 w-full px-3 py-3 sm:px-4 sm:py-3 lg:py-4 z-[9999]">
         <div className="max-w-7xl mx-auto">
-          <div className="backdrop-blur-xl bg-white/90 border border-white/20 rounded-2xl sm:rounded-3xl md:rounded-full px-3 py-2 sm:px-4 md:px-6 shadow-2xl">
-            <div className="flex items-center justify-between">
-              <Link to="/">
-              <img 
-                src="/logo/logo.svg" 
-                alt="Company_Logo" 
-                className='h-8 w-auto sm:h-9 md:h-10 lg:h-11 flex-shrink-0'
-              />
+          <div className="navbar-container backdrop-blur-xl bg-white/90 border border-white/20 rounded-2xl lg:rounded-full px-3 py-2 sm:px-4 md:px-5 lg:px-6 shadow-2xl">
+            
+            {/* Top row: logo + desktop nav + hamburger */}
+            <div className="flex items-center justify-between gap-2">
+              
+              {/* Logo */}
+              <Link to="/" className="flex-shrink-0">
+                <img
+                  src="/logo/logo.svg"
+                  alt="Company_Logo"
+                  className="h-8 w-auto sm:h-9 lg:h-10 xl:h-11"
+                />
               </Link>
 
-              {/* Desktop Menu */}
-              <div className="hidden md:block relative flex-1 mx-1 lg:mx-3">
-                <div className="nav-links">
-                  {navItems.map((item, idx) => (
+              {/* Desktop Nav */}
+              <div className="hidden lg:flex flex-1 items-center justify-center min-w-0 px-2 ">
+                <div className="nav-links w-full" ref={navLinksRef}>
+                  {navItems.map((item) => (
                     <div
                       key={item.name}
-                      className="relative nav-item"
-                      data-index={idx}
+                      className="relative nav-item flex-shrink-0"
                       onMouseEnter={(e) => {
                         if (item.dropdown) setActiveDropdown(item.name);
-                        const rect = e.currentTarget.getBoundingClientRect();
-                        const parent = e.currentTarget.parentElement.getBoundingClientRect();
-                        const navLine = document.querySelector('.nav-line');
-                        if (navLine) {
-                          navLine.style.left = `${rect.left - parent.left}px`;
-                          navLine.style.width = `${rect.width}px`;
-                          navLine.style.opacity = '1';
-                        }
+                        handleMouseEnter(e);
                       }}
-                      onMouseLeave={() => {
-                        setActiveDropdown(null);
-                        const navLine = document.querySelector('.nav-line');
-                        if (navLine) {
-                          navLine.style.opacity = '0';
-                        }
-                      }}
+                      onMouseLeave={handleMouseLeave}
                     >
                       <Link
                         to={item.to}
-                        className="flex items-center justify-center gap-1.5 px-3 lg:px-4 py-2.5 text-[#000000] rounded-xl transition-all duration-300 ease-in-out cursor-pointer"
+                        className="nav-item-link flex items-center justify-center gap-1.5 px-3 py-2.5 text-black rounded-xl transition-all duration-300 ease-in-out cursor-pointer whitespace-nowrap"
                       >
-                        <item.icon className="nav-link-icon" size={18} />
-                        <span className="nav-link-text font-medium text-sm lg:text-base whitespace-nowrap">{item.name}</span>
+                        <item.icon className="nav-link-icon flex-shrink-0" size={16} />
+                        <span className="nav-link-text font-medium">{item.name}</span>
                         {item.dropdown && (
-                          <ChevronDown 
-                            size={16} 
-                            className={`dropdown-chevron ${activeDropdown === item.name ? 'rotated' : ''}`}
+                          <ChevronDown
+                            size={14}
+                            className={`dropdown-chevron flex-shrink-0 ${activeDropdown === item.name ? 'rotated' : ''}`}
                           />
                         )}
                       </Link>
-                      
-                      {/* Dropdown Menu */}
+
+                      {/* Desktop Dropdown */}
                       {item.dropdown && (
-                        <div className={`dropdown-menu ${activeDropdown === item.name ? 'active' : ''} absolute top-full left-1/2 -translate-x-1/2 mt-2 w-48 lg:w-56 bg-white/15 border border-white/30 rounded-2xl shadow-2xl overflow-hidden z-50`}>
+                        <div
+                          className={`dropdown-menu ${activeDropdown === item.name ? 'active' : ''} absolute top-full left-1/2 -translate-x-1/2 mt-2 w-52 bg-white/15 border border-white/30 rounded-2xl shadow-2xl overflow-hidden z-50`}
+                        >
                           {item.dropdown.map((dropItem, idx) => (
                             <Link
                               key={dropItem.name}
                               to={dropItem.to}
-                              className={`block px-4 lg:px-5 py-3 lg:py-3.5 text-black font-medium hover:bg-white/65 bg-white/90 backdrop-blur-3xl transition-all duration-300 text-xs lg:text-sm ${idx !== item.dropdown.length - 1 ? 'border-b border-white/10' : ''}`}
+                              className={`block px-4 py-3 text-black font-medium hover:bg-white/65 bg-white/90 backdrop-blur-3xl transition-all duration-300 text-xs xl:text-sm ${
+                                idx !== item.dropdown.length - 1 ? 'border-b border-white/10' : ''
+                              }`}
                             >
                               {dropItem.name}
                             </Link>
@@ -203,54 +273,63 @@ export default function GlassmorphismNavbar() {
                       )}
                     </div>
                   ))}
-                  <div className="nav-line"></div>
+                  <div className="nav-line" ref={navLineRef}></div>
                 </div>
               </div>
 
-              {/* Mobile Menu Button */}
+              {/* Hamburger — visible below lg */}
               <button
                 onClick={() => setIsOpen(!isOpen)}
-                className="md:hidden text-white p-2 hover:bg-white/20 rounded-xl transition-all duration-300"
+                className="lg:hidden flex-shrink-0 text-black p-2 hover:bg-black/10 rounded-xl transition-all duration-300"
+                aria-label="Toggle menu"
               >
-                {isOpen ? <X size={24} /> : <Menu size={24} />}
+                {isOpen ? <X size={22} /> : <Menu size={22} />}
               </button>
             </div>
 
             {/* Mobile Menu */}
-            {isOpen && (
-              <div className="mobile-menu md:hidden mt-4 pt-4 border-t border-white/30">
-                <div className="flex flex-col space-y-2">
-                  {navItems.map((item) => (
-                    <div key={item.name}>
-                      <div className="flex items-center justify-between px-4 py-3 text-white hover:bg-white/20 rounded-xl transition-all duration-300 cursor-pointer">
-                        <Link
-                          to={item.to}
-                          onClick={() => setIsOpen(false)}
-                          className="flex items-center space-x-3 w-full"
+            <div className={`mobile-menu lg:hidden ${isOpen ? 'open' : ''}`}>
+              <div className="flex flex-col space-y-1 pt-3 pb-2 border-t border-black/10 mt-3">
+                {navItems.map((item) => (
+                  <div key={item.name}>
+                    {/* Row: link + chevron */}
+                    <div className="flex items-center rounded-xl hover:bg-black/5 transition-all duration-300">
+                      <Link
+                        to={item.to}
+                        onClick={() => {
+                          if (!item.dropdown) {
+                            setIsOpen(false);
+                            setMobileDropdown(null);
+                          }
+                        }}
+                        className="flex items-center gap-3 flex-1 px-4 py-3 text-black"
+                      >
+                        <item.icon size={17} className="flex-shrink-0 opacity-80" />
+                        <span className="font-medium text-sm sm:text-base">{item.name}</span>
+                      </Link>
+
+                      {item.dropdown && (
+                        <button
+                          onClick={() =>
+                            setMobileDropdown(mobileDropdown === item.name ? null : item.name)
+                          }
+                          className="px-4 py-3 text-black"
+                          aria-label={`Toggle ${item.name} submenu`}
                         >
-                          <item.icon size={18} />
-                          <span className="font-medium text-sm sm:text-base">{item.name}</span>
-                        </Link>
+                          <ChevronDown
+                            size={16}
+                            className={`transition-transform duration-300 ${
+                              mobileDropdown === item.name ? 'rotate-180' : ''
+                            }`}
+                          />
+                        </button>
+                      )}
+                    </div>
 
-                        {item.dropdown && (
-                          <button
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              setMobileDropdown(mobileDropdown === item.name ? null : item.name);
-                            }}
-                            className="ml-auto"
-                          >
-                            <ChevronDown 
-                              size={16} 
-                              className={`transition-transform duration-300 ${mobileDropdown === item.name ? 'rotate-180' : ''}`} 
-                            />
-                          </button>
-                        )}
-                      </div>
-
-                      {/* Mobile Dropdown */}
-                      {item.dropdown && mobileDropdown === item.name && (
-                        <div className="ml-4 sm:ml-6 mt-1 space-y-1 backdrop-blur-md bg-white/5 rounded-xl p-2 border border-white/10">
+                    {/* Mobile Dropdown */}
+                    {item.dropdown && (
+                      <div className={`mobile-dropdown-items ${mobileDropdown === item.name ? 'open' : ''}`}>
+                        <div className="ml-5 sm:ml-7 mt-1 mb-2 space-y-0.5 bg-black/5 rounded-xl p-1.5 border border-black/5">
                           {item.dropdown.map((dropItem) => (
                             <Link
                               key={dropItem.name}
@@ -259,18 +338,20 @@ export default function GlassmorphismNavbar() {
                                 setIsOpen(false);
                                 setMobileDropdown(null);
                               }}
-                              className="block px-3 sm:px-4 py-2.5 text-white/80 hover:text-white hover:bg-white/15 rounded-lg transition-all duration-300 text-xs sm:text-sm"
+                              className="flex items-center gap-2 px-3 sm:px-4 py-2.5 text-black/70 hover:text-black hover:bg-white/60 rounded-lg transition-all duration-200 text-xs sm:text-sm font-medium"
                             >
+                              <span className="w-1 h-1 rounded-full bg-black/30 flex-shrink-0"></span>
                               {dropItem.name}
                             </Link>
                           ))}
                         </div>
-                      )}
-                    </div>
-                  ))}
-                </div>
+                      </div>
+                    )}
+                  </div>
+                ))}
               </div>
-            )}
+            </div>
+
           </div>
         </div>
       </nav>

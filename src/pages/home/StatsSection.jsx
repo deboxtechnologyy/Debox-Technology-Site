@@ -6,103 +6,81 @@ export default function StatsSection() {
   const [counts, setCounts] = useState({
     projects: 0,
     users: 0,
-    countries: 0,
+    states: 0,
     satisfaction: 0
   });
-  
+
   const sectionRef = useRef(null);
   const canvasRef = useRef(null);
 
+  /* ── Intersection Observer ── */
   useEffect(() => {
     const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-        }
-      },
-      { threshold: 0.3 }
+      ([entry]) => { if (entry.isIntersecting) setIsVisible(true); },
+      { threshold: 0.2 }          // lower threshold helps on small screens
     );
-
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
-
-    return () => {
-      if (sectionRef.current) {
-        observer.unobserve(sectionRef.current);
-      }
-    };
+    if (sectionRef.current) observer.observe(sectionRef.current);
+    return () => { if (sectionRef.current) observer.unobserve(sectionRef.current); };
   }, []);
 
+  /* ── Canvas particle network ── */
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
 
     const ctx = canvas.getContext('2d');
     let animationFrameId;
-    
-    // Set canvas size
+
     const resizeCanvas = () => {
-      canvas.width = canvas.offsetWidth;
+      canvas.width  = canvas.offsetWidth;
       canvas.height = canvas.offsetHeight;
     };
     resizeCanvas();
     window.addEventListener('resize', resizeCanvas);
 
-    // Create nodes for the technical grid
-    const nodes = [];
-    const nodeCount = 50;
-    
-    for (let i = 0; i < nodeCount; i++) {
-      nodes.push({
-        x: Math.random() * canvas.width,
-        y: Math.random() * canvas.height,
-        vx: (Math.random() - 0.5) * 0.5,
-        vy: (Math.random() - 0.5) * 0.5
-      });
-    }
+    // Fewer nodes on smaller screens for performance
+    const isMobile = window.innerWidth < 768;
+    const nodeCount = isMobile ? 25 : 50;
+
+    const nodes = Array.from({ length: nodeCount }, () => ({
+      x:  Math.random() * canvas.width,
+      y:  Math.random() * canvas.height,
+      vx: (Math.random() - 0.5) * 0.5,
+      vy: (Math.random() - 0.5) * 0.5,
+    }));
 
     const animate = () => {
       ctx.clearRect(0, 0, canvas.width, canvas.height);
-      
-      // Update and draw nodes
+
       nodes.forEach((node, i) => {
-        // Update position
         node.x += node.vx;
         node.y += node.vy;
-        
-        // Bounce off edges
-        if (node.x < 0 || node.x > canvas.width) node.vx *= -1;
-        if (node.y < 0 || node.y > canvas.height) node.vy *= -1;
-        
-        // Draw connections with white color
-        nodes.forEach((otherNode, j) => {
-          if (i === j) return;
-          
-          const dx = node.x - otherNode.x;
-          const dy = node.y - otherNode.y;
-          const distance = Math.sqrt(dx * dx + dy * dy);
-          
-          if (distance < 150) {
+        if (node.x < 0 || node.x > canvas.width)  node.vx *= -1;
+        if (node.y < 0 || node.y > canvas.height)  node.vy *= -1;
+
+        nodes.forEach((other, j) => {
+          if (i >= j) return;
+          const dx = node.x - other.x;
+          const dy = node.y - other.y;
+          const dist = Math.sqrt(dx * dx + dy * dy);
+          if (dist < 150) {
             ctx.beginPath();
-            ctx.strokeStyle = `rgba(255, 255, 255, ${0.6 * (1 - distance / 150)})`;
+            ctx.strokeStyle = `rgba(255,255,255,${0.6 * (1 - dist / 150)})`;
             ctx.lineWidth = 1.5;
             ctx.moveTo(node.x, node.y);
-            ctx.lineTo(otherNode.x, otherNode.y);
+            ctx.lineTo(other.x, other.y);
             ctx.stroke();
           }
         });
-        
-        // Draw node with white color
+
         ctx.beginPath();
         ctx.arc(node.x, node.y, 3, 0, Math.PI * 2);
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.8)';
+        ctx.fillStyle = 'rgba(255,255,255,0.8)';
         ctx.fill();
       });
-      
+
       animationFrameId = requestAnimationFrame(animate);
     };
-    
     animate();
 
     return () => {
@@ -111,143 +89,228 @@ export default function StatsSection() {
     };
   }, []);
 
+  /* ── Count-up animation ── */
   useEffect(() => {
     if (!isVisible) return;
 
-    const targets = {
-      projects: 1200,
-      users: 450,
-      countries: 25,
-      satisfaction: 98
-    };
-
+    const targets = { projects: 50, users: 45, states: 20, satisfaction: 98 };
     const duration = 2000;
     const steps = 60;
-    const stepDuration = duration / steps;
-
     let currentStep = 0;
 
     const timer = setInterval(() => {
       currentStep++;
       const progress = currentStep / steps;
-
       setCounts({
-        projects: Math.floor(targets.projects * progress),
-        users: Math.floor(targets.users * progress),
-        countries: Math.floor(targets.countries * progress),
-        satisfaction: Math.floor(targets.satisfaction * progress)
+        projects:     Math.floor(targets.projects     * progress),
+        users:        Math.floor(targets.users        * progress),
+        states:    Math.floor(targets.states    * progress),
+        satisfaction: Math.floor(targets.satisfaction * progress),
       });
-
-      if (currentStep >= steps) {
-        clearInterval(timer);
-        setCounts(targets);
-      }
-    }, stepDuration);
+      if (currentStep >= steps) { clearInterval(timer); setCounts(targets); }
+    }, duration / steps);
 
     return () => clearInterval(timer);
   }, [isVisible]);
 
   const stats = [
-    {
-      icon: TrendingUp,
-      value: counts.projects.toLocaleString(),
-      suffix: '+',
-      label: 'Projects Deployed',
-      color: '#4795fe',
-      bgColor: 'bg-blue-500/10'
-    },
-    {
-      icon: Users,
-      value: counts.users.toLocaleString(),
-      suffix: '+',
-      label: 'Active Users',
-      color: '#4795fe',
-      bgColor: 'bg-blue-500/10'
-    },
-    {
-      icon: Globe,
-      value: counts.countries.toLocaleString(),
-      suffix: '+',
-      label: 'Countries Served',
-      color: '#4795fe',
-      bgColor: 'bg-blue-500/10'
-    },
-    {
-      icon: Award,
-      value: counts.satisfaction.toLocaleString(),
-      suffix: '%',
-      label: 'Client Satisfaction',
-      color: '#4795fe',
-      bgColor: 'bg-blue-500/10'
-    }
+    { icon: TrendingUp, value: counts.projects.toLocaleString(),     suffix: '+', label: 'Projects Deployed'  },
+    { icon: Users,      value: counts.users.toLocaleString(),        suffix: '+', label: 'Active Users'       },
+    { icon: Globe,      value: counts.states.toLocaleString(),    suffix: '+', label: 'States Served'   },
+    { icon: Award,      value: counts.satisfaction.toLocaleString(), suffix: '%', label: 'Client Satisfaction'},
   ];
 
+  const BLUE = '#4795fe';
+
   return (
-    <div 
-      className="bg-black py-20 px-6 relative" 
-      ref={sectionRef}
-      style={{ fontFamily: "'Orbitron', 'Rajdhani', 'Exo 2', sans-serif" }}
-    >
-     
-      
-      <div className="max-w-7xl mx-auto relative z-10">
-        {/* Header */}
-        <div className="text-center mb-16">
-          <h2 className="text-4xl lg:text-6xl font-semibold text-white mb-4">
-            Trusted by <span style={{ color: '#4795fe' }}>Leading Brands</span>
-          </h2>
-          <p className="text-white text-lg max-w-3xl mx-auto"
-          style={
-            {
-                fontFamily: 'Inter, sans-serif'
-            }
-          }>
-            Debox Technology delivers measurable growth through performance-driven digital marketing — trusted by hundreds of businesses worldwide.
-          </p>
-        </div>
+    <>
+      {/* ── Responsive style block ── */}
+      <style>{`
+        .stats-section {
+          background: #000;
+          position: relative;
+          padding: clamp(48px, 8vw, 96px) clamp(16px, 5vw, 40px);
+          font-family: 'Orbitron', 'Rajdhani', 'Exo 2', sans-serif;
+          overflow: hidden;
+        }
 
-        {/* Stats Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {stats.map((stat, index) => {
-            const Icon = stat.icon;
-            return (
-              <div
-                key={index}
-                className="relative group"
-              >
-                <div className="bg-zinc-900 backdrop-blur-xl border border-zinc-800 rounded-2xl p-8 transition-all duration-300 shadow-2xl hover:scale-105">
-                  {/* Icon */}
-                  <div className={`${stat.bgColor} w-14 h-14 rounded-xl flex items-center justify-center mb-6`}>
-                    <Icon className="w-7 h-7" style={{ color: stat.color }} />
+        /* Canvas fills the entire section as a background */
+        .stats-canvas {
+          position: absolute;
+          inset: 0;
+          width: 100%;
+          height: 100%;
+          pointer-events: none;
+        }
+
+        .stats-inner {
+          position: relative;
+          z-index: 10;
+          max-width: 1280px;
+          margin: 0 auto;
+        }
+
+        /* ── Header ── */
+        .stats-header {
+          text-align: center;
+          margin-bottom: clamp(32px, 6vw, 64px);
+        }
+
+        .stats-title {
+          font-size: clamp(1.75rem, 5vw, 3.75rem);
+          font-weight: 600;
+          color: #fff;
+          line-height: 1.15;
+          margin: 0 0 clamp(10px, 2vw, 16px);
+        }
+
+        .stats-title span { color: ${BLUE}; }
+
+        .stats-subtitle {
+          font-family: 'Inter', sans-serif;
+          font-size: clamp(0.875rem, 2.2vw, 1.125rem);
+          color: rgba(255,255,255,0.75);
+          max-width: 720px;
+          margin: 0 auto;
+          line-height: 1.6;
+        }
+
+        /* ── Grid ── */
+        .stats-grid {
+          display: grid;
+          gap: clamp(16px, 3vw, 32px);
+          /* 1 col → 2 col → 4 col */
+          grid-template-columns: 1fr;
+        }
+
+        @media (min-width: 480px) {
+          .stats-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+
+        @media (min-width: 1024px) {
+          .stats-grid { grid-template-columns: repeat(4, 1fr); }
+        }
+
+        /* ── Card ── */
+        .stat-card {
+          background: rgba(24, 24, 27, 0.95);
+          border: 1px solid rgba(63, 63, 70, 0.8);
+          border-radius: clamp(12px, 2vw, 20px);
+          padding: clamp(20px, 4vw, 36px) clamp(20px, 3vw, 32px);
+          transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+          box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+        }
+
+        .stat-card:hover {
+          transform: translateY(-6px) scale(1.02);
+          border-color: ${BLUE}55;
+
+        }
+
+        /* Icon wrapper */
+        .stat-icon-wrap {
+          background: rgba(71,149,254,0.1);
+          width: clamp(44px, 8vw, 56px);
+          height: clamp(44px, 8vw, 56px);
+          border-radius: clamp(8px, 1.5vw, 14px);
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          margin-bottom: clamp(16px, 3vw, 24px);
+        }
+
+        .stat-icon {
+          color: ${BLUE};
+          width: clamp(20px, 4vw, 28px);
+          height: clamp(20px, 4vw, 28px);
+        }
+
+        /* Number */
+        .stat-value-row {
+          display: flex;
+          align-items: baseline;
+          gap: 2px;
+          margin-bottom: clamp(6px, 1.5vw, 10px);
+        }
+
+        .stat-number {
+          font-size: clamp(2rem, 6vw, 3.25rem);
+          font-weight: 700;
+          color: #fff;
+          line-height: 1;
+          letter-spacing: -0.02em;
+        }
+
+        .stat-suffix {
+          font-family: 'Inter', sans-serif;
+          font-size: clamp(1.5rem, 4vw, 2.25rem);
+          font-weight: 700;
+          color: ${BLUE};
+          line-height: 1;
+        }
+
+        /* Label */
+        .stat-label {
+          font-family: 'Inter', sans-serif;
+          font-size: clamp(0.75rem, 1.8vw, 0.9rem);
+          color: rgba(255,255,255,0.65);
+          font-weight: 500;
+          letter-spacing: 0.03em;
+          text-transform: uppercase;
+        }
+
+        /* ── Very small screens (< 360px) ── */
+        @media (max-width: 359px) {
+          .stats-grid { grid-template-columns: 1fr; }
+          .stat-card { padding: 18px; }
+        }
+
+        /* ── Landscape mobile ── */
+        @media (max-height: 500px) and (orientation: landscape) {
+          .stats-section { padding: 32px 24px; }
+          .stats-header   { margin-bottom: 24px; }
+          .stats-grid     { gap: 12px; }
+        }
+      `}</style>
+
+      <div className="stats-section" ref={sectionRef}>
+        {/* Particle canvas */}
+    
+
+        <div className="stats-inner">
+          {/* Header */}
+          <div className="stats-header">
+            <h2 className="stats-title">
+              Trusted by <span>Leading Brands</span>
+            </h2>
+            <p className="stats-subtitle">
+              Debox Technology delivers measurable growth through performance-driven digital
+              marketing — trusted by hundreds of businesses worldwide.
+            </p>
+          </div>
+
+          {/* Stats Grid */}
+          <div className="stats-grid">
+            {stats.map((stat, index) => {
+              const Icon = stat.icon;
+              return (
+                <div key={index} className="stat-card">
+                  <div className="stat-icon-wrap">
+                    <Icon className="stat-icon" />
                   </div>
 
-                  {/* Value */}
-                  <div className="mb-2">
-                    <span className="text-4xl lg:text-5xl font-bold text-white">
-                      {stat.value}
-                    </span>
-                    <span className="text-3xl font-bold" style={{ color: stat.color ,
-                        fontFamily: 'Inter, sans-serif'
-                    }}>
-                      {stat.suffix}
-                    </span>
+                  <div className="stat-value-row">
+                    <span className="stat-number">{stat.value}</span>
+                    <span className="stat-suffix">{stat.suffix}</span>
                   </div>
 
-                  {/* Label */}
-                  <p className="text-white text-sm font-medium"
-                  style={
-                    {
-                         fontFamily: 'Inter, sans-serif' 
-                    }
-                  }>
-                    {stat.label}
-                  </p>
+                  <p className="stat-label">{stat.label}</p>
                 </div>
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
         </div>
       </div>
-    </div>
+    </>
   );
 }

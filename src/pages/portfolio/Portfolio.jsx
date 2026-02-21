@@ -43,6 +43,8 @@ const ProjectCard = ({ title, description, image, tags, link }) => {
       window.addEventListener('mousemove', handleMouseMove);
       return () => window.removeEventListener('mousemove', handleMouseMove);
     }, []);
+
+  
   useEffect(() => {
     window.scrollTo(0, 0);
   }, []);
@@ -155,45 +157,12 @@ export default function App() {
 
   return (
     
-    <div className="min-h-screen bg-black py-25 px-4 sm:px-6 lg:px-8 ">
+    <div className="min-h-screen bg-black  px-4 sm:px-6 lg:px-8 ">
       {/* <Popupp /> */}
 
   
-  <div className="relative mb-8 sm:mb-12 lg:mb-16 rounded-xl sm:rounded-2xl overflow-hidden">
-          {/* Background Image */}
-          <div className="absolute inset-0">
-            <img
-              src="https://images.unsplash.com/photo-1497366216548-37526070297c?w=1200&h=400&fit=crop"
-              alt="Contact Banner"
-              className="w-full h-full object-cover"
-            />
-            {/* Black Overlay */}
-            <div className="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-black/60"></div>
-          </div>
 
-          {/* Content on top of image */}
-          <div className="relative z-10 text-center py-12 sm:py-16 md:py-20 lg:py-24 px-4 sm:px-6 lg:px-8">
-            <h1
-              className="text-3xl sm:text-4xl md:text-5xl lg:text-5xl font-bold text-gray-300 mb-4 sm:mb-6 "
-              style={{
-                fontFamily: "'Orbitron', 'Exo 2', sans-serif",
-              }}
-            >
-            Live & Deployed Projects
-            </h1>
-            <p
-              className="text-gray-300 max-w-3xl mx-auto leading-relaxed text-xs sm:text-sm px-2"
-              style={{
-                fontFamily: "'inter',sans-serif",
-              }}
-            >
-              Have a question, idea, or project in mind? We'd love to hear from
-              you. Reach out to us anytime and our team will get back to you
-              with the right support, guidance, and solutions you need.
-            </p>
-          </div>
-        </div>
-      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 rounded-2xl mt-10">
+      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 rounded-2xl ">
         {currentProjects.map((project, index) => (
           <ProjectCard
             key={index}
@@ -207,7 +176,7 @@ export default function App() {
       </div>
       
       
-      <div className="max-w-7xl mx-auto mt-12 flex items-center justify-center gap-2">
+      <div className="max-w-7xl mx-auto  mt-12 flex items-center justify-center gap-2">
         <button
           onClick={goToPreviousPage}
           disabled={currentPage === 1}

@@ -38,7 +38,7 @@ const MissionVisionValues = () => {
         >
           WHO WE ARE
         </h1>
-        <p className="text-gray-400 text-lg font-['Inter']">
+        <p className="text-gray-100 text-lg font-['Inter']">
           Driving the future through purpose, vision, and unwavering values
         </p>
       </div>
@@ -50,8 +50,8 @@ const MissionVisionValues = () => {
             key={index}
             className="relative group"
           >
-            <div className="absolute inset-0 bg-gradient-to-r from-[#4795fe]/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-2xl blur-xl" />
-            <div className="relative bg-gradient-to-br from-gray-900 to-black border border-[#4795fe]/30 rounded-2xl p-8 hover:border-[#4795fe]/60 transition-all duration-300">
+            {/* <div className="absolute inset-0 bg-gradient-to-r from-[#4795fe]/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-2xl blur-xl" /> */}
+            <div className="relative bg-zinc-800 rounded-2xl p-8  transition-all duration-300">
               <div className="flex items-center gap-4 mb-6">
                 <span className="text-4xl">{section.icon}</span>
                 <h2 
@@ -72,10 +72,10 @@ const MissionVisionValues = () => {
       {/* Values Section */}
       <div className="max-w-7xl mx-auto">
         <div className="relative group">
-          <div className="absolute inset-0 bg-gradient-to-r from-[#4795fe]/20 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-2xl blur-xl" />
-          <div className="relative bg-gradient-to-br from-gray-900 to-black border border-[#4795fe]/30 rounded-2xl p-8 hover:border-[#4795fe]/60 transition-all duration-300">
+          <div className="absolute inset-0 bg-zinc-800 opacity-0 group-hover:opacity-100 transition-opacity duration-300 rounded-2xl blur-xl" />
+          <div className="relative bg-zinc-800  rounded-2xl p-8  transition-all duration-300">
             <div className="flex items-center gap-4 mb-8">
-              <span className="text-4xl">💎</span>
+              {/* <span className="text-4xl">💎</span> */}
               <h2 
                 className="text-3xl font-bold text-[#4795fe]"
                 style={{ fontFamily: "'Orbitron', 'Rajdhani', 'Exo 2', sans-serif" }}
@@ -88,7 +88,7 @@ const MissionVisionValues = () => {
               {sections[2].values.map((value, idx) => (
                 <div 
                   key={idx}
-                  className="bg-black/50 border border-gray-800 rounded-xl p-6 hover:border-[#4795fe]/50 transition-all duration-300 hover:transform hover:scale-105"
+                  className="bg-zinc-700  rounded-xl p-6 transition-all duration-300 hover:transform hover:scale-105"
                 >
                   <h3 
                     className="text-xl font-bold mb-2 text-[#4795fe]"
@@ -106,11 +106,7 @@ const MissionVisionValues = () => {
         </div>
       </div>
 
-      {/* Decorative Elements */}
-      <div className="fixed top-0 left-0 w-full h-full pointer-events-none overflow-hidden">
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-[#4795fe]/5 rounded-full blur-3xl" />
-        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-[#4795fe]/5 rounded-full blur-3xl" />
-      </div>
+    
     </div>
   );
 };

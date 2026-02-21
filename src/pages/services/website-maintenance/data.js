@@ -7,7 +7,7 @@ export const aboutData = [
       "At Debox Technology, our mission is to provide reliable and proactive website maintenance services that ensure your website remains secure, updated, and high-performing at all times.",
     icon: Target,
     image:
-      "https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=800&h=1000&fit=crop",
+      "https://i.pinimg.com/1200x/4a/e2/fb/4ae2fbb8e07c3e39f817a41c6a2434e3.jpg",
     imageAlt: "Website maintenance strategy planning",
   },
   {
@@ -16,7 +16,7 @@ export const aboutData = [
       "Our team of experienced developers and support specialists continuously monitor, update, and maintain websites to prevent issues and ensure smooth performance.",
     icon: Users,
     image:
-      "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=800&h=1000&fit=crop",
+      "https://i.pinimg.com/736x/c0/cd/3a/c0cd3a4628911be1e2ea5d9251932ef0.jpg",
     imageAlt: "Website maintenance team collaboration",
   },
   {
@@ -25,7 +25,7 @@ export const aboutData = [
       "We follow a structured maintenance process — including regular updates, security patches, performance optimization, backups, and technical monitoring — to keep your website stable and secure.",
     icon: Lightbulb,
     image:
-      "https://images.unsplash.com/photo-1553877522-43269d4ea984?w=800&h=1000&fit=crop",
+      "https://i.pinimg.com/1200x/bb/cb/92/bbcb9210c1c92613ba74608cffcdf353.jpg",
     imageAlt: "Website maintenance and monitoring process",
   },
   {
@@ -34,7 +34,7 @@ export const aboutData = [
       "Through consistent maintenance and technical support, we help businesses maintain website reliability, protect data, and ensure long-term digital success.",
     icon: Rocket,
     image:
-      "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=800&h=1000&fit=crop",
+      "https://i.pinimg.com/736x/81/40/98/8140989107d15a1f470898d319e2e112.jpg",
     imageAlt: "Business growth through website maintenance",
   },
 ];
