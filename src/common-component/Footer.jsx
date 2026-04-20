@@ -1,6 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 
+
 const Footer = () => {
   const footerSections = [
     {
@@ -16,10 +17,12 @@ const Footer = () => {
     {
       title: "COMPANY",
       links: [
+          { name: "Home", path: "/" },
         { name: "About", path: "/about" },
         { name: "Careers", path: "/career-page" },
         { name: "Our Team", path: "/our-team" },
-        { name: "Contact", path: "/contact" },
+        
+      
       ],
     },
     {
@@ -27,7 +30,8 @@ const Footer = () => {
       links: [
         { name: "Technology", path: "/technology" },
         { name: "Blog", path: "/blog" },
-        { name: "Portfolio", path: "/portfolio" },
+          { name: "Contact", path: "/contact" },
+        
        
       ],
     },
@@ -67,7 +71,7 @@ const Footer = () => {
               {/* Contact */}
               <div className="space-y-3 mb-8 text-gray-400">
                 <p>info@deboxtechnology.com</p>
-                <p>+91-97084 55757</p>
+                <p>+91-97084 55757<br/>+91-12065 02774</p>
               </div>
 
               {/* CTA */}
@@ -105,6 +109,9 @@ const Footer = () => {
 
           {/* Social Links (External → keep <a>) */}
           <div className="flex gap-4">
+            <a href="https://www.facebook.com/share/1HwsQpAfbm/" target="_blank" rel="noopener noreferrer">
+             Facebook
+            </a>
             <a href="https://www.instagram.com/debox_technology?igsh=N3g2eXZ6eWZxNDg%3D" target="_blank" rel="noopener noreferrer">
              Instagram
             </a>
@@ -113,6 +120,9 @@ const Footer = () => {
             </a>
             <a href="https://github.com/deboxtechnologyy" target="_blank" rel="noopener noreferrer">
               GitHub
+            </a>
+               <a href="https://www.youtube.com/@deboxtechnology" target="_blank" rel="noopener noreferrer">
+              Youtube
             </a>
           </div>
 
@@ -123,14 +133,14 @@ const Footer = () => {
             </p>
 
             <div className="flex gap-6 mt-2 justify-center">
-              <Link to="#" className="text-xs text-gray-600 hover:text-[#4795fe]">
-                Privacy Policy
-              </Link>
-              <Link to="#" className="text-xs text-gray-600 hover:text-[#4795fe]">
-                Terms of Service
-              </Link>
-              <Link to="#" className="text-xs text-gray-600 hover:text-[#4795fe]">
-                Cookies
+              {/* <Link to="/policy/termcondition" className="text-xs text-gray-600 hover:text-[#4795fe]">
+            Terms and Conditions
+              </Link> */}
+              {/* <Link to="/policy/returnPolicy" className="text-xs text-gray-600 hover:text-[#4795fe]">
+               Refund & Return policy
+              </Link> */}
+              <Link to="/policy/privacyPolicy" className="text-xs text-gray-600 hover:text-[#4795fe]">
+              Privacy policy 
               </Link>
             </div>
           </div>

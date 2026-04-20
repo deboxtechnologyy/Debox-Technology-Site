@@ -33,26 +33,19 @@ const ProjectCard = ({ title, description, image, tags, link }) => {
     setRotateY(0);
   };
 
-   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
-    const [activeCard, setActiveCard] = useState(null);
-  
-    useEffect(() => {
-      const handleMouseMove = (e) => {
-        setMousePosition({ x: e.clientX, y: e.clientY });
-      };
-      window.addEventListener('mousemove', handleMouseMove);
-      return () => window.removeEventListener('mousemove', handleMouseMove);
-    }, []);
+  const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
+  const [activeCard, setActiveCard] = useState(null);
 
-  
   useEffect(() => {
-    window.scrollTo(0, 0);
+    const handleMouseMove = (e) => {
+      setMousePosition({ x: e.clientX, y: e.clientY });
+    };
+    window.addEventListener('mousemove', handleMouseMove);
+    return () => window.removeEventListener('mousemove', handleMouseMove);
   }, []);
 
   return (
     <Link to={link} target="_blank" rel="noopener noreferrer">
-      
-       
       <div 
         className="group relative overflow-hidden rounded-2xl hover:rounded-2xl transition-all duration-500 ease-out cursor-pointer h-96"
         style={{
@@ -64,8 +57,6 @@ const ProjectCard = ({ title, description, image, tags, link }) => {
         onMouseLeave={handleMouseLeave}
         onMouseMove={handleMouseMove}
       >
-          
-        
         {/* Project Image - Full Coverage */}
         <div className="absolute inset-0 rounded-2xl overflow-hidden">
           <img 
@@ -126,7 +117,6 @@ const ProjectCard = ({ title, description, image, tags, link }) => {
             </button>
           </div>
         </div>
-      
       </div>
     </Link>
   );
@@ -134,7 +124,7 @@ const ProjectCard = ({ title, description, image, tags, link }) => {
 
 export default function App() {
   const [currentPage, setCurrentPage] = useState(1);
-  const projectsPerPage = 9;
+  const projectsPerPage = 12;
 
   // Calculate pagination values
   const indexOfLastProject = currentPage * projectsPerPage;
@@ -144,25 +134,24 @@ export default function App() {
 
   const goToNextPage = () => {
     setCurrentPage((prev) => Math.min(prev + 1, totalPages));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const goToPreviousPage = () => {
     setCurrentPage((prev) => Math.max(prev - 1, 1));
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const goToPage = (pageNumber) => {
     setCurrentPage(pageNumber);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
   };
-  
 
   return (
-    
-    <div className="min-h-screen bg-black  px-4 sm:px-6 lg:px-8 ">
+    <div className="min-h-screen bg-black px-4 sm:px-6 lg:px-8">
       {/* <Popupp /> */}
 
-  
-
-      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 rounded-2xl ">
+      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10 rounded-2xl">
         {currentProjects.map((project, index) => (
           <ProjectCard
             key={index}
@@ -175,13 +164,12 @@ export default function App() {
         ))}
       </div>
       
-      
-      <div className="max-w-7xl mx-auto  mt-12 flex items-center justify-center gap-2">
+      <div className="max-w-7xl mx-auto mt-12 flex items-center justify-center gap-2">
         <button
           onClick={goToPreviousPage}
           disabled={currentPage === 1}
           className="p-2 rounded-lg text-white hover:bg-white/20 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300"
-          style={{ backgroundColor: currentPage === 1 ? 'rgba(255, 255, 255, 0.1)' : 'rgba(255, 255, 255, 0.1)' }}
+          style={{ backgroundColor: 'rgba(255, 255, 255, 0.1)' }}
         >
           <ChevronLeft className="w-5 h-5" />
         </button>
@@ -211,11 +199,9 @@ export default function App() {
           <ChevronRight className="w-5 h-5" />
         </button>
       </div>
+
       <style jsx>
-{
-    `        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@400;700&family=Exo+2:wght@400;700&display=swap');
-`
-}
+        {`@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@400;700&family=Exo+2:wght@400;700&display=swap');`}
       </style>
     </div>
   );

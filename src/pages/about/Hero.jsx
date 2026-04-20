@@ -90,14 +90,14 @@ const TechWelcomePage = () => {
                   </button>
                 </Link>
 
-                <Link to="/portfolio" className="w-full min-[400px]:w-auto">
+                {/* <Link to="/portfolio" className="w-full min-[400px]:w-auto">
                   <button
                     className="w-full min-[400px]:w-auto px-5 sm:px-7 lg:px-8 py-3 sm:py-3.5 lg:py-4 border-2 border-white/20 rounded-lg font-bold text-sm sm:text-base lg:text-lg hover:border-[#4795fe] hover:bg-[#4795fe]/10 transition-all whitespace-nowrap"
                     style={{ fontFamily: "'Orbitron', 'Rajdhani', 'Exo 2', sans-serif" }}
                   >
                     View Portfolio
                   </button>
-                </Link>
+                </Link> */}
               </div>
             </div>
 

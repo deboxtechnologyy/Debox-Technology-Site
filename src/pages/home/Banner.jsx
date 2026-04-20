@@ -410,8 +410,8 @@ export default function EarthAnimation() {
             transition: 'all 0.8s ease 0.8s',
           }}
         >
-          <Link to ="/portfolio" style={{ textDecoration: 'none' }}>
-          <AnimatedButton variant="outline">Explore Portfolio</AnimatedButton></Link>
+          <Link to ="/about" style={{ textDecoration: 'none' }}>
+          <AnimatedButton variant="outline">Know More</AnimatedButton></Link>
           <Link to="/contact" style={{ textDecoration: 'none' }}>
           <AnimatedButton variant="solid">Contact Us</AnimatedButton></Link>
         </div>
@@ -429,9 +429,9 @@ export default function EarthAnimation() {
           }}
         >
           {[
-            { value: '50+', label: 'Projects' },
-            { value: '3+', label: 'Years' },
-            { value: '98%', label: 'Satisfaction' },
+            { value: '300+', label: 'Projects' },
+            { value: '7+', label: 'Years' },
+            { value: '99%', label: 'Satisfaction' },
           ].map((stat, i) => (
             <div key={i} style={{ textAlign: 'center' }}>
               <div

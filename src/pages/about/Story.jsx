@@ -64,7 +64,7 @@ const StorySection = () => {
                       <div className="text-xs text-gray-400 uppercase tracking-wider">Countries</div>
                     </div>
                     <div className="text-center p-1 border-l border-white/10">
-                      <div className="text-2xl font-bold text-[#529fff] mb-1">98%</div>
+                      <div className="text-2xl font-bold text-[#529fff] mb-1">99%</div>
                       <div className="text-xs text-gray-400 uppercase tracking-wider">Success</div>
                     </div>
                   </div>

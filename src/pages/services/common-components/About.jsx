@@ -155,8 +155,8 @@ export const AboutSection = ({ sections, interval = 5000 }) => {
                         {/* Stats Grid */}
                         <div className="grid grid-cols-3 gap-3 sm:gap-6">
                           {[
-                            { value: '50+', label: 'Projects' },
-                            { value: '20+', label: 'Stats' },
+                            { value: '300+', label: 'Projects' },
+                            { value: '25+', label: 'States' },
                             { value: '24/7', label: 'Support' },
                           ].map((stat, i) => (
                             <div key={i}>

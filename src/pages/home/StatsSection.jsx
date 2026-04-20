@@ -93,7 +93,7 @@ export default function StatsSection() {
   useEffect(() => {
     if (!isVisible) return;
 
-    const targets = { projects: 50, users: 45, states: 20, satisfaction: 98 };
+    const targets = { projects: 300, users: 100, states: 25, satisfaction: 99 };
     const duration = 2000;
     const steps = 60;
     let currentStep = 0;

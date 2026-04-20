@@ -310,7 +310,7 @@ export default function TechnologyPage() {
                       >
                         {[
                           { val: `${Math.floor(item.level / 10)}+`, label: 'Projects' },
-                          { val: `${Math.floor(item.level / 25)}yr`, label: 'Experience' },
+                          { val: `${Math.floor(item.level /15)}yr`, label: 'Experience' },
                           { val: 'A+', label: 'Grade' },
                         ].map((stat, si) => (
                           <div key={si} className="text-center">

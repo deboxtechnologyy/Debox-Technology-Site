@@ -126,8 +126,8 @@ export default function ContactPage() {
               Office Location
             </h3>
             <p className="text-gray-500 text-xs sm:text-sm leading-relaxed">
-              1529, 15Th Floor, GALAXY DIAMOND PLAZA, SECTOR 4<br />
-              Greater Noida W Rd, MALL, Greater Noida, Noida, Uttar Pradesh 201016
+              Office No. 1529, 15Th Floor, GALAXY DIAMOND PLAZA, SECTOR 4<br />
+              Greater Noida Line Rd, Greater Noida, Noida, Uttar Pradesh 201016
             </p>
           </div>
 
@@ -139,7 +139,7 @@ export default function ContactPage() {
             </div>
             <h3 className="text-white text-sm sm:text-base font-medium mb-2 sm:mb-3 font-serif">Working Hours</h3>
             <p className="text-gray-500 text-xs sm:text-sm leading-relaxed">
-              Mon - Sat: 10:00am - 7:00pm
+              Mon - Sat: 10:00 AM - 7:00 PM
             </p>
           </div>
 
@@ -152,6 +152,7 @@ export default function ContactPage() {
             <h3 className="text-white text-sm sm:text-base font-medium mb-2 sm:mb-3 font-serif">Communication</h3>
             <p className="text-gray-500 text-xs sm:text-sm leading-relaxed break-words">
               +91 97084 55757<br />
+              +91 12065 02774 <br/>
               info@deboxtechnology.com
             </p>
           </div>
@@ -303,8 +304,8 @@ export default function ContactPage() {
               <div className="absolute bottom-4 sm:bottom-8 left-4 sm:left-8 right-4 sm:right-8 bg-zinc-800 p-4 sm:p-6 border border-[#4795fe] backdrop-blur-sm">
                 <h4 className="text-white text-base sm:text-lg font-medium mb-2">Visit Our Office</h4>
                 <p className="text-gray-400 text-xs sm:text-sm mb-3">
-                  1529, 15Th Floor, GALAXY DIAMOND PLAZA, SECTOR 4<br />
-                  Greater Noida W Rd, MALL, Greater Noida, Noida, Uttar Pradesh 201016
+                Office No. 1529, 15Th Floor, GALAXY DIAMOND PLAZA, SECTOR 4<br />
+                  Greater Noida Line Rd, Greater Noida, Noida, Uttar Pradesh 201016
                 </p>
                 <a
                   href="https://www.google.com/maps/dir//Debox+Technology,+1529,+15Th+Floor,+GALAXY+DIAMOND+PLAZA,+SECTOR+4,+Greater+Noida+W+Rd,+MALL,+Greater+Noida,+Noida,+Uttar+Pradesh+201016/@28.6095946,77.4357733,15z/data=!4m8!4m7!1m0!1m5!1m1!1s0x390ce50fd161c533:0x8279af2259758a25!2m2!1d77.4317077!2d28.6067187?entry=ttu&g_ep=EgoyMDI2MDEyNi4wIKXMDSoASAFQAw%3D%3D"

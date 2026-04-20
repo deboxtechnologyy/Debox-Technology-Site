@@ -8,20 +8,20 @@ const services = [
     icon: "💻",
     features: ["React & Next.js", "Responsive Design", "SEO Optimized"]
   },
+ {
+  id: "website-maintenance",
+  title: "Website Maintenance",
+  description: "Ongoing website support and optimization services to ensure your site remains secure, up-to-date, and performing at its best.",
+  icon: "🛠️",
+  features: ["Regular Updates", "Security Monitoring", "Performance Optimization"]
+},
   {
-    id: "website-maintenance",
-    title: "Website Maintenance",
-    description: "Native and cross-platform mobile applications designed to engage users and drive business growth.",
-    icon: "📱",
-    features: ["iOS & Android", "React Native", "Push Notifications"]
-  },
-  {
-    id: "seo-optimization",
-    title: "SEO Optimization",
-    description: "Intuitive and beautiful interfaces that put users first, combining aesthetics with functionality.",
-    icon: "🎨",
-    features: ["Figma Design", "User Research", "Prototyping"]
-  }
+  id: "seo-optimization",
+  title: "SEO Optimization",
+  description: "Data-driven SEO strategies designed to improve search rankings, increase organic traffic, and boost online visibility.",
+  icon: "📈",
+  features: ["Keyword Research", "On-Page Optimization", "Technical SEO"]
+}
 ];
 
 function ServiceCard({ service, index }) {

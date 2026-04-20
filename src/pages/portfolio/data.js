@@ -7,7 +7,7 @@ export const projects = [
     tags: ["WordPress", "PHP"],
     category: "WordPress",
     type: ["Business & Corporate","Spiritual"],
-    image: "/thumb-img/shivika-enterprises.png",
+    image: "/thumb-img/shivika.jpeg",
     link: "https://shivikaenterprises.com/",
   },
  
@@ -246,7 +246,7 @@ export const projects = [
   category: "React",
   type: ["Transportation Services"],
   image: "/thumb-img/noida-taxi.png",
-  link: "hhttps://noidataxiservice.com/",
+  link: "https://noidataxiservice.com/",
 },
 {
   title: "Fine Taxi Service",
@@ -276,7 +276,7 @@ export const projects = [
   category: "React",
   type: ["Spiritual", "Consultancy"],
   image: "/thumb-img/kpvaastu.png",
-  link: "https://finetaxiservice.com/",
+  link: "https://alokgautamkpvaastu.in/",
 },
 {
   title: "SN Laxmi",

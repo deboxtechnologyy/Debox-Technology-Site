@@ -111,7 +111,7 @@ export const keypointsData = [
 export const pricingPlans = [
   {
     name: "Starter",
-    price: 30,
+    price: 9999,
     period: "Monthly",
     icon: Code,
     features: [
@@ -127,7 +127,7 @@ export const pricingPlans = [
   },
   {
     name: "Standard",
-    price: 60,
+    price: 19999,
     period: "Monthly",
     icon: Zap,
     features: [
@@ -144,7 +144,7 @@ export const pricingPlans = [
   },
   {
     name: "Extended",
-    price: 100,
+    price: 29999,
     period: "Monthly",
     icon: Shield,
     features: [

@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { Menu, X, Home, Info, Briefcase, Mail, BookKey, TableProperties, ChevronDown, Cpu } from 'lucide-react';
+import { Menu, X, Home, Info, Briefcase, Mail, BookKey, TableProperties, ChevronDown, Cpu,ChartNoAxesCombined } from 'lucide-react';
 
 export default function GlassmorphismNavbar() {
   const [isOpen, setIsOpen] = useState(false);
@@ -15,10 +15,6 @@ export default function GlassmorphismNavbar() {
       name: 'About',
       icon: Info,
       to: '/about',
-      dropdown: [
-        { name: 'Our Team', to: '/our-team' },
-        { name: 'Career', to: '/career-page' },
-      ]
     },
     {
       name: 'Services',
@@ -32,12 +28,15 @@ export default function GlassmorphismNavbar() {
         { name: 'Graphic Design', to: '/services/graphic-design' },
         { name: 'Listing Services', to: '/services/google-listing' },
         { name: 'Advertisment', to: '/services/advertisement' },
+        {name:'Content Writing',to:'/services/content-writing'}
       ]
     },
     { name: 'Technology', icon: Cpu, to: '/technology' },
     { name: 'Blog', icon: BookKey, to: '/blog' },
-    { name: 'Portfolio', icon: TableProperties, to: '/portfolio' },
+    // { name: 'Portfolio', icon: TableProperties, to: '/portfolio' },
     { name: 'Contact Us', icon: Mail, to: '/contact' },
+        { name: 'Career', icon: ChartNoAxesCombined, to: '/career-page' },
+
   ];
 
   // Close mobile menu on resize to desktop
@@ -187,7 +186,7 @@ export default function GlassmorphismNavbar() {
         @media (min-width: 1180px) and (max-width: 1350px) {
           .nav-item-link {
             padding: 0.5rem 0.65rem !important;
-            gap: 0.375rem !important;
+            gap: 0.75rem !important;
           }
           .nav-link-text { font-size: 0.8rem !important; }
           .nav-link-icon { width: 15px !important; height: 15px !important; }
@@ -197,7 +196,7 @@ export default function GlassmorphismNavbar() {
         @media (min-width: 1351px) {
           .nav-item-link {
             padding: 0.655rem 0.895rem !important;
-            gap: 0.6rem !important;
+            gap: 0.9rem !important;
           }
           .nav-link-text { font-size: 0.9rem !important; }
         }
@@ -215,7 +214,7 @@ export default function GlassmorphismNavbar() {
           <div className="navbar-container backdrop-blur-xl bg-white/90 border border-white/20 rounded-2xl lg:rounded-full px-3 py-2 sm:px-4 md:px-5 lg:px-6 shadow-2xl">
             
             {/* Top row: logo + desktop nav + hamburger */}
-            <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center justify-between gap-4">
               
               {/* Logo */}
               <Link to="/" className="flex-shrink-0">
@@ -227,7 +226,7 @@ export default function GlassmorphismNavbar() {
               </Link>
 
               {/* Desktop Nav */}
-              <div className="hidden lg:flex flex-1 items-center justify-center min-w-0 px-2 ">
+              <div className="hidden lg:flex flex-1 items-center justify-center min-w-0 px-5 ">
                 <div className="nav-links w-full" ref={navLinksRef}>
                   {navItems.map((item) => (
                     <div
@@ -241,7 +240,7 @@ export default function GlassmorphismNavbar() {
                     >
                       <Link
                         to={item.to}
-                        className="nav-item-link flex items-center justify-center gap-1.5 px-3 py-2.5 text-black rounded-xl transition-all duration-300 ease-in-out cursor-pointer whitespace-nowrap"
+                        className="nav-item-link flex items-center justify-center gap-4 px-5 py-2.5 text-black rounded-xl transition-all duration-300 ease-in-out cursor-pointer whitespace-nowrap"
                       >
                         <item.icon className="nav-link-icon flex-shrink-0" size={16} />
                         <span className="nav-link-text font-medium">{item.name}</span>

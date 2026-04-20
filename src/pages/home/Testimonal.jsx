@@ -27,7 +27,7 @@ export default function TestimonialSection() {
     },
     {
       id: 3,
-      name: "Amisha Patel",
+      name: "Amisha Aryani",
       role: "Founder",
       company: "StartupLabs",
       content: "The results speak for themselves. We've seen incredible growth since partnering with this amazing team. Absolutely phenomenal experience from start to finish.",

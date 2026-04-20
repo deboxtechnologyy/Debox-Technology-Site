@@ -1,4 +1,4 @@
-import React from 'react'
+import React  from 'react'
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom'
 import './App.css'
 import Banner from './pages/home/Banner'
@@ -6,7 +6,7 @@ import Navbar from './common-component/Navbar'
 // import Mouse from './common-component/Mouse'
 import WelcomeSection from './pages/home/WekcomeSection'
 import StatsSection from './pages/home/StatsSection'
-import Portfolio from './pages/home/Portfolio'
+//import Portfolio from './pages/home/Portfolio'
 import Testimonal from './pages/home/Testimonal'
 import Footer from './common-component/Footer'
 import ServiceSection from './pages/home/Services'
@@ -29,7 +29,14 @@ import WebsiteDevelopment from './pages/services/website-development/page'
 import WebsiteMaintenance from './pages/services/website-maintenance/page'
 import GraphicDesign from './pages/services/graphic-design/page'
 import OurTeam from './pages/about/Team'
+import PrivacyPolicy from './pages/policy/PrivacyPolicy'
+import RefundPolicy from './pages/policy/ReturnPolicy'
+import TermsAndConditions from './pages/policy/TermCondition'
+import ContentPage from './pages/services/content-writing/page'
+
+
 function App() {
+
   return (
     <Router>
       <Navbar/>
@@ -41,7 +48,7 @@ function App() {
           <WelcomeSection/>
           <StatsSection/>
           <ServiceSection/>
-          <Portfolio/>
+          {/* <Portfolio/> */}
           <WhyChooseUs/>
        <DeboxTechnologyCards/>
        <DigitalMarketingBlog/>
@@ -162,6 +169,17 @@ function App() {
           </div>
           
           }/> 
+
+              <Route path="/services/content-writing" element={
+   <div>
+  <Banner1
+    title="Powerful Content That Grows Your Business"
+    description="Engage your audience and boost your online presence with high-quality, SEO-optimized content tailored to your brand."
+  />
+  <ContentPage/>
+</div>
+          
+          }/> 
           
 
         <Route path="/blog" element={
@@ -188,6 +206,27 @@ function App() {
             <OurTeam/>
           </div>
         }/>
+
+        <Route path="/policy/privacyPolicy" element={
+  <div>
+    <Banner1 title="Privacy Policy" description="Read our privacy policy."/>
+    <PrivacyPolicy/>
+  </div>
+}/>
+
+{/* <Route path="policy/termcondition" element={
+  <div>
+    <Banner1 title="Terms and Conditions" description="Read our terms and conditions."/>
+    <TermsAndConditions/>
+  </div>
+}/> */}
+
+{/* <Route path="/policy/returnPolicy" element={
+  <div>
+    <Banner1 title="Refund & Return Policy" description="Read our refund and return policy."/>
+    <RefundPolicy/>
+  </div>
+}/> */}
       </Routes>
       <Footer/>
     </Router>

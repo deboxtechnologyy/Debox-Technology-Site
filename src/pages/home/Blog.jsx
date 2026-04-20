@@ -20,7 +20,7 @@ const blogPosts = [
     date: "Jan 30, 2025",
     author: "Ammy Chaubey",
     category: "Social Media",
-    image: "https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=800&h=500&fit=crop",
+    image: "https://images.pexels.com/photos/607812/pexels-photo-607812.jpeg",
     readTime: "6 min read"
   },
   {
@@ -30,7 +30,7 @@ const blogPosts = [
     date: "Jan 28, 2025",
     author: "Danish Patel",
     category: "Content Strategy",
-    image: "https://images.unsplash.com/photo-1552664730-d307ca884978?w=800&h=500&fit=crop",
+    image: "https://images.pexels.com/photos/15595051/pexels-photo-15595051.jpeg",
     readTime: "8 min read"
   },
   {
@@ -40,7 +40,7 @@ const blogPosts = [
     date: "Jan 25, 2025",
     author: "Lovely Singh",
     category: "PPC",
-    image: "https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=800&h=500&fit=crop",
+    image: "https://images.pexels.com/photos/7947755/pexels-photo-7947755.jpeg",
     readTime: "6 min read"
   },
   {
@@ -60,7 +60,7 @@ const blogPosts = [
     date: "Jan 20, 2025",
     author: "Riya Sharma",
     category: "Paid Ads",
-    image: "https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&h=500&fit=crop",
+    image: "https://images.pexels.com/photos/6961857/pexels-photo-6961857.png",
     readTime: "9 min read"
   },
  

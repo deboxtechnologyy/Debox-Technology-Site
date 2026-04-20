@@ -54,7 +54,7 @@ function PricingCard({ plan, isHovered, onHover, onLeave }) {
               fontFamily: "'inter, sans-serif"
              }
             }>
-              ₹{plan.price*100}
+              ₹{plan.price}
             </span>
             <span className="text-gray-400 ml-2 text-sm sm:text-base md:text-lg">
               {plan.period || 'Monthly'}
